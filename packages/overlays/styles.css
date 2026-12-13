@@ -1,0 +1,11 @@
+/*
+ * Registers @tibeb/overlays with Tailwind CSS v4 so the utility classes its components use are
+ * generated in your stylesheet. It builds on @tibeb/ui, so import both after the theme bridge:
+ *
+ *   @import "tailwindcss";
+ *   @import "@tibeb/themes/tailwind.css";
+ *   @import "@tibeb/ui/styles.css";
+ *   @import "@tibeb/overlays/styles.css";
+ */
+@source "./src";
+@source not "./src/**/*.test.tsx";

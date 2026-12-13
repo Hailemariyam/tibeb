@@ -1,0 +1,27 @@
+import tailwindcss from "@tailwindcss/vite";
+import { getThemeScript } from "@tibeb/themes";
+import react from "@vitejs/plugin-react";
+import { defaultClientConditions, defineConfig, type Plugin } from "vite";
+
+/** Applies the stored light/dark preference before the first paint (no flash of the wrong mode). */
+function tibebThemeScript(): Plugin {
+  return {
+    name: "tibeb-theme-script",
+    transformIndexHtml: () => [
+      {
+        tag: "script",
+        children: getThemeScript({ storageKey: "tibeb-docs-mode" }),
+        injectTo: "head-prepend",
+      },
+    ],
+  };
+}
+
+export default defineConfig({
+  base: "./",
+  plugins: [react(), tailwindcss(), tibebThemeScript()],
+  resolve: {
+    // Use TIBEB package sources directly for instant HMR across the monorepo.
+    conditions: ["@tibeb/source", ...defaultClientConditions],
+  },
+});

@@ -1,0 +1,16 @@
+import { Button } from "@tibeb/ui";
+
+export default function ButtonVariants() {
+  return (
+    <>
+      <Button>Primary</Button>
+      <Button variant="secondary">Secondary</Button>
+      <Button variant="accent">Accent</Button>
+      <Button variant="outline">Outline</Button>
+      <Button variant="soft">Soft</Button>
+      <Button variant="ghost">Ghost</Button>
+      <Button variant="link">Link</Button>
+      <Button variant="destructive">Delete</Button>
+    </>
+  );
+}

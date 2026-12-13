@@ -1,0 +1,9 @@
+{
+  "name": "@tibeb/tsconfig",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared TypeScript presets for TIBEB packages and apps.",
+  "files": [
+    "*.json"
+  ]
+}

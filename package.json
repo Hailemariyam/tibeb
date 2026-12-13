@@ -1,0 +1,32 @@
+{
+  "name": "tibeb",
+  "private": true,
+  "description": "TIBEB (\u1325\u1260\u1265) \u2014 universal frontend engineering and design system.",
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "docs": "turbo run dev --filter=@tibeb/docs",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "verify:packages": "node scripts/verify-packages.mjs",
+    "check": "turbo run lint typecheck test build && node scripts/verify-packages.mjs && prettier --check .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "clean": "turbo run clean && node -e \"require('node:fs').rmSync('.turbo',{recursive:true,force:true})\"",
+    "test:e2e": "turbo run test:e2e"
+  },
+  "devDependencies": {
+    "@changesets/cli": "3.2.0",
+    "prettier": "3.10.2",
+    "turbo": "2.11.14",
+    "typescript": "catalog:"
+  }
+}

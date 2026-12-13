@@ -1,0 +1,220 @@
+/*
+ * TIBEB × Tailwind CSS v4
+ *
+ * Maps the --tb-* design tokens to Tailwind utilities. Import it after Tailwind:
+ *
+ *   @import "tailwindcss";
+ *   @import "@tibeb/themes/tailwind.css";
+ *
+ * Token values come from <ThemeProvider> (runtime) or @tibeb/themes/tokens.css (static).
+ * Utilities reference the variables, so switching theme or mode needs no rebuild.
+ */
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  /* Colors: bg-primary, text-primary-foreground, border-input, ring-ring, … */
+  --color-background: var(--tb-background);
+  --color-foreground: var(--tb-foreground);
+  --color-surface: var(--tb-surface);
+  --color-surface-foreground: var(--tb-surface-foreground);
+  --color-primary: var(--tb-primary);
+  --color-primary-foreground: var(--tb-primary-foreground);
+  --color-secondary: var(--tb-secondary);
+  --color-secondary-foreground: var(--tb-secondary-foreground);
+  --color-accent: var(--tb-accent);
+  --color-accent-foreground: var(--tb-accent-foreground);
+  --color-muted: var(--tb-muted);
+  --color-muted-foreground: var(--tb-muted-foreground);
+  --color-border: var(--tb-border);
+  --color-input: var(--tb-input);
+  --color-ring: var(--tb-ring);
+  --color-success: var(--tb-success);
+  --color-success-foreground: var(--tb-success-foreground);
+  --color-warning: var(--tb-warning);
+  --color-warning-foreground: var(--tb-warning-foreground);
+  --color-destructive: var(--tb-destructive);
+  --color-destructive-foreground: var(--tb-destructive-foreground);
+  --color-info: var(--tb-info);
+  --color-info-foreground: var(--tb-info-foreground);
+
+  /*
+   * Derived tone colors for soft badges, alerts and buttons: bg-primary-soft with
+   * text-primary-emphasis. Emphasis mixes the tone toward the foreground, so it darkens in light
+   * mode and lightens in dark mode, keeping AA contrast on the tinted fill.
+   * Keep the percentages in sync with SOFT_FILL_ALPHA / EMPHASIS_MIX_WEIGHT in src/contrast.ts.
+   */
+  --color-primary-soft: color-mix(in srgb, var(--tb-primary) 12%, transparent);
+  --color-primary-emphasis: color-mix(in srgb, var(--tb-primary) 70%, var(--tb-foreground));
+  --color-secondary-soft: color-mix(in srgb, var(--tb-secondary) 12%, transparent);
+  --color-secondary-emphasis: color-mix(in srgb, var(--tb-secondary) 70%, var(--tb-foreground));
+  --color-accent-soft: color-mix(in srgb, var(--tb-accent) 12%, transparent);
+  --color-accent-emphasis: color-mix(in srgb, var(--tb-accent) 70%, var(--tb-foreground));
+  --color-success-soft: color-mix(in srgb, var(--tb-success) 12%, transparent);
+  --color-success-emphasis: color-mix(in srgb, var(--tb-success) 70%, var(--tb-foreground));
+  --color-warning-soft: color-mix(in srgb, var(--tb-warning) 12%, transparent);
+  --color-warning-emphasis: color-mix(in srgb, var(--tb-warning) 70%, var(--tb-foreground));
+  --color-destructive-soft: color-mix(in srgb, var(--tb-destructive) 12%, transparent);
+  --color-destructive-emphasis: color-mix(in srgb, var(--tb-destructive) 70%, var(--tb-foreground));
+  --color-info-soft: color-mix(in srgb, var(--tb-info) 12%, transparent);
+  --color-info-emphasis: color-mix(in srgb, var(--tb-info) 70%, var(--tb-foreground));
+
+  /* Typography: font-sans, font-heading, font-mono */
+  --font-sans: var(--tb-font-sans);
+  --font-heading: var(--tb-font-heading);
+  --font-mono: var(--tb-font-mono);
+
+  /* Shape: rounded-sm … rounded-2xl scale from one base radius */
+  --radius-xs: calc(var(--tb-radius) * 0.25);
+  --radius-sm: calc(var(--tb-radius) * 0.5);
+  --radius-md: calc(var(--tb-radius) * 0.75);
+  --radius-lg: var(--tb-radius);
+  --radius-xl: calc(var(--tb-radius) * 1.5);
+  --radius-2xl: calc(var(--tb-radius) * 2);
+
+  /* Elevation: shadow-xs … shadow-xl */
+  --shadow-xs: var(--tb-shadow-xs);
+  --shadow-sm: var(--tb-shadow-sm);
+  --shadow-md: var(--tb-shadow-md);
+  --shadow-lg: var(--tb-shadow-lg);
+  --shadow-xl: var(--tb-shadow-xl);
+
+  /* Density and layout: h-control-md, p-card, px-gutter, gap-section, w-sidebar, h-header */
+  --spacing-control-sm: var(--tb-control-sm);
+  --spacing-control-md: var(--tb-control-md);
+  --spacing-control-lg: var(--tb-control-lg);
+  --spacing-card: var(--tb-card-padding);
+  --spacing-gutter: var(--tb-page-gutter);
+  --spacing-section: var(--tb-section-gap);
+  --spacing-sidebar: var(--tb-sidebar-width);
+  --spacing-sidebar-collapsed: var(--tb-sidebar-collapsed-width);
+  --spacing-header: var(--tb-header-height);
+
+  /* max-w-content, max-w-page */
+  --container-content: var(--tb-content-width);
+  --container-page: var(--tb-container-width);
+
+  /* Overlays: bg-scrim behind dialogs. Override with --tb-scrim. */
+  --color-scrim: var(--tb-scrim, rgb(0 0 0 / 0.5));
+}
+
+/*
+ * Motion: enter and exit animations for overlays, menus and toasts. Components pair each one
+ * with motion-reduce:animate-none, and Radix waits for exit animations before unmounting.
+ */
+@theme {
+  --animate-fade-in: tb-fade-in 150ms ease-out;
+  --animate-fade-out: tb-fade-out 100ms ease-in forwards;
+  --animate-scale-in: tb-scale-in 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-scale-out: tb-scale-out 100ms ease-in forwards;
+  --animate-toast-in: tb-toast-in 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-toast-out: tb-fade-out 150ms ease-in forwards;
+  --animate-swipe-out: tb-swipe-out 150ms ease-out forwards;
+  --animate-progress-indeterminate: tb-progress-indeterminate 1.4s ease-in-out infinite;
+  /* Drawers set --tb-slide-from (e.g. translateX(-100%)) for their side and direction. */
+  --animate-slide-in: tb-slide-in 250ms cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-slide-out: tb-slide-out 200ms ease-in forwards;
+
+  @keyframes tb-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes tb-fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes tb-scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes tb-scale-out {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @keyframes tb-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--tb-toast-enter-offset, 1rem));
+    }
+  }
+  @keyframes tb-swipe-out {
+    from {
+      transform: translateY(var(--radix-toast-swipe-end-y));
+    }
+    to {
+      opacity: 0;
+      transform: translateY(calc(var(--radix-toast-swipe-end-y) * 2));
+    }
+  }
+  @keyframes tb-slide-in {
+    from {
+      transform: var(--tb-slide-from);
+    }
+  }
+  @keyframes tb-slide-out {
+    to {
+      transform: var(--tb-slide-from);
+    }
+  }
+  @keyframes tb-progress-indeterminate {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+}
+
+/* Glass surfaces: applies the theme's surface backdrop filter (none for most presets). */
+@utility backdrop-surface {
+  -webkit-backdrop-filter: var(--tb-surface-filter);
+  backdrop-filter: var(--tb-surface-filter);
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    border-color: var(--tb-border);
+  }
+
+  html {
+    font-family: var(--tb-font-sans);
+    line-height: var(--tb-line-height);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--tb-background);
+    background-image: var(--tb-background-image);
+    background-attachment: fixed;
+    color: var(--tb-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--tb-font-heading);
+    font-weight: var(--tb-heading-weight);
+    letter-spacing: var(--tb-heading-tracking);
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--tb-primary) 25%, transparent);
+  }
+}

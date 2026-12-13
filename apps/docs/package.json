@@ -1,0 +1,43 @@
+{
+  "name": "@tibeb/docs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TIBEB documentation and component gallery.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.e2e.json",
+    "lint": "eslint .",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@tibeb/core": "workspace:*",
+    "@tibeb/feedback": "workspace:*",
+    "@tibeb/hooks": "workspace:*",
+    "@tibeb/navigation": "workspace:*",
+    "@tibeb/themes": "workspace:*",
+    "@tibeb/ui": "workspace:*",
+    "@tibeb/utils": "workspace:*",
+    "lucide-react": "catalog:",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "catalog:",
+    "@playwright/test": "catalog:",
+    "@tailwindcss/vite": "catalog:",
+    "@tibeb/eslint-config": "workspace:*",
+    "@tibeb/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@vitejs/plugin-react": "catalog:",
+    "eslint": "catalog:",
+    "tailwindcss": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:"
+  }
+}

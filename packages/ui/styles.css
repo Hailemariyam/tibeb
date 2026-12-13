@@ -1,0 +1,10 @@
+/*
+ * Registers @tibeb/ui with Tailwind CSS v4 so the utility classes its components use are
+ * generated in your stylesheet. Import it after Tailwind and the TIBEB theme bridge:
+ *
+ *   @import "tailwindcss";
+ *   @import "@tibeb/themes/tailwind.css";
+ *   @import "@tibeb/ui/styles.css";
+ */
+@source "./src";
+@source not "./src/**/*.test.tsx";

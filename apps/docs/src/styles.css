@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "@tibeb/themes/tailwind.css";
+@import "@tibeb/ui/styles.css";
+@import "@tibeb/navigation/styles.css";
+@import "@tibeb/feedback/styles.css";
+
+@layer base {
+  html {
+    scroll-padding-top: calc(var(--tb-header-height) + 1.5rem);
+  }
+}
