@@ -2,7 +2,7 @@
 
 Data tables for TIBEB: sorting, filtering, pagination, column management, row selection, bulk actions and a card grid view on TanStack Table.
 
-Part of TIBEB (ጥበብ), a React 19, TypeScript and Tailwind CSS v4 design system.
+Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, TypeScript and Tailwind CSS v4 design system. See the [documentation and live examples](https://hailemariyam.github.io/tibeb/).
 
 ## Install
 
@@ -31,4 +31,4 @@ import { DataTable } from "@tibeb/tables";
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/Hailemariyam/tibeb/blob/main/LICENSE)

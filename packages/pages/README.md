@@ -2,7 +2,7 @@
 
 Complete pages for TIBEB: sign-in, registration and recovery, error pages, and website pages (contact, blog, article, careers, job posting, legal), and application pages (CRUD list, record detail, activity, attachments, analytics with period comparison and export, settings with security, notifications, integrations and billing, profiles), with typed callbacks for any backend and router.
 
-Part of TIBEB (ጥበብ), a React 19, TypeScript and Tailwind CSS v4 design system.
+Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, TypeScript and Tailwind CSS v4 design system. See the [documentation and live examples](https://hailemariyam.github.io/tibeb/).
 
 ## Install
 
@@ -37,4 +37,4 @@ import { LoginPage, ProfilePage, SettingsPage } from "@tibeb/pages";
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/Hailemariyam/tibeb/blob/main/LICENSE)

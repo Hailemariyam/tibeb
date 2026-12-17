@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Accessible, themeable foundational React components for TIBEB.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

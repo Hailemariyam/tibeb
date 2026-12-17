@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Forms for TIBEB: React Hook Form and Zod integration, accessible fields and multi-step forms.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/forms"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

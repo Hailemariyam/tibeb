@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Complete pages for TIBEB: sign-in, registration and recovery, error pages, and website pages (contact, blog, article, careers, job posting, legal), and application pages (CRUD list, record detail, activity, attachments, analytics with period comparison and export, settings with security, notifications, integrations and billing, profiles), with typed callbacks for any backend and router.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/pages"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

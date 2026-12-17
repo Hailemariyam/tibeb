@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Marketing and website blocks for TIBEB: hero, features, pricing, testimonials, FAQ, calls to action, team, milestones and portfolio.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/blocks"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

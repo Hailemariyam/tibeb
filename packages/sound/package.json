@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Synthesized interface sounds for TIBEB: taps, toggles, chimes and alerts, with a user mute preference.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/sound"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {

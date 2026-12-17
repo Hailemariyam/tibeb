@@ -2,7 +2,7 @@
 
 Data display for TIBEB: stat cards and change indicators, timelines, activity feeds and a keyboard-accessible Kanban board.
 
-Part of TIBEB (ጥበብ), a React 19, TypeScript and Tailwind CSS v4 design system.
+Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, TypeScript and Tailwind CSS v4 design system. See the [documentation and live examples](https://hailemariyam.github.io/tibeb/).
 
 ## Install
 
@@ -31,4 +31,4 @@ import { StatCard, Timeline, KanbanBoard } from "@tibeb/data-display";
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/Hailemariyam/tibeb/blob/main/LICENSE)

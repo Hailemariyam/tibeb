@@ -2,7 +2,7 @@
 
 Charts for TIBEB: line, bar, area, pie, donut and composed charts on Recharts, themed and accessible.
 
-Part of TIBEB (ጥበብ), a React 19, TypeScript and Tailwind CSS v4 design system.
+Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, TypeScript and Tailwind CSS v4 design system. See the [documentation and live examples](https://hailemariyam.github.io/tibeb/).
 
 ## Install
 
@@ -31,4 +31,4 @@ import { LineChart, BarChart, DonutChart } from "@tibeb/charts";
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/Hailemariyam/tibeb/blob/main/LICENSE)

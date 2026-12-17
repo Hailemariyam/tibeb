@@ -2,7 +2,7 @@
 
 Forms for TIBEB: React Hook Form and Zod integration, accessible fields and multi-step forms.
 
-Part of TIBEB (ጥበብ), a React 19, TypeScript and Tailwind CSS v4 design system.
+Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, TypeScript and Tailwind CSS v4 design system. See the [documentation and live examples](https://hailemariyam.github.io/tibeb/).
 
 ## Install
 
@@ -33,4 +33,4 @@ import { Form, FormField, DatePicker } from "@tibeb/forms";
 
 ## License
 
-[MIT](./LICENSE)
+[MIT](https://github.com/Hailemariyam/tibeb/blob/main/LICENSE)

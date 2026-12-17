@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Data display for TIBEB: stat cards and change indicators, timelines, activity feeds and a keyboard-accessible Kanban board.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/data-display"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

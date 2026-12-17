@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Charts for TIBEB: line, bar, area, pie, donut and composed charts on Recharts, themed and accessible.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/charts"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

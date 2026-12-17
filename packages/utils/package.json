@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Framework-agnostic helpers for TIBEB: class merging, locale-aware formatting and type-safe utilities.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/utils"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": false,
   "exports": {

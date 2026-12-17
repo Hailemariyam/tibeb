@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Data tables for TIBEB: sorting, filtering, pagination, column management, row selection, bulk actions and a card grid view on TanStack Table.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/tables"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css"

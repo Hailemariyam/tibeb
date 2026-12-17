@@ -3,6 +3,15 @@
   "version": "0.2.0",
   "description": "Rich text editing for TIBEB: a themed, accessible TinyMCE integration that joins Field and native forms.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hailemariyam/tibeb.git",
+    "directory": "packages/editor"
+  },
+  "homepage": "https://hailemariyam.github.io/tibeb/",
+  "bugs": {
+    "url": "https://github.com/Hailemariyam/tibeb/issues"
+  },
   "type": "module",
   "sideEffects": [
     "*.css",
