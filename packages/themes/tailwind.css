@@ -44,6 +44,26 @@
    * mode and lightens in dark mode, keeping AA contrast on the tinted fill.
    * Keep the percentages in sync with SOFT_FILL_ALPHA / EMPHASIS_MIX_WEIGHT in src/contrast.ts.
    */
+  /*
+   * Hover shades. bg-primary-hover is computed by the theme (88% of the fill, 12% black or white,
+   * moving away from the text so contrast never drops); bg-primary-soft-hover deepens the tint.
+   * Keep in sync with HOVER_MIX_WEIGHT / SOFT_HOVER_ALPHA in src/contrast.ts.
+   */
+  --color-primary-hover: var(--tb-primary-hover, var(--tb-primary));
+  --color-secondary-hover: var(--tb-secondary-hover, var(--tb-secondary));
+  --color-accent-hover: var(--tb-accent-hover, var(--tb-accent));
+  --color-success-hover: var(--tb-success-hover, var(--tb-success));
+  --color-warning-hover: var(--tb-warning-hover, var(--tb-warning));
+  --color-destructive-hover: var(--tb-destructive-hover, var(--tb-destructive));
+  --color-info-hover: var(--tb-info-hover, var(--tb-info));
+  --color-primary-soft-hover: color-mix(in srgb, var(--tb-primary) 20%, transparent);
+  --color-secondary-soft-hover: color-mix(in srgb, var(--tb-secondary) 20%, transparent);
+  --color-accent-soft-hover: color-mix(in srgb, var(--tb-accent) 20%, transparent);
+  --color-success-soft-hover: color-mix(in srgb, var(--tb-success) 20%, transparent);
+  --color-warning-soft-hover: color-mix(in srgb, var(--tb-warning) 20%, transparent);
+  --color-destructive-soft-hover: color-mix(in srgb, var(--tb-destructive) 20%, transparent);
+  --color-info-soft-hover: color-mix(in srgb, var(--tb-info) 20%, transparent);
+
   --color-primary-soft: color-mix(in srgb, var(--tb-primary) 12%, transparent);
   --color-primary-emphasis: color-mix(in srgb, var(--tb-primary) 70%, var(--tb-foreground));
   --color-secondary-soft: color-mix(in srgb, var(--tb-secondary) 12%, transparent);
@@ -63,6 +83,28 @@
   --font-sans: var(--tb-font-sans);
   --font-heading: var(--tb-font-heading);
   --font-mono: var(--tb-font-mono);
+
+  /*
+   * Type scale: text-xs … text-9xl keep Tailwind's proportions but scale from the theme's base
+   * size (--tb-font-size), so one token makes the interface 15px- or 17px-based. Line heights
+   * are Tailwind's unitless ratios, so they follow.
+   */
+  --text-xs: calc(var(--tb-font-size, 1rem) * 0.75);
+  --text-sm: calc(var(--tb-font-size, 1rem) * 0.875);
+  --text-base: var(--tb-font-size, 1rem);
+  --text-lg: calc(var(--tb-font-size, 1rem) * 1.125);
+  --text-xl: calc(var(--tb-font-size, 1rem) * 1.25);
+  --text-2xl: calc(var(--tb-font-size, 1rem) * 1.5);
+  --text-3xl: calc(var(--tb-font-size, 1rem) * 1.875);
+  --text-4xl: calc(var(--tb-font-size, 1rem) * 2.25);
+  --text-5xl: calc(var(--tb-font-size, 1rem) * 3);
+  --text-6xl: calc(var(--tb-font-size, 1rem) * 3.75);
+  --text-7xl: calc(var(--tb-font-size, 1rem) * 4.5);
+  --text-8xl: calc(var(--tb-font-size, 1rem) * 6);
+  --text-9xl: calc(var(--tb-font-size, 1rem) * 8);
+
+  /* Borders: border, border-t, divide-y … use the theme's border width. */
+  --default-border-width: var(--tb-border-width, 1px);
 
   /* Shape: rounded-sm … rounded-2xl scale from one base radius */
   --radius-xs: calc(var(--tb-radius) * 0.25);
@@ -188,6 +230,8 @@
 
   html {
     font-family: var(--tb-font-sans);
+    font-weight: var(--tb-font-weight, 400);
+    letter-spacing: var(--tb-letter-spacing, 0em);
     line-height: var(--tb-line-height);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
@@ -195,6 +239,7 @@
 
   body {
     min-height: 100dvh;
+    font-size: var(--tb-font-size, 1rem);
     background-color: var(--tb-background);
     background-image: var(--tb-background-image);
     background-attachment: fixed;

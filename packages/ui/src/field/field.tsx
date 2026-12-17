@@ -105,8 +105,8 @@ export function Field({
         data-disabled={disabled ? "" : undefined}
         className={cn(
           orientation === "horizontal"
-            ? "grid grid-cols-[auto_1fr] items-start gap-x-3 gap-y-1 *:not-first:col-start-2"
-            : "grid gap-2",
+            ? "grid grid-cols-[auto_1fr] content-start items-start gap-x-3 gap-y-1 *:not-first:col-start-2"
+            : "grid content-start gap-2",
           className,
         )}
         {...props}

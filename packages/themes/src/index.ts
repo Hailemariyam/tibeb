@@ -1,6 +1,7 @@
 export {
   compositeOver,
   contrastRatio,
+  ensureContrast,
   formatHex,
   mixColors,
   parseColor,
@@ -24,7 +25,7 @@ export {
   type DerivedColorToken,
   type ToneRole,
 } from "./contrast.js";
-export { createTheme, type CreateThemeOptions } from "./create-theme.js";
+export { createTheme, type CreateThemeOptions, type CustomModeOptions } from "./create-theme.js";
 export {
   CSS_VAR_PREFIX,
   colorTokens,
@@ -38,6 +39,13 @@ export {
 } from "./css.js";
 export { MONO_FALLBACK, SANS_FALLBACK, SERIF_FALLBACK, fontStack } from "./fonts.js";
 export {
+  hasPalette,
+  paletteColorScheme,
+  paletteTokens,
+  themePaletteNames,
+  type ThemePaletteName,
+} from "./palettes.js";
+export {
   isThemePresetName,
   themePresetNames,
   themePresets,
@@ -49,6 +57,7 @@ export {
   ThemeProvider,
   ThemeScope,
   ThemeScript,
+  useOptionalTheme,
   useTheme,
   type ThemeContextValue,
   type ThemeProviderProps,
@@ -64,6 +73,7 @@ export {
 } from "./script.js";
 
 export type {
+  BuiltInThemeMode,
   Density,
   Elevation,
   Radius,
@@ -71,5 +81,6 @@ export type {
   ResolvedThemeMode,
   Theme,
   ThemeColors,
+  ThemeCustomMode,
   ThemeMode,
 } from "@tibeb/core";

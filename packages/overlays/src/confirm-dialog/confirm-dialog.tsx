@@ -1,18 +1,19 @@
 "use client";
 
 import { useControllableState } from "@tibeb/hooks";
-import { buttonVariants, Spinner } from "@tibeb/ui";
+import { useSound } from "@tibeb/sound";
+import { buttonVariants, Input, Spinner, useOverlayState, usePortalContainer } from "@tibeb/ui";
 import { cn } from "@tibeb/utils";
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
 import {
+  type ComponentProps,
   createContext,
+  type ReactNode,
   use,
   useCallback,
+  useId,
   useRef,
   useState,
-  type ComponentProps,
-  type MouseEvent,
-  type ReactNode,
 } from "react";
 import { useReturnFocus } from "../internal/use-return-focus.js";
 
@@ -20,8 +21,27 @@ import { useReturnFocus } from "../internal/use-return-focus.js";
  * A modal that interrupts to ask for a decision, such as confirming a deletion. Unlike a
  * dialog, clicking outside does not close it, and focus starts on the cancel action.
  */
-export function AlertDialog(props: ComponentProps<typeof AlertDialogPrimitive.Root>) {
-  return <AlertDialogPrimitive.Root data-slot="alert-dialog" {...props} />;
+export function AlertDialog({
+  open,
+  defaultOpen,
+  onOpenChange,
+  ...props
+}: ComponentProps<typeof AlertDialogPrimitive.Root>) {
+  // An attention tone, rather than the plain open sound, signals that a decision is needed.
+  const [state, setState] = useOverlayState({
+    open,
+    defaultOpen,
+    onOpenChange,
+    openSound: "attention",
+  });
+  return (
+    <AlertDialogPrimitive.Root
+      data-slot="alert-dialog"
+      open={state}
+      onOpenChange={setState}
+      {...props}
+    />
+  );
 }
 
 export function AlertDialogTrigger(props: ComponentProps<typeof AlertDialogPrimitive.Trigger>) {
@@ -36,7 +56,7 @@ export interface AlertDialogContentProps extends ComponentProps<
 
 export function AlertDialogContent({ className, container, ...props }: AlertDialogContentProps) {
   return (
-    <AlertDialogPrimitive.Portal container={container}>
+    <AlertDialogPrimitive.Portal container={usePortalContainer(container)}>
       <AlertDialogPrimitive.Overlay
         data-slot="alert-dialog-overlay"
         className={cn(
@@ -162,6 +182,22 @@ export interface ConfirmDialogProps extends ConfirmOptions {
   children?: ReactNode;
   /** Shown when `onConfirm` rejects without an Error message. Defaults to a generic message. */
   errorFallback?: string;
+  /**
+   * For actions that can't be undone, such as deleting a workspace: people type this text
+   * (usually the name) before the confirm button works. The field takes focus when the dialog
+   * opens.
+   */
+  confirmText?: string;
+  /** Labels the field. Defaults to "Type {confirmText} to confirm". */
+  confirmTextLabel?: (text: string) => ReactNode;
+  /** Shown when people confirm before typing the text. */
+  confirmTextMismatch?: (text: string) => string;
+  /**
+   * Runs as the dialog closes. Focus returns to the element that opened it; call
+   * `event.preventDefault()` and focus something else when that element is gone, for example
+   * after deleting the row it was in.
+   */
+  onCloseAutoFocus?: (event: Event) => void;
 }
 
 /**
@@ -181,6 +217,14 @@ export function ConfirmDialog({
   onConfirm,
   children,
   errorFallback = "Something went wrong. Try again.",
+  confirmText,
+  confirmTextLabel = (text) => (
+    <>
+      Type <strong className="font-semibold text-foreground">{text}</strong> to confirm
+    </>
+  ),
+  confirmTextMismatch = (text) => `Type ${text} exactly to confirm.`,
+  onCloseAutoFocus,
 }: ConfirmDialogProps) {
   const [open, setOpen] = useControllableState({
     value: openProp,
@@ -189,20 +233,33 @@ export function ConfirmDialog({
   });
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [typed, setTyped] = useState("");
+  const typedInput = useRef<HTMLInputElement>(null);
+  const typedId = useId();
+  const typedMatches = confirmText === undefined || typed.trim() === confirmText;
   const returnFocus = useReturnFocus();
+  const { play } = useSound();
+  const confirmedSound = tone === "destructive" ? "destructive" : "success";
 
   const changeOpen = (next: boolean) => {
     if (pending) return;
-    if (next) setError(null);
+    if (next) {
+      setError(null);
+      setTyped("");
+    }
     setOpen(next);
   };
 
-  const handleConfirm = async (event: MouseEvent<HTMLButtonElement>) => {
-    // Keep the dialog open until the work finishes.
-    event.preventDefault();
+  const handleConfirm = async () => {
+    if (!typedMatches && confirmText !== undefined) {
+      setError(confirmTextMismatch(confirmText));
+      typedInput.current?.focus();
+      return;
+    }
     setError(null);
     const result = onConfirm();
     if (!(result instanceof Promise)) {
+      play(confirmedSound);
       setOpen(false);
       return;
     }
@@ -210,9 +267,11 @@ export function ConfirmDialog({
     try {
       await result;
       setPending(false);
+      play(confirmedSound);
       setOpen(false);
     } catch (reason) {
       setPending(false);
+      play("error");
       setError(reason instanceof Error && reason.message ? reason.message : errorFallback);
     }
   };
@@ -223,7 +282,16 @@ export function ConfirmDialog({
       <AlertDialogContent
         // Without a description, drop the reference so nothing points at a missing element.
         {...(description ? {} : { "aria-describedby": undefined })}
-        {...returnFocus}
+        onOpenAutoFocus={(event) => {
+          returnFocus.onOpenAutoFocus();
+          if (confirmText === undefined) return;
+          event.preventDefault();
+          typedInput.current?.focus();
+        }}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event);
+          returnFocus.onCloseAutoFocus(event);
+        }}
         onEscapeKeyDown={(event) => {
           if (pending) event.preventDefault();
         }}
@@ -233,6 +301,30 @@ export function ConfirmDialog({
           {description ? <AlertDialogDescription>{description}</AlertDialogDescription> : null}
         </AlertDialogHeader>
         {children}
+        {confirmText === undefined ? null : (
+          <div className="grid gap-1.5">
+            <label htmlFor={typedId} className="text-sm text-muted-foreground">
+              {confirmTextLabel(confirmText)}
+            </label>
+            <Input
+              ref={typedInput}
+              id={typedId}
+              value={typed}
+              onChange={(event) => setTyped(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" || pending) return;
+                event.preventDefault();
+                void handleConfirm();
+              }}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              // Read-only rather than disabled while running, so focus stays in the box.
+              readOnly={pending}
+              invalid={error !== null && !typedMatches}
+            />
+          </div>
+        )}
         {error ? (
           <p
             role="alert"
@@ -250,11 +342,9 @@ export function ConfirmDialog({
             aria-busy={pending || undefined}
             data-loading={pending ? "" : undefined}
             onClick={(event) => {
-              if (pending) {
-                event.preventDefault();
-                return;
-              }
-              void handleConfirm(event);
+              // Keep the dialog open until the work finishes.
+              event.preventDefault();
+              if (!pending) void handleConfirm();
             }}
           >
             {pending ? <Spinner decorative size="sm" /> : null}

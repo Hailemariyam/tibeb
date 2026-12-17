@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img"><title>Rolled cotton scarves in blue, green, gold and purple</title><defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe7dc"/><stop offset="1" stop-color="#d6c7b3"/></linearGradient><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#3b2a1a" flood-opacity="0.25"/></filter></defs><rect width="1200" height="900" fill="url(#bg)"/>
+     <g filter="url(#shadow)">
+           <circle cx="330" cy="600" r="128" fill="#1d5fd1"/>
+           <circle cx="330" cy="600" r="98" fill="none" stroke="#e8a317" stroke-width="10"/>
+           <circle cx="330" cy="600" r="70" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="18"/>
+           <circle cx="330" cy="600" r="38" fill="none" stroke="#e8a317" stroke-width="7"/>
+           <circle cx="330" cy="600" r="14" fill="#000" fill-opacity="0.25"/>
+         </g><g filter="url(#shadow)">
+           <circle cx="600" cy="600" r="128" fill="#0a7d4f"/>
+           <circle cx="600" cy="600" r="98" fill="none" stroke="#fbf8f1" stroke-width="10"/>
+           <circle cx="600" cy="600" r="70" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="18"/>
+           <circle cx="600" cy="600" r="38" fill="none" stroke="#fbf8f1" stroke-width="7"/>
+           <circle cx="600" cy="600" r="14" fill="#000" fill-opacity="0.25"/>
+         </g><g filter="url(#shadow)">
+           <circle cx="870" cy="600" r="128" fill="#e8a317"/>
+           <circle cx="870" cy="600" r="98" fill="none" stroke="#c8102e" stroke-width="10"/>
+           <circle cx="870" cy="600" r="70" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="18"/>
+           <circle cx="870" cy="600" r="38" fill="none" stroke="#c8102e" stroke-width="7"/>
+           <circle cx="870" cy="600" r="14" fill="#000" fill-opacity="0.25"/>
+         </g><g filter="url(#shadow)">
+           <circle cx="465" cy="380" r="128" fill="#6a4ce2"/>
+           <circle cx="465" cy="380" r="98" fill="none" stroke="#e8a317" stroke-width="10"/>
+           <circle cx="465" cy="380" r="70" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="18"/>
+           <circle cx="465" cy="380" r="38" fill="none" stroke="#e8a317" stroke-width="7"/>
+           <circle cx="465" cy="380" r="14" fill="#000" fill-opacity="0.25"/>
+         </g><g filter="url(#shadow)">
+           <circle cx="735" cy="380" r="128" fill="#c8102e"/>
+           <circle cx="735" cy="380" r="98" fill="none" stroke="#fbf8f1" stroke-width="10"/>
+           <circle cx="735" cy="380" r="70" fill="none" stroke="#000" stroke-opacity="0.12" stroke-width="18"/>
+           <circle cx="735" cy="380" r="38" fill="none" stroke="#fbf8f1" stroke-width="7"/>
+           <circle cx="735" cy="380" r="14" fill="#000" fill-opacity="0.25"/>
+         </g></svg>

@@ -5,8 +5,14 @@
  * types so they never need to know how a theme was produced.
  */
 
-/** A user preference. `system` follows the operating system setting. */
-export type ThemeMode = "light" | "dark" | "system";
+/** The modes every theme has. `system` follows the operating system setting. */
+export type BuiltInThemeMode = "light" | "dark" | "system";
+
+/**
+ * A user preference: a built-in mode or the name of one of the theme's custom modes (for
+ * example `"sepia"`). Custom names are checked against the theme at runtime.
+ */
+export type ThemeMode = BuiltInThemeMode | (string & {});
 
 /** The mode actually applied after `system` has been resolved. */
 export type ResolvedThemeMode = "light" | "dark";
@@ -83,6 +89,15 @@ export interface ThemeModeTokens {
 export interface ThemeTypography {
   /** Body font stack. */
   fontFamily: string;
+  /**
+   * Body font size as a CSS length, e.g. `1rem`. Every `text-*` size scales from it, so
+   * `0.9375rem` makes the whole interface 15px-based without changing spacing.
+   */
+  fontSize: string;
+  /** Body font weight, e.g. 400. */
+  fontWeight: number;
+  /** Body letter spacing, e.g. `0em`. */
+  letterSpacing: string;
   /** Heading font stack. */
   headingFontFamily: string;
   /** Code font stack. */
@@ -100,6 +115,8 @@ export interface ThemeShape {
   radius: string;
   /** The preset name the radius came from, or `custom`. */
   radiusName: RadiusPreset | "custom";
+  /** Width of borders and dividers as a CSS length, e.g. `1px`. */
+  borderWidth: string;
 }
 
 /** Sizes that respond to the theme density. */
@@ -136,6 +153,17 @@ export interface ThemeLayout {
   breakpoints: ThemeBreakpoints;
 }
 
+/**
+ * An extra named mode, such as a sepia reading mode or a pure-black kitchen display mode. It
+ * builds on light or dark, which decides `dark:` utilities and native control colors.
+ */
+export interface ThemeCustomMode extends ThemeModeTokens {
+  /** Human-readable name, e.g. "Sepia". */
+  label: string;
+  /** The color scheme the mode builds on. */
+  base: ResolvedThemeMode;
+}
+
 /** A complete, resolved theme. Produce one with `createTheme` from `@tibeb/themes`. */
 export interface Theme {
   /** Stable identifier, used for `data-theme` and storage. */
@@ -148,6 +176,8 @@ export interface Theme {
   defaultMode: ThemeMode;
   light: ThemeModeTokens;
   dark: ThemeModeTokens;
+  /** Custom modes by name. Empty when the theme has none. */
+  customModes: Readonly<Record<string, ThemeCustomMode>>;
   typography: ThemeTypography;
   shape: ThemeShape;
   density: ThemeDensityTokens;

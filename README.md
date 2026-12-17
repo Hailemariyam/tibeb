@@ -10,19 +10,48 @@ dashboards, page templates, industry starters and a project generator.
 
 ## Status
 
-Phases 1 (Foundation) and 2 (basic component library) are complete. Phase 3 (advanced
-components) is next.
+Phases 1 (Foundation), 2 (basic component library), 3 (advanced components), 4 (design
+system engine) and 5 (dashboard engine) are complete. Overlays, forms, date and time pickers with the Ethiopian
+calendar, comboboxes, cascading selects, color pickers, ratings, file uploads, a rich text
+editor, data tables, charts, tree views, virtualized lists, image galleries, a kanban board,
+timelines and interface sounds are available. One `createTheme` call sets colors, type scale,
+weights, radius, border width, elevation, density and custom modes such as sepia; every
+component works right to left; and the docs include a theme builder with a live contrast
+audit. `@tibeb/dashboard` turns one configuration into a complete application shell: six
+layouts, role-aware navigation, breadcrumbs, search, notifications, account menus, a side
+panel and customizable widgets. `templates/admin` is a complete admin application built from
+these packages: analytics, server-side order tables with export and CSV import, fulfillment,
+products, customers, team and settings, with a live layout and theme customizer.
+`@tibeb/pages` adds ready-made authentication, error, website (contact, blog and article,
+careers and job posting, legal) and application pages (CRUD lists with a create and edit
+drawer, record detail with tabs, activity and files, analytics for any period with comparison
+and export, settings in sections with security, notifications, integrations and billing,
+and profiles) that connect to any backend and router
+through typed callbacks, framed by `@tibeb/layouts`. `@tibeb/blocks` provides the sections of a website or
+landing page, from the hero to pricing, team, portfolio and the closing call to action.
 
-| Package             | Purpose                                                                  | Status    |
-| ------------------- | ------------------------------------------------------------------------ | --------- |
-| `@tibeb/core`       | Shared types, component contracts, theme interfaces                      | Available |
-| `@tibeb/utils`      | `cn`, locale-aware formatting (incl. Ethiopian calendar), guards         | Available |
-| `@tibeb/hooks`      | Controllable state, media queries, disclosure, clipboard, strict context | Available |
-| `@tibeb/themes`     | Tokens, 10 presets, `createTheme`, `ThemeProvider`, contrast audit       | Available |
-| `@tibeb/ui`         | Actions, form controls, overlays, data display (23 components)           | Available |
-| `@tibeb/navigation` | Tabs, breadcrumbs, pagination                                            | Available |
-| `@tibeb/feedback`   | Alerts, toasts with a `toast()` API                                      | Available |
-| `apps/docs`         | Documentation and live component gallery                                 | Available |
+| Package               | Purpose                                                                                  | Status    |
+| --------------------- | ---------------------------------------------------------------------------------------- | --------- |
+| `@tibeb/core`         | Shared types, component contracts, theme interfaces                                      | Available |
+| `@tibeb/utils`        | `cn`, locale-aware formatting (incl. Ethiopian calendar), guards                         | Available |
+| `@tibeb/hooks`        | Controllable state, media queries, disclosure, clipboard, scroll spy                     | Available |
+| `@tibeb/themes`       | Tokens, 10 presets, `createTheme`, `ThemeProvider`, contrast audit                       | Available |
+| `@tibeb/ui`           | Actions, form controls, overlays, data display (24 components)                           | Available |
+| `@tibeb/navigation`   | Tabs, breadcrumbs, pagination, stepper, navigation (mega) menu                           | Available |
+| `@tibeb/feedback`     | Alerts, toasts with a `toast()` API, empty states                                        | Available |
+| `@tibeb/overlays`     | Popover, drawer, confirm dialog, command palette, context menu                           | Available |
+| `@tibeb/forms`        | RHF + Zod forms, pickers, combobox, cascading select, color, rating, OTP                 | Available |
+| `@tibeb/editor`       | Rich text editor: self-hosted, themed TinyMCE that joins Field and forms                 | Available |
+| `@tibeb/tables`       | Data tables: server mode, facets, export, CSV import, card grid view                     | Available |
+| `@tibeb/charts`       | Line, area, bar, composed and donut charts with table views                              | Available |
+| `@tibeb/data-display` | Tree view, virtualized list, image gallery, kanban, timeline, stat card                  | Available |
+| `@tibeb/sound`        | Synthesized interface sounds with a user mute preference (opt-in)                        | Available |
+| `@tibeb/dashboard`    | App shells from configuration: layouts, navigation, header, widgets                      | Available |
+| `@tibeb/layouts`      | Page frames outside the app shell: website, auth (split, centered), status               | Available |
+| `@tibeb/pages`        | Ready pages on typed callbacks: auth, error, website, CRUD, analytics, settings, profile | Available |
+| `@tibeb/blocks`       | Website sections: hero, features, pricing, team, portfolio, FAQ, CTA                     | Available |
+| `templates/admin`     | Aksum Atelier admin template (`pnpm --filter @tibeb/template-admin dev`)                 | Available |
+| `apps/docs`           | Documentation and live component gallery                                                 | Available |
 
 See [docs/roadmap.md](docs/roadmap.md) for the full plan.
 
@@ -55,6 +84,8 @@ pnpm check       # lint, typecheck, test, build, verify packages, check formatti
 @import "@tibeb/ui/styles.css";
 @import "@tibeb/navigation/styles.css"; /* if used */
 @import "@tibeb/feedback/styles.css"; /* if used */
+@import "@tibeb/overlays/styles.css"; /* if used */
+@import "@tibeb/forms/styles.css"; /* if used; needs navigation and overlays too */
 ```
 
 ```tsx
@@ -89,6 +120,9 @@ packages/themes    Design tokens and theme engine
 packages/ui        Foundational components
 packages/navigation Tabs, breadcrumbs, pagination
 packages/feedback  Alerts and toasts
+packages/overlays  Popover, drawer, confirm dialog, command palette
+packages/forms     Form composition and validation (React Hook Form + Zod)
+packages/sound     Interface sounds (Web Audio)
 tooling/typescript Shared tsconfig presets
 tooling/eslint     Shared ESLint flat configs
 tooling/testing    Shared Vitest preset and DOM setup

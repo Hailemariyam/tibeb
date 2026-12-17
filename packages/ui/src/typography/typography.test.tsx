@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Heading, Text } from "./typography.js";
+import { Heading, Prose, Text } from "./typography.js";
 
 describe("Heading", () => {
   it("renders the level's element with a matching default size", () => {
@@ -41,5 +41,23 @@ describe("Text", () => {
     const text = screen.getByText("ETB 12,400");
     expect(text.tagName).toBe("SPAN");
     expect(text).toHaveClass("font-semibold");
+  });
+});
+
+describe("Prose", () => {
+  it("styles content it doesn't render itself, at a chosen size", () => {
+    render(
+      <Prose size="sm" aria-label="Article">
+        <h2>Payments</h2>
+        <p>
+          Read the <a href="/vat">VAT guide</a>.
+        </p>
+      </Prose>,
+    );
+    const prose = screen.getByLabelText("Article");
+    expect(prose).toHaveAttribute("data-slot", "prose");
+    expect(prose).toHaveClass("text-sm", "max-w-[70ch]");
+    expect(screen.getByRole("heading", { level: 2, name: "Payments" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "VAT guide" })).toHaveAttribute("href", "/vat");
   });
 });

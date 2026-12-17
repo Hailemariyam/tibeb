@@ -1,8 +1,12 @@
+"use client";
+
+import { useSound } from "@tibeb/sound";
 import { cn } from "@tibeb/utils";
 import { Check, ChevronRight, Circle } from "lucide-react";
 import { DropdownMenu as MenuPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { menuItem, popoverSurface } from "../internal/popover.js";
+import { usePortalContainer } from "../internal/portal-container.js";
 
 /**
  * A menu of actions or options opened from a button. Arrow keys move between items, typing
@@ -48,7 +52,7 @@ export function DropdownMenuContent({
   ...props
 }: DropdownMenuContentProps) {
   return (
-    <MenuPrimitive.Portal container={container}>
+    <MenuPrimitive.Portal container={usePortalContainer(container)}>
       <MenuPrimitive.Content
         data-slot="dropdown-menu-content"
         sideOffset={sideOffset}
@@ -76,8 +80,10 @@ export function DropdownMenuItem({
   className,
   variant = "default",
   inset = false,
+  onSelect,
   ...props
 }: DropdownMenuItemProps) {
+  const { play } = useSound();
   return (
     <MenuPrimitive.Item
       data-slot="dropdown-menu-item"
@@ -90,6 +96,10 @@ export function DropdownMenuItem({
         className,
       )}
       {...props}
+      onSelect={(event) => {
+        play("select");
+        onSelect?.(event);
+      }}
     />
   );
 }
@@ -101,13 +111,19 @@ const indicatorSlot =
 export function DropdownMenuCheckboxItem({
   className,
   children,
+  onCheckedChange,
   ...props
 }: ComponentProps<typeof MenuPrimitive.CheckboxItem>) {
+  const { play } = useSound();
   return (
     <MenuPrimitive.CheckboxItem
       data-slot="dropdown-menu-checkbox-item"
       className={cn(menuItem, "ps-8", className)}
       {...props}
+      onCheckedChange={(checked) => {
+        play(checked ? "toggleOn" : "toggleOff");
+        onCheckedChange?.(checked);
+      }}
     >
       <span className={indicatorSlot}>
         <MenuPrimitive.ItemIndicator>
@@ -123,13 +139,19 @@ export function DropdownMenuCheckboxItem({
 export function DropdownMenuRadioItem({
   className,
   children,
+  onSelect,
   ...props
 }: ComponentProps<typeof MenuPrimitive.RadioItem>) {
+  const { play } = useSound();
   return (
     <MenuPrimitive.RadioItem
       data-slot="dropdown-menu-radio-item"
       className={cn(menuItem, "ps-8", className)}
       {...props}
+      onSelect={(event) => {
+        play("select");
+        onSelect?.(event);
+      }}
     >
       <span className={indicatorSlot}>
         <MenuPrimitive.ItemIndicator>
@@ -224,7 +246,7 @@ export function DropdownMenuSubContent({
   ...props
 }: DropdownMenuSubContentProps) {
   return (
-    <MenuPrimitive.Portal container={container}>
+    <MenuPrimitive.Portal container={usePortalContainer(container)}>
       <MenuPrimitive.SubContent
         data-slot="dropdown-menu-sub-content"
         className={cn(

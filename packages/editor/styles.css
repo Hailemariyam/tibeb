@@ -1,0 +1,83 @@
+/*
+ * Registers @tibeb/editor with Tailwind CSS v4 so the utility classes its components use are
+ * generated in your stylesheet. It builds on @tibeb/ui, so import both after the theme bridge:
+ *
+ *   @import "tailwindcss";
+ *   @import "@tibeb/themes/tailwind.css";
+ *   @import "@tibeb/ui/styles.css";
+ *   @import "@tibeb/editor/styles.css";
+ *
+ * TinyMCE brings its own skin (light and dark), loaded with the editor; no CSS import is needed.
+ */
+@source "./src";
+@source not "./src/**/*.test.tsx";
+
+/*
+ * Fits TinyMCE's Oxide skin to the TIBEB theme. Oxide reads these variables with fallbacks,
+ * so the toolbar, menus and dialogs follow the active theme in light and dark mode. Menus and
+ * dialogs open at the end of <body>, outside the editor, hence the second selector.
+ */
+:where([data-slot="rich-text-editor"]) .tox,
+.tox.tox-tinymce-aux {
+  --tox-private-font-stack: var(--tb-font-sans);
+  --tox-private-text-color: var(--tb-surface-foreground);
+  --tox-private-text-color-muted: var(--tb-muted-foreground);
+  --tox-private-background-color: var(--tb-surface);
+  --tox-private-background-secondary: var(--tb-muted);
+  --tox-private-pop-background-color: var(--tb-surface);
+  --tox-private-field-background-color: var(--tb-surface);
+  --tox-private-comment-background-color: var(--tb-surface);
+  --tox-private-border-color: var(--tb-border);
+  --tox-private-pop-border-color: var(--tb-border);
+  --tox-private-separator-color: var(--tb-border);
+  --tox-private-color-tint: var(--tb-primary);
+  --tox-private-color-error: var(--tb-destructive);
+  --tox-private-dialog-body-link-color: var(--tb-primary);
+  --tox-private-toggled-background-color: color-mix(in oklab, var(--tb-primary) 22%, transparent);
+  --tox-private-keyboard-focus-outline-color: var(--tb-ring);
+  --tox-private-field-focus-box-shadow: 0 0 0 1px var(--tb-ring);
+  --tox-private-toolbar-button-disabled-text-color: color-mix(
+    in oklab,
+    var(--tb-surface-foreground) 45%,
+    transparent
+  );
+  --tox-private-control-border-radius: calc(var(--tb-radius) * 0.75);
+  --tox-private-panel-border-radius: var(--tb-radius);
+  --tox-private-bar-item-border-radius: calc(var(--tb-radius) * 0.5);
+}
+
+[data-slot="rich-text-editor"] .tox.tox-tinymce {
+  border: 1px solid var(--tb-input);
+  border-radius: calc(var(--tb-radius) * 0.75);
+  background-color: var(--tb-surface);
+  box-shadow: var(--tb-shadow-xs);
+}
+
+[data-slot="rich-text-editor"][data-invalid] .tox.tox-tinymce {
+  border-color: var(--tb-destructive);
+}
+
+[data-slot="rich-text-editor"][data-disabled] .tox.tox-tinymce {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+[data-slot="rich-text-editor"] .tox .tox-edit-area__iframe {
+  background-color: var(--tb-surface);
+}
+
+/* The focus ring of the text area, in the theme's ring color. */
+[data-slot="rich-text-editor"] .tox .tox-edit-area::before {
+  border-color: var(--tb-ring);
+  border-radius: 0 0 calc(var(--tb-radius) * 0.75) calc(var(--tb-radius) * 0.75);
+}
+
+[data-slot="rich-text-editor"][data-invalid] .tox .tox-edit-area::before {
+  border-color: var(--tb-destructive);
+}
+
+@media (forced-colors: active) {
+  [data-slot="rich-text-editor"] .tox .tox-edit-area::before {
+    border-color: Highlight;
+  }
+}

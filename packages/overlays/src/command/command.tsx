@@ -1,7 +1,8 @@
 "use client";
 
 import { useControllableState, useKeyboardShortcut } from "@tibeb/hooks";
-import { Dialog, DialogContent, DialogDescription, DialogTitle, menuItemClasses } from "@tibeb/ui";
+import { useSound, type SoundName } from "@tibeb/sound";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@tibeb/ui";
 import { cn } from "@tibeb/utils";
 import { Command as CommandPrimitive } from "cmdk";
 import { Search } from "lucide-react";
@@ -112,19 +113,31 @@ export function CommandSeparator({
   );
 }
 
+export interface CommandItemProps extends ComponentProps<typeof CommandPrimitive.Item> {
+  /** Sound played when the item runs. Defaults to "select"; `false` for silence. */
+  sound?: SoundName | false;
+}
+
 /** A command. `onSelect` runs on click and on Enter. */
-export function CommandItem({ className, ...props }: ComponentProps<typeof CommandPrimitive.Item>) {
+export function CommandItem({ className, onSelect, sound = "select", ...props }: CommandItemProps) {
+  const { play } = useSound();
   return (
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        menuItemClasses,
-        // cmdk marks state with data-selected="true" and data-disabled="true".
+        "relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none",
+        // cmdk writes data-selected and data-disabled as "true"/"false" on every item, so match
+        // the value: the presence-based variants used by Radix menus would match "false" too.
         "data-[selected=true]:bg-muted data-[selected=true]:text-foreground",
         "data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50",
+        "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         className,
       )}
       {...props}
+      onSelect={(value) => {
+        if (sound) play(sound);
+        onSelect?.(value);
+      }}
     />
   );
 }
@@ -150,6 +163,13 @@ export interface CommandDialogProps extends Omit<ComponentProps<typeof Command>,
   title?: string;
   /** Accessible description. Defaults to "Search for a page or action". */
   description?: string;
+  /**
+   * Called as the palette closes, before focus returns to where it was. Call
+   * `event.preventDefault()` to place focus yourself, e.g. after a command navigates.
+   */
+  onCloseAutoFocus?: (event: Event) => void;
+  /** Element to portal into. Defaults to `document.body`. */
+  container?: ComponentProps<typeof DialogContent>["container"];
   children: ReactNode;
 }
 
@@ -164,6 +184,8 @@ export function CommandDialog({
   shortcut,
   title = "Command palette",
   description = "Search for a page or action",
+  onCloseAutoFocus,
+  container,
   className,
   children,
   ...props
@@ -182,8 +204,13 @@ export function CommandDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent
         showCloseButton={false}
+        container={container}
         className="mt-[10dvh] max-w-xl gap-0 self-start overflow-hidden p-0"
-        {...returnFocus}
+        onOpenAutoFocus={returnFocus.onOpenAutoFocus}
+        onCloseAutoFocus={(event) => {
+          onCloseAutoFocus?.(event);
+          returnFocus.onCloseAutoFocus(event);
+        }}
       >
         <DialogTitle className="sr-only">{title}</DialogTitle>
         <DialogDescription className="sr-only">{description}</DialogDescription>

@@ -107,6 +107,60 @@ describe("ConfirmDialog", () => {
     );
     expect(await screen.findByRole("alert")).toHaveTextContent("Something went wrong. Try again.");
   });
+
+  it("asks for the name to be typed before an action that can't be undone", async () => {
+    const user = userEvent.setup();
+    const onConfirm = vi.fn();
+    render(
+      <ConfirmDialog
+        trigger={<Button variant="destructive">Delete workspace</Button>}
+        title="Delete Selam Coffee?"
+        tone="destructive"
+        confirmLabel="Delete workspace"
+        confirmText="Selam Coffee"
+        onConfirm={onConfirm}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Delete workspace" }));
+    const dialog = screen.getByRole("alertdialog");
+    const field = screen.getByRole("textbox", { name: "Type Selam Coffee to confirm" });
+    expect(field).toHaveFocus();
+
+    await user.click(screen.getByRole("button", { name: "Delete workspace" }));
+    expect(onConfirm).not.toHaveBeenCalled();
+    expect(screen.getByRole("alert")).toHaveTextContent("Type Selam Coffee exactly to confirm.");
+    expect(field).toHaveFocus();
+
+    await user.type(field, "Selam Coffe{Enter}");
+    expect(onConfirm).not.toHaveBeenCalled();
+    // Enter in the box confirms once the text matches.
+    await user.type(field, "e{Enter}");
+    expect(onConfirm).toHaveBeenCalledOnce();
+    expect(dialog).not.toBeInTheDocument();
+  });
+
+  it("lets the caller place focus when the dialog closes", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <Button>Invoices</Button>
+        <ConfirmDialog
+          trigger={<Button>Delete invoice</Button>}
+          title="Delete invoice INV-1042?"
+          confirmLabel="Delete"
+          onConfirm={() => undefined}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            screen.getByRole("button", { name: "Invoices" }).focus();
+          }}
+        />
+      </>,
+    );
+    await user.click(screen.getByRole("button", { name: "Delete invoice" }));
+    await user.click(screen.getByRole("button", { name: "Delete" }));
+    expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Invoices" })).toHaveFocus();
+  });
 });
 
 function Archive({ onResult }: { onResult: (confirmed: boolean) => void }) {

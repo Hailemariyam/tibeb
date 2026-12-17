@@ -1,11 +1,12 @@
 "use client";
 
+import { useSound, type SoundName } from "@tibeb/sound";
 import { Button, Spinner } from "@tibeb/ui";
 import { cn } from "@tibeb/utils";
 import { cva } from "class-variance-authority";
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 import { Toast as ToastPrimitive } from "radix-ui";
-import { useEffect, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import { toastStore, type ToastRecord, type ToastTone } from "./toast-store.js";
 
 export type ToastPosition =
@@ -28,6 +29,16 @@ const viewportVariants = cva(
     defaultVariants: { position: "bottom-end" },
   },
 );
+
+/** The sound each tone plays when a toast appears. Loading is silent; its outcome is not. */
+const toneSounds: Record<ToastTone, SoundName | false> = {
+  neutral: "notification",
+  info: "notification",
+  success: "success",
+  warning: "warning",
+  destructive: "error",
+  loading: false,
+};
 
 const toneIcons: Record<ToastTone, ReactNode> = {
   neutral: null,
@@ -114,6 +125,16 @@ export function Toaster({
 
 function ToastItem({ toast, closeLabel }: { toast: ToastRecord; closeLabel: string }) {
   const icon = toneIcons[toast.tone];
+  const { play } = useSound();
+  // Sound once per tone: when the toast appears, and again if it changes tone (a promise toast
+  // going from loading to success). The ref also stops repeats when the effect re-runs.
+  const announcedTone = useRef<ToastTone | null>(null);
+  const sound = toast.sound ?? toneSounds[toast.tone];
+  useEffect(() => {
+    if (announcedTone.current === toast.tone) return;
+    announcedTone.current = toast.tone;
+    if (sound) play(sound);
+  }, [toast.tone, sound, play]);
   return (
     <ToastPrimitive.Root
       data-slot="toast"

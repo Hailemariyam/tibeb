@@ -11,6 +11,9 @@ export default function ButtonVariants() {
       <Button variant="ghost">Ghost</Button>
       <Button variant="link">Link</Button>
       <Button variant="destructive">Delete</Button>
+      <div className="rounded-lg bg-primary p-2">
+        <Button variant="inverse">Inverse</Button>
+      </div>
     </>
   );
 }

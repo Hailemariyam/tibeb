@@ -1,4 +1,7 @@
+"use client";
+
 import type { AsChildProps } from "@tibeb/core";
+import { useSound, type SoundName } from "@tibeb/sound";
 import { cn } from "@tibeb/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
@@ -17,15 +20,22 @@ export const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-        secondary: "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/90",
-        accent: "bg-accent text-accent-foreground shadow-xs hover:bg-accent/90",
+        primary: "bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover",
+        secondary: "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary-hover",
+        accent: "bg-accent text-accent-foreground shadow-xs hover:bg-accent-hover",
         outline:
           "border border-input bg-surface text-surface-foreground shadow-xs backdrop-surface hover:bg-muted hover:text-foreground",
-        soft: "bg-primary-soft text-primary-emphasis hover:bg-primary/20",
+        soft: "bg-primary-soft text-primary-emphasis hover:bg-primary-soft-hover",
         ghost: "text-foreground hover:bg-muted",
+        /**
+         * For actions on a primary-colored panel. The hover adds a shadow instead of a fill,
+         * so the pair keeps the contrast the theme guarantees.
+         */
+        inverse:
+          "bg-primary-foreground text-primary shadow-xs hover:shadow-md hover:ring-2 hover:ring-primary-foreground/40",
         link: "text-primary underline-offset-4 hover:underline",
-        destructive: "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive/90",
+        destructive:
+          "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive-hover",
       },
       size: {
         sm: "h-control-sm gap-1.5 px-3 text-sm",
@@ -60,6 +70,12 @@ export interface ButtonProps
   startIcon?: ReactNode;
   /** Icon rendered after the label. Hidden while loading. */
   endIcon?: ReactNode;
+  /**
+   * Sound played when pressed, inside a SoundProvider. Defaults to a soft "tap", except for
+   * buttons that open a menu or dialog (the overlay has its own sound) and submit buttons (the
+   * form's outcome does). Pass `false` for silence.
+   */
+  sound?: SoundName | false;
 }
 
 /**
@@ -81,11 +97,15 @@ export function Button({
   disabled = false,
   type,
   onClick,
+  sound,
   children,
   ...props
 }: ButtonProps) {
   const classes = cn(buttonVariants({ variant, size, fullWidth }), className);
   const blocked = disabled || loading;
+  const { play } = useSound();
+  const opensOverlay = Boolean(props["aria-haspopup"]) || props["aria-expanded"] !== undefined;
+  const pressSound = sound ?? (opensOverlay || type === "submit" ? false : "tap");
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
     if (blocked) {
@@ -93,6 +113,7 @@ export function Button({
       return;
     }
     onClick?.(event);
+    if (pressSound && !event.defaultPrevented) play(pressSound);
   };
 
   const leading = loading ? <Spinner decorative size="sm" /> : startIcon;

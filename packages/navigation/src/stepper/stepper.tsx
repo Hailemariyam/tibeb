@@ -1,3 +1,6 @@
+"use client";
+
+import { useSound } from "@tibeb/sound";
 import { cn } from "@tibeb/utils";
 import { Check } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
@@ -44,8 +47,9 @@ export function getStepStatus(index: number, current: number): StepStatus {
 /**
  * Shows where the user is in a multi-step process. Each step's status is conveyed by its marker,
  * by `aria-current="step"`, and by a status word for screen readers, never by colour alone.
- * In the horizontal layout, titles are visually hidden on small screens to keep the markers on
- * one line; show the current step's title nearby (MultiStepForm does).
+ * In the horizontal layout, titles are visually hidden when the stepper is narrower than 32rem,
+ * and descriptions below 56rem, to keep the markers on one line; show the current step's title
+ * nearby (MultiStepForm does).
  */
 export function Stepper({
   steps,
@@ -58,12 +62,14 @@ export function Stepper({
   ...props
 }: StepperProps) {
   const vertical = orientation === "vertical";
+  const { play } = useSound();
   return (
     <nav
       data-slot="stepper"
       data-orientation={orientation}
       aria-label={ariaLabel}
-      className={className}
+      // Container queries: the layout follows the space the stepper has, not the viewport.
+      className={cn("@container", className)}
       {...props}
     >
       <ol className={cn(vertical ? "grid" : "flex items-start")}>
@@ -88,7 +94,7 @@ export function Stepper({
               <span
                 className={cn(
                   "grid min-w-0 gap-0.5 text-start",
-                  vertical ? "pt-1" : "max-sm:sr-only sm:pt-1",
+                  vertical ? "pt-1" : "@max-lg:sr-only @lg:pt-1",
                 )}
               >
                 <span
@@ -106,8 +112,8 @@ export function Stepper({
                     data-slot="stepper-description"
                     className={cn(
                       "text-xs text-muted-foreground",
-                      // Descriptions only fit the horizontal layout on wide screens.
-                      !vertical && "max-lg:sr-only",
+                      // Descriptions only fit the horizontal layout when it is wide.
+                      !vertical && "@max-4xl:sr-only",
                     )}
                   >
                     {step.description}
@@ -134,7 +140,14 @@ export function Stepper({
               )}
             >
               {selectable ? (
-                <button type="button" className={itemClasses} onClick={() => onStepSelect?.(index)}>
+                <button
+                  type="button"
+                  className={itemClasses}
+                  onClick={() => {
+                    play("step");
+                    onStepSelect?.(index);
+                  }}
+                >
                   {content}
                 </button>
               ) : (

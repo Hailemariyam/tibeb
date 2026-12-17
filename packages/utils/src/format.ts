@@ -67,6 +67,30 @@ export function formatCompactNumber(value: number, options: FormatNumberOptions 
   return formatNumber(value, { notation: "compact", maximumFractionDigits: 1, ...options });
 }
 
+const FILE_SIZE_UNITS = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"] as const;
+
+/**
+ * Format a number of bytes with the largest unit that keeps it above 1, e.g. `formatFileSize(
+ * 2_411_724)` → "2.3 MB". Uses 1024 bytes per kilobyte, as upload limits usually do.
+ */
+export function formatFileSize(bytes: number, options: FormatNumberOptions = {}): string {
+  if (!Number.isFinite(bytes) || bytes < 0) return options.fallback ?? DEFAULT_FALLBACK;
+  let value = bytes;
+  let unit = 0;
+  while (value >= 1024 && unit < FILE_SIZE_UNITS.length - 1) {
+    value /= 1024;
+    unit += 1;
+  }
+  return formatNumber(value, {
+    style: "unit",
+    unit: FILE_SIZE_UNITS[unit],
+    // "512 bytes" reads better than the short form "512 byte"; larger units use "kB", "MB".
+    unitDisplay: unit === 0 ? "long" : "short",
+    maximumFractionDigits: unit === 0 ? 0 : 1,
+    ...options,
+  });
+}
+
 /** Convert a date-like value to a valid `Date`, or `null` when it is not a valid date. */
 export function toDate(value: DateInput): Date | null {
   const date = value instanceof Date ? new Date(value.getTime()) : new Date(value);

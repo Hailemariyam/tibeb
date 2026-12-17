@@ -1,6 +1,10 @@
 import "@testing-library/jest-dom/vitest";
-import { cleanup } from "@testing-library/react";
+import { cleanup, configure } from "@testing-library/react";
 import { afterEach } from "vitest";
+
+// findBy* and waitFor give up after 1 s by default. Under `pnpm check` every package's suite
+// runs at once, and a lazily imported module (the editor, for example) can take longer to load.
+configure({ asyncUtilTimeout: 5_000 });
 
 afterEach(() => {
   cleanup();
@@ -46,4 +50,11 @@ if (typeof window.ResizeObserver !== "function") {
 
 if (typeof Element.prototype.scrollIntoView !== "function") {
   Element.prototype.scrollIntoView = function scrollIntoView() {};
+}
+
+// input-otp checks for password manager badges with elementFromPoint, which jsdom lacks.
+if (typeof document.elementFromPoint !== "function") {
+  document.elementFromPoint = function elementFromPoint() {
+    return null;
+  };
 }

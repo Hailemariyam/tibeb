@@ -1,5 +1,6 @@
 "use client";
 
+import { useSound } from "@tibeb/sound";
 import type { ControlSize } from "@tibeb/core";
 import { cn } from "@tibeb/utils";
 import { cva } from "class-variance-authority";
@@ -9,13 +10,24 @@ import type { ComponentProps } from "react";
 import { useFieldControlProps } from "../field/field.js";
 import { controlSizes, controlSurface } from "../internal/control.js";
 import { menuItem, popoverSurface } from "../internal/popover.js";
+import { usePortalContainer } from "../internal/portal-container.js";
 
 /**
  * Root of a select. Controlled with `value` + `onValueChange`, or uncontrolled with
  * `defaultValue`. Pass `name` to submit the value with a form.
  */
-export function Select(props: ComponentProps<typeof SelectPrimitive.Root>) {
-  return <SelectPrimitive.Root data-slot="select" {...props} />;
+export function Select({ onValueChange, ...props }: ComponentProps<typeof SelectPrimitive.Root>) {
+  const { play } = useSound();
+  return (
+    <SelectPrimitive.Root
+      data-slot="select"
+      {...props}
+      onValueChange={(value) => {
+        play("select");
+        onValueChange?.(value);
+      }}
+    />
+  );
 }
 
 export function SelectGroup(props: ComponentProps<typeof SelectPrimitive.Group>) {
@@ -127,7 +139,7 @@ export function SelectContent({
 }: SelectContentProps) {
   const popper = position === "popper";
   return (
-    <SelectPrimitive.Portal container={container}>
+    <SelectPrimitive.Portal container={usePortalContainer(container)}>
       <SelectPrimitive.Content
         data-slot="select-content"
         position={position}

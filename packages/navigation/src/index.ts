@@ -10,6 +10,19 @@ export {
   type BreadcrumbLinkProps,
 } from "./breadcrumb/breadcrumb.js";
 export {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuIndicator,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+  navigationMenuTriggerStyle,
+  type NavigationMenuLinkProps,
+  type NavigationMenuProps,
+} from "./navigation-menu/navigation-menu.js";
+export {
   getPaginationItems,
   type GetPaginationItemsOptions,
   type PaginationItem,

@@ -3,6 +3,7 @@ export {
   useControllableState,
   type UseControllableStateOptions,
 } from "./use-controllable-state.js";
+export { useCountdown, useNow, type UseCountdownReturn } from "./use-countdown.js";
 export {
   useCopyToClipboard,
   type UseCopyToClipboardOptions,
@@ -27,3 +28,5 @@ export {
   usePrefersReducedMotion,
   type UseMediaQueryOptions,
 } from "./use-media-query.js";
+export { useOnlineStatus } from "./use-online-status.js";
+export { useScrollSpy, type UseScrollSpyOptions } from "./use-scroll-spy.js";

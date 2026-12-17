@@ -15,6 +15,7 @@ import {
 } from "react";
 import { createTheme } from "./create-theme.js";
 import { themeToCss, themeToCssVariables } from "./css.js";
+import { hasPalette, paletteColorScheme, type ThemePaletteName } from "./palettes.js";
 import {
   DEFAULT_STORAGE_KEY,
   getThemeScript,
@@ -25,10 +26,13 @@ import {
 export interface ThemeContextValue {
   /** The active theme. */
   theme: Theme;
-  /** The user's preference, which may be `system`. */
+  /** The user's preference: light, dark, system or a custom mode name. */
   mode: ThemeMode;
-  /** The mode actually applied: `light` or `dark`. */
+  /** The color scheme actually applied: `light` or `dark`. A custom mode reports its base. */
   resolvedMode: ResolvedThemeMode;
+  /** The palette actually applied: `light`, `dark` or a custom mode name. */
+  activeMode: ThemePaletteName;
+  /** Change the preference. Throws for a name the theme does not define. */
   setMode: (mode: ThemeMode) => void;
 }
 
@@ -44,10 +48,9 @@ function getDefaultTheme(): Theme {
 // Mode persistence: a tiny external store over localStorage that also follows other tabs.
 const storageListeners = new Set<() => void>();
 
-function readStoredMode(key: string): ThemeMode | null {
+function readStoredMode(key: string): string | null {
   try {
-    const value = window.localStorage.getItem(key);
-    return isThemeMode(value) ? value : null;
+    return window.localStorage.getItem(key);
   } catch {
     return null;
   }
@@ -123,15 +126,21 @@ export function ThemeProvider({
     () => null,
   );
   const [localMode, setLocalMode] = useState<ThemeMode | null>(null);
-  const mode = controlledMode ?? storedMode ?? localMode ?? defaultMode ?? theme.defaultMode;
+  const customNames = Object.keys(theme.customModes);
+  // The first preference this theme understands. A stored custom mode that the current theme
+  // lacks (for example after switching themes) falls through to the defaults.
+  const mode =
+    [controlledMode, storedMode, localMode, defaultMode, theme.defaultMode].find(
+      (candidate): candidate is ThemeMode => isThemeMode(candidate, customNames),
+    ) ?? "system";
 
   const prefersDark = usePrefersDarkMode();
-  const resolvedMode: ResolvedThemeMode =
-    mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+  const activeMode: ThemePaletteName = mode === "system" ? (prefersDark ? "dark" : "light") : mode;
+  const resolvedMode = paletteColorScheme(theme, activeMode);
 
   const setMode = useCallback(
     (next: ThemeMode) => {
-      if (!isThemeMode(next)) {
+      if (!isThemeMode(next, Object.keys(theme.customModes))) {
         throw new Error(`[tibeb] Invalid theme mode ${JSON.stringify(next)}.`);
       }
       if (controlledMode === undefined) {
@@ -140,7 +149,7 @@ export function ThemeProvider({
       }
       onModeChange?.(next);
     },
-    [controlledMode, storageKey, onModeChange],
+    [controlledMode, storageKey, onModeChange, theme.customModes],
   );
 
   useIsomorphicLayoutEffect(() => {
@@ -148,14 +157,15 @@ export function ThemeProvider({
     const restoreTransitions = disableTransitionOnChange ? suspendTransitions() : undefined;
     root.classList.toggle("dark", resolvedMode === "dark");
     root.style.colorScheme = resolvedMode;
+    root.dataset.mode = activeMode;
     root.dataset.theme = theme.name;
     restoreTransitions?.();
-  }, [resolvedMode, theme.name, disableTransitionOnChange]);
+  }, [resolvedMode, activeMode, theme.name, disableTransitionOnChange]);
 
   const css = useMemo(() => themeToCss(theme), [theme]);
   const value = useMemo<ThemeContextValue>(
-    () => ({ theme, mode, resolvedMode, setMode }),
-    [theme, mode, resolvedMode, setMode],
+    () => ({ theme, mode, resolvedMode, activeMode, setMode }),
+    [theme, mode, resolvedMode, activeMode, setMode],
   );
 
   return (
@@ -169,6 +179,14 @@ export function ThemeProvider({
 }
 
 /** Read and change the active theme mode. Must be used inside `ThemeProvider`. */
+/**
+ * The theme context, or null outside a `ThemeProvider`. For components that offer theme controls
+ * only when an application manages themes, such as a dashboard's mode switcher.
+ */
+export function useOptionalTheme(): ThemeContextValue | null {
+  return use(ThemeContext);
+}
+
 export function useTheme(): ThemeContextValue {
   const value = use(ThemeContext);
   if (!value) {
@@ -180,8 +198,11 @@ export function useTheme(): ThemeContextValue {
 export interface ThemeScopeProps extends ComponentProps<"div"> {
   /** Theme for this region. Defaults to the surrounding provider's theme. */
   theme?: Theme;
-  /** Mode for this region. Defaults to the surrounding provider's resolved mode. */
-  mode?: ResolvedThemeMode;
+  /**
+   * Mode for this region: light, dark or one of the theme's custom modes. Defaults to the
+   * surrounding provider's active mode when this theme has it, otherwise its color scheme.
+   */
+  mode?: ThemePaletteName;
 }
 
 /**
@@ -197,14 +218,20 @@ export function ThemeScope({
 }: ThemeScopeProps) {
   const context = use(ThemeContext);
   const theme = themeProp ?? context?.theme ?? getDefaultTheme();
-  const mode = modeProp ?? context?.resolvedMode ?? "light";
+  const inherited =
+    context && hasPalette(theme, context.activeMode) ? context.activeMode : context?.resolvedMode;
+  const mode = modeProp ?? inherited ?? "light";
+  const colorScheme = paletteColorScheme(theme, mode);
   const variables = useMemo(() => themeToCssVariables(theme, mode), [theme, mode]);
 
   const scopeStyle: CSSProperties = {
     ...(variables as CSSProperties),
-    colorScheme: mode,
+    colorScheme,
     color: "var(--tb-foreground)",
     fontFamily: "var(--tb-font-sans)",
+    fontSize: "var(--tb-font-size)",
+    fontWeight: "var(--tb-font-weight)",
+    letterSpacing: "var(--tb-letter-spacing)",
     lineHeight: "var(--tb-line-height)",
     ...style,
   };
@@ -212,8 +239,9 @@ export function ThemeScope({
   return (
     <div
       data-theme={theme.name}
+      data-mode={mode}
       {...props}
-      className={className ? `${mode} ${className}` : mode}
+      className={className ? `${colorScheme} ${className}` : colorScheme}
       style={scopeStyle}
     />
   );
@@ -229,5 +257,6 @@ export interface ThemeScriptProps extends ThemeScriptOptions {
  * `suppressHydrationWarning` to `<html>`. For Vite apps, inline `getThemeScript()` in index.html.
  */
 export function ThemeScript({ nonce, ...options }: ThemeScriptProps) {
+  // Pass `theme` when it has custom modes, so a stored custom mode applies before first paint.
   return <script nonce={nonce} dangerouslySetInnerHTML={{ __html: getThemeScript(options) }} />;
 }

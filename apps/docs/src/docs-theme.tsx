@@ -1,13 +1,14 @@
-import type { Density, RadiusPreset } from "@tibeb/core";
-import { createTheme, isThemePresetName, ThemeProvider, type ThemePresetName } from "@tibeb/themes";
+import { createTheme, ThemeProvider } from "@tibeb/themes";
+import { DirectionProvider } from "@tibeb/ui";
 import { createContext, use, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  DEFAULT_SETTINGS,
+  parseSettings,
+  toThemeOptions,
+  type DocsThemeSettings,
+} from "./theme-config.js";
 
-export interface DocsThemeSettings {
-  preset: ThemePresetName;
-  /** `preset` keeps the preset's own value. */
-  radius: RadiusPreset | "preset";
-  density: Density | "preset";
-}
+export type { DocsThemeSettings } from "./theme-config.js";
 
 interface DocsThemeContextValue {
   settings: DocsThemeSettings;
@@ -16,39 +17,19 @@ interface DocsThemeContextValue {
 }
 
 const STORAGE_KEY = "tibeb-docs-theme";
-const DEFAULT_SETTINGS: DocsThemeSettings = {
-  preset: "modern-saas",
-  radius: "preset",
-  density: "preset",
-};
-
-const RADII = new Set(["none", "small", "medium", "large", "xl", "preset"]);
-const DENSITIES = new Set(["compact", "comfortable", "spacious", "preset"]);
 
 function readSettings(): DocsThemeSettings {
   try {
-    const raw: unknown = JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null");
-    if (raw && typeof raw === "object") {
-      const value = raw as Record<string, unknown>;
-      return {
-        preset: isThemePresetName(value.preset) ? value.preset : DEFAULT_SETTINGS.preset,
-        radius: RADII.has(value.radius as string)
-          ? (value.radius as DocsThemeSettings["radius"])
-          : "preset",
-        density: DENSITIES.has(value.density as string)
-          ? (value.density as DocsThemeSettings["density"])
-          : "preset",
-      };
-    }
+    return parseSettings(JSON.parse(window.localStorage.getItem(STORAGE_KEY) ?? "null"));
   } catch {
     // Ignore unreadable settings and fall back to the defaults.
+    return DEFAULT_SETTINGS;
   }
-  return DEFAULT_SETTINGS;
 }
 
 const DocsThemeContext = createContext<DocsThemeContextValue | null>(null);
 
-/** Holds the documentation site's theme playground settings and applies them. */
+/** Holds the documentation site's theme and direction settings and applies them. */
 export function DocsThemeProvider({ children }: { children: ReactNode }) {
   const [settings, setSettings] = useState<DocsThemeSettings>(readSettings);
 
@@ -60,17 +41,7 @@ export function DocsThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [settings]);
 
-  const theme = useMemo(
-    () =>
-      createTheme({
-        preset: settings.preset,
-        appearance: {
-          radius: settings.radius === "preset" ? undefined : settings.radius,
-          density: settings.density === "preset" ? undefined : settings.density,
-        },
-      }),
-    [settings],
-  );
+  const theme = useMemo(() => createTheme(toThemeOptions(settings)), [settings]);
 
   const value = useMemo<DocsThemeContextValue>(
     () => ({
@@ -83,9 +54,11 @@ export function DocsThemeProvider({ children }: { children: ReactNode }) {
 
   return (
     <DocsThemeContext value={value}>
-      <ThemeProvider theme={theme} storageKey="tibeb-docs-mode" disableTransitionOnChange>
-        {children}
-      </ThemeProvider>
+      <DirectionProvider dir={settings.dir}>
+        <ThemeProvider theme={theme} storageKey="tibeb-docs-mode" disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
+      </DirectionProvider>
     </DocsThemeContext>
   );
 }

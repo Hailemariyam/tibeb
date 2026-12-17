@@ -1,3 +1,6 @@
+"use client";
+
+import { useOverlayState, usePortalContainer } from "@tibeb/ui";
 import { cn } from "@tibeb/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
@@ -10,8 +13,11 @@ export type DrawerProps = Omit<ComponentProps<typeof DialogPrimitive.Root>, "mod
  * A panel that slides in from an edge of the screen for navigation, filters or detail views.
  * It is modal: focus moves into it, stays there, and returns to the trigger when it closes.
  */
-export function Drawer(props: DrawerProps) {
-  return <DialogPrimitive.Root data-slot="drawer" {...props} />;
+export function Drawer({ open, defaultOpen, onOpenChange, ...props }: DrawerProps) {
+  const [state, setState] = useOverlayState({ open, defaultOpen, onOpenChange });
+  return (
+    <DialogPrimitive.Root data-slot="drawer" open={state} onOpenChange={setState} {...props} />
+  );
 }
 
 export function DrawerTrigger(props: ComponentProps<typeof DialogPrimitive.Trigger>) {
@@ -84,7 +90,7 @@ export function DrawerContent({
   ...props
 }: DrawerContentProps) {
   return (
-    <DialogPrimitive.Portal container={container}>
+    <DialogPrimitive.Portal container={usePortalContainer(container)}>
       <DialogPrimitive.Overlay
         data-slot="drawer-overlay"
         className="fixed inset-0 z-50 bg-scrim data-[state=open]:animate-fade-in data-[state=closed]:animate-fade-out motion-reduce:animate-none"

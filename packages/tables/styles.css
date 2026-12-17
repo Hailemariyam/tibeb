@@ -1,0 +1,22 @@
+/*
+ * Registers @tibeb/tables with Tailwind CSS v4 so the utility classes its components use are
+ * generated in your stylesheet. Import it after the theme bridge and @tibeb/ui:
+ *
+ *   @import "tailwindcss";
+ *   @import "@tibeb/themes/tailwind.css";
+ *   @import "@tibeb/ui/styles.css";
+ *   @import "@tibeb/tables/styles.css";
+ */
+@source "./src";
+@source not "./src/**/*.test.tsx";
+
+/* The progress bar a server table shows while it loads the next page. Logical margins, so it
+   runs from the start edge in right-to-left pages too. */
+@keyframes tb-data-table-progress {
+  from {
+    margin-inline-start: -33%;
+  }
+  to {
+    margin-inline-start: 100%;
+  }
+}

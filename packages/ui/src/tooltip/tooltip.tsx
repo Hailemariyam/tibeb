@@ -3,6 +3,7 @@
 import { cn } from "@tibeb/utils";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { createContext, use, type ComponentProps } from "react";
+import { usePortalContainer } from "../internal/portal-container.js";
 
 const ProviderPresentContext = createContext(false);
 
@@ -53,7 +54,7 @@ export function TooltipContent({
   ...props
 }: TooltipContentProps) {
   return (
-    <TooltipPrimitive.Portal container={container}>
+    <TooltipPrimitive.Portal container={usePortalContainer(container)}>
       <TooltipPrimitive.Content
         data-slot="tooltip-content"
         sideOffset={sideOffset}

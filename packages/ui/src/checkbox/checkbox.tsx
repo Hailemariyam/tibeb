@@ -1,5 +1,6 @@
 "use client";
 
+import { useSound } from "@tibeb/sound";
 import { cn } from "@tibeb/utils";
 import { cva } from "class-variance-authority";
 import { Check, Minus } from "lucide-react";
@@ -45,8 +46,10 @@ export function Checkbox({
   size,
   invalid,
   "aria-invalid": ariaInvalid,
+  onCheckedChange,
   ...props
 }: CheckboxProps) {
+  const { play } = useSound();
   const ownInvalid = invalid || ariaInvalid || undefined;
   const fieldProps = useFieldControlProps({ ...props, "aria-invalid": ownInvalid });
   return (
@@ -56,6 +59,10 @@ export function Checkbox({
       className={cn(checkboxVariants({ size }), className)}
       {...props}
       {...fieldProps}
+      onCheckedChange={(checked) => {
+        play(checked === true ? "toggleOn" : "toggleOff");
+        onCheckedChange?.(checked);
+      }}
     >
       <CheckboxPrimitive.Indicator
         data-slot="checkbox-indicator"

@@ -8,7 +8,7 @@ export function ButtonPage() {
     <DocPage
       eyebrow="Actions"
       title="Button"
-      description="Triggers an action. Supports eight variants, density-aware sizes, icons, a focus-preserving loading state and rendering as a link."
+      description="Triggers an action. Supports nine variants, density-aware sizes, icons, a focus-preserving loading state and rendering as a link."
     >
       <Section title="Import">
         <CodeBlock label="Import" code={`import { Button } from "@tibeb/ui";`} />
@@ -54,9 +54,9 @@ export function ButtonPage() {
           rows={[
             {
               name: "variant",
-              type: '"primary" | "secondary" | "accent" | "outline" | "soft" | "ghost" | "link" | "destructive"',
+              type: '"primary" | "secondary" | "accent" | "outline" | "soft" | "ghost" | "link" | "destructive" | "inverse"',
               default: '"primary"',
-              description: "Visual style.",
+              description: "Visual style. Inverse is for actions on a primary-colored panel.",
             },
             {
               name: "size",

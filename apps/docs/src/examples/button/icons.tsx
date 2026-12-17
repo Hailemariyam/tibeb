@@ -8,7 +8,7 @@ export default function ButtonWithIcons() {
       <Button variant="outline" startIcon={<Download />}>
         Export CSV
       </Button>
-      <Button variant="soft" endIcon={<ArrowRight />}>
+      <Button variant="soft" endIcon={<ArrowRight className="rtl:rotate-180" />}>
         Continue to payment
       </Button>
     </>

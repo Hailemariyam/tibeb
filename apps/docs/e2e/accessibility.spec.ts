@@ -1,21 +1,34 @@
 import { expect, test } from "@playwright/test";
-import { openRoute, readRoutes, scan, applyTheme, type Mode } from "./helpers.js";
+import {
+  applyTheme,
+  openRoute,
+  readRoutes,
+  ROUTE_PARTS,
+  routePart,
+  scan,
+  type Mode,
+} from "./helpers.js";
 
-test.describe.configure({ timeout: 120_000 });
+// Each test visits several pages; the budget leaves room for a busy machine.
+test.describe.configure({ timeout: 300_000 });
 
 const modes: Mode[] = ["light", "dark"];
 
 for (const mode of modes) {
-  test(`every page passes WCAG 2.2 AA checks in ${mode} mode`, async ({ page }) => {
-    await applyTheme(page, mode);
-    const routes = await readRoutes(page);
-    for (const route of routes) {
-      await test.step(route, async () => {
-        await openRoute(page, route);
-        expect.soft(await scan(page), `${route} (${mode})`).toEqual([]);
-      });
-    }
-  });
+  for (let part = 0; part < ROUTE_PARTS; part++) {
+    test(`every page passes WCAG 2.2 AA checks in ${mode} mode (part ${part + 1} of ${ROUTE_PARTS})`, async ({
+      page,
+    }) => {
+      await applyTheme(page, mode);
+      const routes = routePart(await readRoutes(page), part);
+      for (const route of routes) {
+        await test.step(route, async () => {
+          await openRoute(page, route);
+          expect.soft(await scan(page), `${route} (${mode})`).toEqual([]);
+        });
+      }
+    });
+  }
 }
 
 // The unit-level contrast audit measures token pairs; this checks the rendered result for every

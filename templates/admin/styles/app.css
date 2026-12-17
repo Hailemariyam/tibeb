@@ -1,0 +1,13 @@
+/* The standalone admin's stylesheet: Tailwind, the TIBEB theme bridge and every package used. */
+@import "tailwindcss";
+@import "@tibeb/themes/tailwind.css";
+@import "@tibeb/ui/styles.css";
+@import "@tibeb/overlays/styles.css";
+@import "@tibeb/feedback/styles.css";
+@import "@tibeb/forms/styles.css";
+@import "@tibeb/navigation/styles.css";
+@import "@tibeb/data-display/styles.css";
+@import "@tibeb/charts/styles.css";
+@import "@tibeb/tables/styles.css";
+@import "@tibeb/dashboard/styles.css";
+@import "../styles.css";

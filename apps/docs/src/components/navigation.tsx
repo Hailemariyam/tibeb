@@ -1,4 +1,4 @@
-import { Button } from "@tibeb/ui";
+import { Button, SoundToggle } from "@tibeb/ui";
 import { cn } from "@tibeb/utils";
 import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
@@ -75,9 +75,12 @@ export function MobileNav({
     >
       <div className="flex h-header items-center justify-between border-b px-4">
         <span className="font-heading font-semibold">Menu</span>
-        <Button variant="ghost" size="icon-sm" aria-label="Close navigation" onClick={onClose}>
-          <X />
-        </Button>
+        <div className="flex items-center gap-1">
+          <SoundToggle size="sm" />
+          <Button variant="ghost" size="icon-sm" aria-label="Close navigation" onClick={onClose}>
+            <X />
+          </Button>
+        </div>
       </div>
       <nav aria-label="Documentation" className="p-4">
         <NavLinks currentPath={currentPath} onNavigate={onClose} />

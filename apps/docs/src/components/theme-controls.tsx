@@ -5,6 +5,8 @@ import { cn } from "@tibeb/utils";
 import { Monitor, Moon, Palette, RotateCcw, Sun } from "lucide-react";
 import { useEffect, useId, useRef, type ChangeEvent } from "react";
 import { useDocsTheme, type DocsThemeSettings } from "../docs-theme.js";
+import { href } from "../router.js";
+import { DEFAULT_SETTINGS } from "../theme-config.js";
 
 const MODES: { mode: ThemeMode; label: string; Icon: typeof Sun }[] = [
   { mode: "light", label: "Light", Icon: Sun },
@@ -70,6 +72,13 @@ function SelectField<T extends string>({ label, value, options, onChange }: Sele
 export function ThemeSettingsFields() {
   const { settings, update, reset } = useDocsTheme();
   const preset = themePresets[settings.preset];
+  const branded =
+    Object.keys(settings.colors).length > 0 ||
+    settings.font !== DEFAULT_SETTINGS.font ||
+    settings.fontSize !== DEFAULT_SETTINGS.fontSize ||
+    settings.headingWeight !== DEFAULT_SETTINGS.headingWeight ||
+    settings.elevation !== DEFAULT_SETTINGS.elevation ||
+    settings.borderWidth !== DEFAULT_SETTINGS.borderWidth;
 
   return (
     <div className="grid gap-4">
@@ -103,6 +112,25 @@ export function ThemeSettingsFields() {
         ]}
         onChange={(value) => update({ density: value })}
       />
+      <SelectField<DocsThemeSettings["dir"]>
+        label="Direction"
+        value={settings.dir}
+        options={[
+          { value: "ltr", label: "Left to right" },
+          { value: "rtl", label: "Right to left" },
+        ]}
+        onChange={(value) => update({ dir: value })}
+      />
+      <p className="text-sm text-muted-foreground">
+        {branded ? "Brand colors and type from the theme builder are applied. " : null}
+        <a
+          href={href("/getting-started/theme-builder")}
+          className="font-medium text-primary-emphasis underline underline-offset-4"
+        >
+          Open the theme builder
+        </a>{" "}
+        for colors, type and borders.
+      </p>
       <Button variant="ghost" size="sm" startIcon={<RotateCcw />} onClick={reset}>
         Reset to defaults
       </Button>

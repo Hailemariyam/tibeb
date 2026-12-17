@@ -31,18 +31,49 @@ const packages = [
     purpose: "Foundational components: actions, form controls, overlays, data display",
     phase: 2,
   },
-  { name: "@tibeb/navigation", purpose: "Tabs, breadcrumbs and pagination", phase: 2 },
-  { name: "@tibeb/feedback", purpose: "Alerts and toasts", phase: 2 },
-  { name: "@tibeb/forms", purpose: "Fields, validation integration, multi-step forms", phase: 3 },
-  { name: "@tibeb/tables · charts", purpose: "Data tables and configurable charts", phase: 3 },
   {
-    name: "@tibeb/dashboard · layouts",
-    purpose: "Configurable dashboard engine and app shells",
+    name: "@tibeb/navigation",
+    purpose: "Tabs, breadcrumbs, pagination, stepper and navigation menus",
+    phase: 2,
+  },
+  { name: "@tibeb/feedback", purpose: "Alerts and toasts", phase: 2 },
+  {
+    name: "@tibeb/overlays",
+    purpose: "Popover, drawer, confirm dialog, command palette, context menu",
+    phase: 3,
+  },
+  {
+    name: "@tibeb/forms",
+    purpose:
+      "Validated and multi-step forms, date and time pickers, combobox, cascading select, color picker, rating, file uploads",
+    phase: 3,
+  },
+  {
+    name: "@tibeb/editor",
+    purpose: "Rich text editor: self-hosted TinyMCE that follows the theme",
+    phase: 3,
+  },
+  {
+    name: "@tibeb/tables",
+    purpose: "Data tables with sorting, search, filters, paging and bulk actions",
+    phase: 3,
+  },
+  { name: "@tibeb/charts", purpose: "Line, area, bar, composed and donut charts", phase: 3 },
+  {
+    name: "@tibeb/data-display",
+    purpose: "Tree view, virtualized list, image gallery, kanban board, timeline and stat cards",
+    phase: 3,
+  },
+  { name: "@tibeb/sound", purpose: "Opt-in interface sounds with a mute preference", phase: 3 },
+  {
+    name: "@tibeb/dashboard",
+    purpose: "App shells from configuration: six layouts, navigation, header tools and widgets",
     phase: 5,
   },
   {
-    name: "@tibeb/pages · blocks",
-    purpose: "Complete page templates and marketing blocks",
+    name: "@tibeb/layouts · pages · blocks",
+    purpose:
+      "Website, auth and status frames; authentication, error and landing pages; website sections",
     phase: 6,
   },
   { name: "templates/*", purpose: "E-commerce, SaaS, ERP, CRM, restaurant and more", phase: 7 },
@@ -52,10 +83,10 @@ const packages = [
 const phases = [
   ["Foundation", "complete"],
   ["Basic component library", "complete"],
-  ["Advanced component library", "planned"],
-  ["Design system engine", "partly delivered"],
-  ["Dashboard engine", "planned"],
-  ["Page and block library", "planned"],
+  ["Advanced component library", "complete"],
+  ["Design system engine", "complete"],
+  ["Dashboard engine", "complete"],
+  ["Page and block library", "partly delivered"],
   ["Industry templates", "planned"],
   ["Documentation and playground", "partly delivered"],
   ["CLI and project generator", "planned"],
@@ -84,7 +115,7 @@ export function IntroductionPage() {
       description="A modular, configurable frontend engineering foundation for React, TypeScript and Tailwind CSS. Craftsmanship meets technology."
     >
       <div className="flex flex-wrap gap-3">
-        <Button asChild endIcon={<ArrowRight />}>
+        <Button asChild endIcon={<ArrowRight className="rtl:rotate-180" />}>
           <a href={href("/getting-started/installation")}>Get started</a>
         </Button>
         <Button asChild variant="outline">
@@ -158,7 +189,7 @@ export function IntroductionPage() {
                   </th>
                   <td className="px-4 py-3">{pkg.purpose}</td>
                   <td className="px-4 py-3 whitespace-nowrap">
-                    {pkg.phase <= 2 ? (
+                    {pkg.phase <= 5 ? (
                       <Badge tone="success">Available</Badge>
                     ) : (
                       <Badge>Phase {pkg.phase}</Badge>

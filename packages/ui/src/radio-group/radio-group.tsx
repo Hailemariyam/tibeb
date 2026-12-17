@@ -1,5 +1,6 @@
 "use client";
 
+import { useSound } from "@tibeb/sound";
 import type { Orientation } from "@tibeb/core";
 import { cn } from "@tibeb/utils";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
@@ -17,7 +18,13 @@ export interface RadioGroupProps extends ComponentProps<typeof RadioGroupPrimiti
  * options. Name the group with `aria-label` or `aria-labelledby` (for example a fieldset
  * legend's id).
  */
-export function RadioGroup({ className, orientation = "vertical", ...props }: RadioGroupProps) {
+export function RadioGroup({
+  className,
+  orientation = "vertical",
+  onValueChange,
+  ...props
+}: RadioGroupProps) {
+  const { play } = useSound();
   const field = useField();
   const fieldProps = useFieldControlProps(props);
   // A label cannot point at a group with htmlFor, so a Field's label names it by id instead.
@@ -34,6 +41,10 @@ export function RadioGroup({ className, orientation = "vertical", ...props }: Ra
       )}
       {...props}
       {...fieldProps}
+      onValueChange={(value) => {
+        play("select");
+        onValueChange?.(value);
+      }}
     />
   );
 }

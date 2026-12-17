@@ -1,3 +1,6 @@
+"use client";
+
+import { useSound } from "@tibeb/sound";
 import { cn } from "@tibeb/utils";
 import { cva } from "class-variance-authority";
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
@@ -61,6 +64,7 @@ export function Alert({
   children,
   ...props
 }: AlertProps) {
+  const { play } = useSound();
   const iconNode = icon === undefined ? defaultIcons[tone] : icon;
   return (
     <div
@@ -84,7 +88,10 @@ export function Alert({
           type="button"
           data-slot="alert-dismiss"
           aria-label={dismissLabel}
-          onClick={onDismiss}
+          onClick={() => {
+            play("close");
+            onDismiss();
+          }}
           className={cn(
             "absolute end-2 top-2 grid size-7 place-items-center rounded-md text-current opacity-70",
             "transition-[opacity,background-color] duration-150 hover:bg-foreground/5 hover:opacity-100 motion-reduce:transition-none",

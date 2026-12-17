@@ -41,7 +41,7 @@ export interface ExampleProps {
 export function Example({ name, className }: ExampleProps) {
   if (!components.has(name)) throw new Error(`Unknown example "${name}"`);
   return (
-    <figure className="overflow-hidden rounded-xl border">
+    <figure className="overflow-clip rounded-xl border">
       <Suspense fallback={<ExampleFallback />}>
         <ExampleBody name={name} className={className} />
       </Suspense>

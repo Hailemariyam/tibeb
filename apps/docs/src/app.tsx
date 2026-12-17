@@ -1,6 +1,7 @@
-import { Badge, Button, Skeleton } from "@tibeb/ui";
+import { Badge, Button, Skeleton, SoundToggle } from "@tibeb/ui";
 import { Menu } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { DocsSearch } from "./components/docs-search.js";
 import { CustomizeMenu, ModeToggle } from "./components/theme-controls.js";
 import { MobileNav, NavLinks } from "./components/navigation.js";
 import { findRoute } from "./nav.js";
@@ -58,15 +59,19 @@ export function App() {
             >
               ጥ
             </span>
-            <span className="font-heading text-lg font-semibold tracking-tight">TIBEB</span>
+            <span className="font-heading text-lg font-semibold tracking-tight max-sm:sr-only">
+              TIBEB
+            </span>
             <span lang="am" className="hidden text-muted-foreground sm:inline">
               ጥበብ
             </span>
           </a>
           <Badge tone="primary" size="sm" className="hidden sm:inline-flex">
-            v0.1 · Phase 2
+            v0.1 · Phase 6
           </Badge>
           <div className="ms-auto flex items-center gap-2">
+            <DocsSearch currentPath={path} />
+            <SoundToggle className="max-sm:hidden" />
             <CustomizeMenu />
             <ModeToggle />
           </div>

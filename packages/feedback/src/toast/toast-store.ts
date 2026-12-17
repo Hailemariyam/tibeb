@@ -1,3 +1,5 @@
+import type { SoundName } from "@tibeb/sound";
+
 import type { ReactNode } from "react";
 
 export type ToastTone = "neutral" | "info" | "success" | "warning" | "destructive" | "loading";
@@ -18,6 +20,11 @@ export interface ToastOptions {
   title: ReactNode;
   description?: ReactNode;
   tone?: ToastTone;
+  /**
+   * Sound played when the toast appears or changes tone, inside a SoundProvider. Defaults to
+   * one matching the tone (none while loading); `false` for silence.
+   */
+  sound?: SoundName | false;
   /** Milliseconds before it closes. `Infinity` keeps it open. Defaults to the Toaster's value. */
   duration?: number;
   action?: ToastAction;

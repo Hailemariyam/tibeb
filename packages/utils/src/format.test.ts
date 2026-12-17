@@ -3,6 +3,7 @@ import {
   formatCompactNumber,
   formatCurrency,
   formatDate,
+  formatFileSize,
   formatNumber,
   formatPercent,
   formatRelativeTime,
@@ -25,6 +26,14 @@ describe("number formatting", () => {
     expect(formatCurrency(1500, "ETB", { locale: "en-US" })).toBe("ETB\u00A01,500.00");
     expect(formatPercent(0.256, { locale: "en-US" })).toBe("26%");
     expect(formatCompactNumber(12_400, { locale: "en-US" })).toBe("12.4K");
+  });
+
+  it("formats file sizes with the largest fitting unit", () => {
+    expect(formatFileSize(512, { locale: "en-US" })).toBe("512 bytes");
+    expect(formatFileSize(2_411_724, { locale: "en-US" })).toBe("2.3 MB");
+    expect(formatFileSize(5 * 1024 * 1024, { locale: "en-US" })).toBe("5 MB");
+    expect(formatFileSize(1536, { locale: "en-US" })).toBe("1.5 kB");
+    expect(formatFileSize(-1)).toBe("—");
   });
 
   it("returns the fallback for values that are not finite", () => {

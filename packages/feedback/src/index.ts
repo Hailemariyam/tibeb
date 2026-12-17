@@ -7,6 +7,7 @@ export {
   type AlertProps,
   type AlertTone,
 } from "./alert/alert.js";
+export { EmptyState, type EmptyStateProps } from "./empty-state/empty-state.js";
 export {
   toast,
   type ToastAction,

@@ -3,6 +3,7 @@ export {
   formatCompactNumber,
   formatCurrency,
   formatDate,
+  formatFileSize,
   formatNumber,
   formatPercent,
   formatRelativeTime,

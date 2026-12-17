@@ -24,4 +24,9 @@ export default defineConfig({
     // Use TIBEB package sources directly for instant HMR across the monorepo.
     conditions: ["@tibeb/source", ...defaultClientConditions],
   },
+  build: {
+    // TinyMCE is one 1.9 MB chunk (520 KB gzipped), downloaded only when a rich text editor
+    // first renders. Every other chunk stays well under this limit.
+    chunkSizeWarningLimit: 2048,
+  },
 });

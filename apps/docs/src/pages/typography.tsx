@@ -2,6 +2,23 @@ import { useTheme } from "@tibeb/themes";
 import { InlineCode } from "../components/code-block.js";
 import { DocPage, Section } from "../components/doc-page.js";
 
+const scale = [
+  { utility: "text-xs", factor: 0.75 },
+  { utility: "text-sm", factor: 0.875 },
+  { utility: "text-base", factor: 1 },
+  { utility: "text-lg", factor: 1.125 },
+  { utility: "text-xl", factor: 1.25 },
+  { utility: "text-2xl", factor: 1.5 },
+  { utility: "text-3xl", factor: 1.875 },
+  { utility: "text-4xl", factor: 2.25 },
+];
+
+/** Pixels for a CSS length at the browser's default 16px root size. */
+function toPixels(length: string): number {
+  const value = Number.parseFloat(length);
+  return length.endsWith("px") ? value : value * 16;
+}
+
 export function TypographyPage() {
   const { theme } = useTheme();
   const { typography } = theme;
@@ -31,14 +48,14 @@ export function TypographyPage() {
     <DocPage
       eyebrow="Foundations"
       title="Typography"
-      description="Font families, heading style and line height come from the theme. Fallback stacks include Ethiopic-capable fonts so Amharic text renders everywhere."
+      description="Font families, the type scale, weights, letter spacing and line height come from the theme. Fallback stacks include Ethiopic-capable fonts so Amharic text renders everywhere."
     >
       <Section title="Font families">
         <div className="grid gap-3">
           {families.map((family) => (
             <div
               key={family.label}
-              className="rounded-xl border bg-surface p-5 text-surface-foreground"
+              className="min-w-0 rounded-xl border bg-surface p-5 text-surface-foreground"
             >
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
                 <p className="text-sm font-medium">{family.label}</p>
@@ -56,6 +73,34 @@ export function TypographyPage() {
             </div>
           ))}
         </div>
+      </Section>
+
+      <Section
+        title="Type scale"
+        description={
+          <>
+            Every size scales from the base size, <InlineCode>{typography.fontSize}</InlineCode> (
+            {toPixels(typography.fontSize)} px). Set <InlineCode>typography.fontSize</InlineCode> to
+            make the whole interface larger or smaller without changing spacing.
+          </>
+        }
+      >
+        <ul className="divide-y rounded-xl border bg-surface text-surface-foreground">
+          {scale.map(({ utility, factor }) => (
+            <li
+              key={utility}
+              className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-5 py-3"
+            >
+              <span className={`${utility} min-w-0 truncate`}>
+                Abyssinia Coffee · <span lang="am">አቢሲኒያ ቡና</span>
+              </span>
+              <span className="text-xs text-muted-foreground tabular-nums">
+                <InlineCode>{utility}</InlineCode> ×{factor} ·{" "}
+                {+(toPixels(typography.fontSize) * factor).toFixed(1)} px
+              </span>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section
@@ -86,8 +131,9 @@ export function TypographyPage() {
       <Section title="Body text">
         <div className="space-y-3 rounded-xl border bg-surface p-6 text-surface-foreground">
           <p className="max-w-content">
-            Body copy uses a line height of {typography.lineHeight} for comfortable reading. Keep
-            lines near 65 characters with <InlineCode>max-w-content</InlineCode>.
+            Body copy uses weight {typography.fontWeight}, letter spacing {typography.letterSpacing}{" "}
+            and a line height of {typography.lineHeight} for comfortable reading. Keep lines near 65
+            characters with <InlineCode>max-w-content</InlineCode>.
           </p>
           <p className="max-w-content text-sm text-muted-foreground">
             Secondary text uses <InlineCode>text-muted-foreground</InlineCode>, which meets AA

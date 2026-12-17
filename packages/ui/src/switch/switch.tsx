@@ -1,5 +1,6 @@
 "use client";
 
+import { useSound } from "@tibeb/sound";
 import { cn } from "@tibeb/utils";
 import { Switch as SwitchPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
@@ -31,9 +32,11 @@ export function Switch({
   size = "md",
   invalid,
   "aria-invalid": ariaInvalid,
+  onCheckedChange,
   ...props
 }: SwitchProps) {
   const classes = sizes[size];
+  const { play } = useSound();
   const ownInvalid = invalid || ariaInvalid || undefined;
   const fieldProps = useFieldControlProps({ ...props, "aria-invalid": ownInvalid });
   return (
@@ -53,6 +56,10 @@ export function Switch({
       )}
       {...props}
       {...fieldProps}
+      onCheckedChange={(checked) => {
+        play(checked ? "toggleOn" : "toggleOff");
+        onCheckedChange?.(checked);
+      }}
     >
       <SwitchPrimitive.Thumb
         data-slot="switch-thumb"

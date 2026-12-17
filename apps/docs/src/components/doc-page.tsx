@@ -54,7 +54,11 @@ export function Section({ title, description, children }: SectionProps) {
 }
 
 export function Prose({ children }: { children: ReactNode }) {
-  return <div className="max-w-content space-y-4 leading-7">{children}</div>;
+  return (
+    <div className="max-w-content space-y-4 leading-7 [&_a]:font-medium [&_a]:text-primary-emphasis [&_a]:underline [&_a]:underline-offset-4">
+      {children}
+    </div>
+  );
 }
 
 /** The standard "Import" section: the exact statement to copy. */

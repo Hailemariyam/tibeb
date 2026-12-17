@@ -1,6 +1,7 @@
 "use client";
 
 import { useControllableState } from "@tibeb/hooks";
+import { useSound } from "@tibeb/sound";
 import { buttonVariants } from "@tibeb/ui";
 import { cn } from "@tibeb/utils";
 import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
@@ -69,6 +70,7 @@ export function Pagination({
     defaultValue: defaultPage,
     onChange: onPageChange,
   });
+  const { play } = useSound();
   if (totalPages < 1) return null;
 
   const labels = { ...defaultLabels, ...labelOverrides };
@@ -82,7 +84,10 @@ export function Pagination({
       target={target}
       disabled={disabled}
       href={getPageHref?.(target)}
-      onSelect={setPage}
+      onSelect={(target) => {
+        play("select");
+        setPage(target);
+      }}
       className={cn(
         buttonVariants({ variant: extra.current ? "soft" : "ghost", size: buttonSize }),
         extra.className,

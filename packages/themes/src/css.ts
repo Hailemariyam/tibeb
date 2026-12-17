@@ -1,4 +1,7 @@
 import type { ResolvedThemeMode, Theme, ThemeColorToken, ThemeShadows } from "@tibeb/core";
+import { formatHex } from "./color.js";
+import { toneHoverColor, toneRoles } from "./contrast.js";
+import { paletteTokens, type ThemePaletteName } from "./palettes.js";
 
 /** Prefix of every CSS custom property TIBEB defines. */
 export const CSS_VAR_PREFIX = "--tb-";
@@ -66,10 +69,14 @@ export function sharedCssVariables(theme: Theme): CssVariables {
     "--tb-font-sans": typography.fontFamily,
     "--tb-font-heading": typography.headingFontFamily,
     "--tb-font-mono": typography.monoFontFamily,
+    "--tb-font-size": typography.fontSize,
+    "--tb-font-weight": String(typography.fontWeight),
+    "--tb-letter-spacing": typography.letterSpacing,
     "--tb-heading-weight": String(typography.headingWeight),
     "--tb-heading-tracking": typography.headingLetterSpacing,
     "--tb-line-height": String(typography.lineHeight),
     "--tb-radius": shape.radius,
+    "--tb-border-width": shape.borderWidth,
     "--tb-control-sm": density.controlHeightSm,
     "--tb-control-md": density.controlHeightMd,
     "--tb-control-lg": density.controlHeightLg,
@@ -86,12 +93,18 @@ export function sharedCssVariables(theme: Theme): CssVariables {
   return vars;
 }
 
-/** Variables that change with the color mode. */
-export function modeCssVariables(theme: Theme, mode: ResolvedThemeMode): CssVariables {
-  const tokens = theme[mode];
+/** Variables that change with the color mode. Accepts light, dark or a custom mode name. */
+export function modeCssVariables(theme: Theme, mode: ThemePaletteName): CssVariables {
+  const tokens = paletteTokens(theme, mode);
   const vars: CssVariables = {};
   for (const token of colorTokens) {
     vars[colorVar(token) as `--tb-${string}`] = tokens.colors[token];
+  }
+  // Hover shades depend on which text color each fill uses, so they are computed here rather
+  // than in CSS. Fills that cannot be parsed fall back to the fill itself (see tailwind.css).
+  for (const tone of toneRoles) {
+    const hover = toneHoverColor(tone, tokens.colors);
+    if (hover) vars[`${colorVar(tone)}-hover` as `--tb-${string}`] = formatHex(hover);
   }
   for (const key of shadowKeys) {
     vars[`--tb-shadow-${key}`] = tokens.shadows[key];
@@ -103,7 +116,7 @@ export function modeCssVariables(theme: Theme, mode: ResolvedThemeMode): CssVari
 }
 
 /** Every variable for one mode. Use for inline styles, e.g. a themed preview region. */
-export function themeToCssVariables(theme: Theme, mode: ResolvedThemeMode): CssVariables {
+export function themeToCssVariables(theme: Theme, mode: ThemePaletteName): CssVariables {
   return { ...sharedCssVariables(theme), ...modeCssVariables(theme, mode) };
 }
 
@@ -123,13 +136,26 @@ function block(selector: string, vars: CssVariables, colorScheme?: ResolvedTheme
 
 /**
  * Serialize a theme to CSS. Light values apply to the selector (and any `.light` descendant);
- * dark values apply when the selector or a descendant has the `dark` class.
+ * dark values apply when the selector or a descendant has the `dark` class. A custom mode
+ * applies through `data-mode="<name>"`, which ThemeProvider sets on `<html>` with the base
+ * mode's class.
  */
 export function themeToCss(theme: Theme, options: ThemeToCssOptions = {}): string {
   const selector = assertSafeValue("selector", options.selector ?? ":root");
+  const custom = Object.entries(theme.customModes).map(([name, mode]) => {
+    // Names are validated by createTheme; check again for hand-built themes.
+    if (!/^[a-z][a-z0-9-]*$/.test(name)) throw new Error(`[tibeb] Unsafe mode name "${name}"`);
+    const target = `[data-mode="${name}"]`;
+    return block(
+      `${selector}${target}, ${selector} ${target}`,
+      modeCssVariables(theme, name),
+      mode.base,
+    );
+  });
   return [
     block(selector, sharedCssVariables(theme)),
     block(`${selector}, ${selector} .light`, modeCssVariables(theme, "light"), "light"),
     block(`${selector}.dark, ${selector} .dark`, modeCssVariables(theme, "dark"), "dark"),
+    ...custom,
   ].join("\n\n");
 }

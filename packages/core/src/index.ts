@@ -1,4 +1,5 @@
 export type {
+  BuiltInThemeMode,
   Density,
   Elevation,
   Radius,
@@ -6,6 +7,7 @@ export type {
   ResolvedThemeMode,
   Theme,
   ThemeBreakpoints,
+  ThemeCustomMode,
   ThemeColorToken,
   ThemeColors,
   ThemeDensityTokens,

@@ -1,0 +1,73 @@
+import { toast } from "@tibeb/feedback";
+import { OTPInput } from "@tibeb/forms";
+import { useSound } from "@tibeb/sound";
+import { Button, Field, FieldDescription, FieldError, FieldLabel, Spinner } from "@tibeb/ui";
+import { CircleCheck } from "lucide-react";
+import { useState } from "react";
+
+type Status = "idle" | "checking" | "verified" | "wrong";
+
+function wait(ms: number) {
+  return new Promise<void>((resolve) => setTimeout(resolve, ms));
+}
+
+export default function OTPInputVerify() {
+  const { play } = useSound();
+  const [code, setCode] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+
+  async function verify(value: string) {
+    setStatus("checking");
+    await wait(700);
+    const ok = value === "246810";
+    setStatus(ok ? "verified" : "wrong");
+    play(ok ? "success" : "error");
+  }
+
+  return (
+    <Field
+      className="w-full max-w-xs"
+      error={status === "wrong" ? "That code is not right. Check the SMS and try again." : null}
+      disabled={status === "checking" || status === "verified"}
+    >
+      <FieldLabel>Payment confirmation code</FieldLabel>
+      <OTPInput
+        value={code}
+        onValueChange={(next) => {
+          setCode(next);
+          if (status === "wrong") setStatus("idle");
+        }}
+        onComplete={(value) => void verify(value)}
+        groups={[3, 3]}
+        size="lg"
+      />
+      <FieldDescription>
+        Sent by SMS to +251 91 *** 4412. Use 246810 to see the success state.
+      </FieldDescription>
+      <FieldError />
+      <div aria-live="polite" className="flex min-h-control-sm items-center gap-2 text-sm">
+        {status === "checking" ? (
+          <>
+            <Spinner size="sm" /> Checking the code…
+          </>
+        ) : status === "verified" ? (
+          <span className="flex items-center gap-1.5 font-medium text-success-emphasis">
+            <CircleCheck aria-hidden="true" className="size-4" /> ETB 2,450.00 paid to Selam Coffee
+          </span>
+        ) : (
+          <Button
+            variant="link"
+            size="sm"
+            onClick={() => {
+              setCode("");
+              setStatus("idle");
+              toast.info("New code sent", { description: "Check the SMS on +251 91 *** 4412." });
+            }}
+          >
+            Resend code
+          </Button>
+        )}
+      </div>
+    </Field>
+  );
+}

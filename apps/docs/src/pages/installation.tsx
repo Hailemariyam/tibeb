@@ -20,7 +20,10 @@ export function InstallationPage() {
           label="Install command"
           code={`pnpm add @tibeb/ui @tibeb/themes @tibeb/utils
 # optional component packages
-pnpm add @tibeb/navigation @tibeb/feedback
+pnpm add @tibeb/navigation @tibeb/feedback @tibeb/overlays @tibeb/forms
+pnpm add @tibeb/tables @tibeb/charts @tibeb/data-display @tibeb/editor
+pnpm add @tibeb/dashboard
+pnpm add @tibeb/layouts @tibeb/pages @tibeb/blocks
 # peer dependencies
 pnpm add react react-dom
 pnpm add -D tailwindcss @tailwindcss/vite`}
@@ -41,7 +44,14 @@ pnpm add -D tailwindcss @tailwindcss/vite`}
 /* Tells Tailwind to scan the TIBEB component sources. Add one line per UI package. */
 @import "@tibeb/ui/styles.css";
 @import "@tibeb/navigation/styles.css";
-@import "@tibeb/feedback/styles.css";`}
+@import "@tibeb/feedback/styles.css";
+/* …and the same for each optional package you install, e.g. */
+@import "@tibeb/charts/styles.css";
+@import "@tibeb/editor/styles.css";
+@import "@tibeb/dashboard/styles.css";
+@import "@tibeb/layouts/styles.css";
+@import "@tibeb/pages/styles.css";
+@import "@tibeb/blocks/styles.css";`}
         />
         <Prose>
           <p>

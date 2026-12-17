@@ -1,0 +1,3 @@
+/* For applications that render the template inside their own Tailwind build, such as the docs. */
+@source "./src";
+@source not "./src/**/*.test.tsx";

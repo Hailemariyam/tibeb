@@ -15,7 +15,8 @@ export function CodeBlock({ code, label = "Code example", className }: CodeBlock
   const text = code.trim();
 
   return (
-    <div className={cn("relative rounded-lg border bg-muted", className)}>
+    // Code reads left to right on right-to-left pages too, copy button included.
+    <div dir="ltr" className={cn("relative rounded-lg border bg-muted", className)}>
       <pre
         // Scrollable regions must be reachable by keyboard (WCAG 2.1.1).
         // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
@@ -44,7 +45,10 @@ export function CodeBlock({ code, label = "Code example", className }: CodeBlock
 
 export function InlineCode({ children }: { children: React.ReactNode }) {
   return (
-    <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground">
+    <code
+      dir="ltr"
+      className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.875em] text-foreground"
+    >
       {children}
     </code>
   );

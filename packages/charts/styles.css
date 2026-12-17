@@ -1,0 +1,56 @@
+/*
+ * Registers @tibeb/charts with Tailwind CSS v4 and defines the chart color tokens. It builds on
+ * @tibeb/ui, so import both after the theme bridge:
+ *
+ *   @import "tailwindcss";
+ *   @import "@tibeb/themes/tailwind.css";
+ *   @import "@tibeb/ui/styles.css";
+ *   @import "@tibeb/charts/styles.css";
+ */
+@source "./src";
+@source not "./src/**/*.test.tsx";
+
+/*
+ * Categorical chart colors, assigned to series in this order. The order is what keeps neighbours
+ * apart for colour-blind readers: every adjacent pair stays at least ΔE 10 apart (OKLab × 100)
+ * under simulated protanopia and deuteranopia, and at least 20 apart for full-colour vision.
+ *
+ * Dark mode uses its own steps of the same eight hues, chosen for dark surfaces (every one
+ * clears 3:1 on each dark preset). In light mode slots 2–5 sit below 3:1 on white, which is
+ * why every chart ships a legend and a table view.
+ *
+ * Override any slot on :root and .dark; re-check the palette if you change the order.
+ * Utilities: bg-chart-1 … bg-chart-8, text-chart-1, …
+ */
+:where(:root) {
+  --tb-chart-1: #257de0; /* blue */
+  --tb-chart-2: #f47230; /* orange */
+  --tb-chart-3: #00b894; /* aqua */
+  --tb-chart-4: #f2a600; /* yellow */
+  --tb-chart-5: #ee7fac; /* magenta */
+  --tb-chart-6: #008a17; /* green */
+  --tb-chart-7: #6a4ce2; /* violet */
+  --tb-chart-8: #ec4647; /* red */
+}
+
+:where(.dark) {
+  --tb-chart-1: #338ced;
+  --tb-chart-2: #e76624;
+  --tb-chart-3: #00a888;
+  --tb-chart-4: #d28e05;
+  --tb-chart-5: #e24d8b;
+  --tb-chart-6: #0aac23;
+  --tb-chart-7: #9887ef;
+  --tb-chart-8: #eb6263;
+}
+
+@theme inline {
+  --color-chart-1: var(--tb-chart-1);
+  --color-chart-2: var(--tb-chart-2);
+  --color-chart-3: var(--tb-chart-3);
+  --color-chart-4: var(--tb-chart-4);
+  --color-chart-5: var(--tb-chart-5);
+  --color-chart-6: var(--tb-chart-6);
+  --color-chart-7: var(--tb-chart-7);
+  --color-chart-8: var(--tb-chart-8);
+}

@@ -11,7 +11,10 @@ import { Check } from "lucide-react";
 import { useMemo } from "react";
 import { CodeBlock, InlineCode } from "../components/code-block.js";
 import { DocPage, Prose, Section } from "../components/doc-page.js";
+import { Example } from "../components/example.js";
 import { useDocsTheme } from "../docs-theme.js";
+import { href } from "../router.js";
+import { themeCode } from "../theme-config.js";
 
 function PresetCard({ name }: { name: ThemePresetName }) {
   const { resolvedMode } = useTheme();
@@ -58,22 +61,7 @@ export function ThemingPage() {
   const { settings } = useDocsTheme();
   const { mode } = useTheme();
 
-  const appearance = [
-    `    mode: "${mode}",`,
-    settings.radius !== "preset" ? `    radius: "${settings.radius}",` : null,
-    settings.density !== "preset" ? `    density: "${settings.density}",` : null,
-  ]
-    .filter(Boolean)
-    .join("\n");
-
-  const generated = `import { createTheme } from "@tibeb/themes";
-
-export const theme = createTheme({
-  preset: "${settings.preset}",
-  appearance: {
-${appearance}
-  },
-});`;
+  const generated = themeCode(settings, mode);
 
   return (
     <DocPage
@@ -110,8 +98,15 @@ export const myTheme = createTheme({
               TIBEB picks the most readable <InlineCode>primaryForeground</InlineCode>.
             </li>
             <li>
-              Brand colors (primary, secondary, accent and status colors) carry into dark mode
-              unless <InlineCode>darkColors</InlineCode> overrides them. Surface colors do not.
+              Brand colors (primary, secondary, accent and status colors) carry into dark mode,
+              lightened just enough to read on the dark background, unless{" "}
+              <InlineCode>darkColors</InlineCode> overrides them. Surface colors do not.
+            </li>
+            <li>
+              <InlineCode>typography.fontSize</InlineCode> scales every text size from one base, and{" "}
+              <InlineCode>appearance.borderWidth</InlineCode> sets every border and divider. The{" "}
+              <a href={href("/getting-started/theme-builder")}>theme builder</a> tries them all
+              live.
             </li>
             <li>
               Run <InlineCode>checkThemeContrast(theme)</InlineCode> to audit a custom theme against
@@ -160,6 +155,53 @@ function ModeSwitch() {
             <InlineCode>system</InlineCode> mode, keeps other tabs in sync and toggles the{" "}
             <InlineCode>dark</InlineCode> class on <InlineCode>{"<html>"}</InlineCode>.
           </p>
+        </Prose>
+      </Section>
+
+      <Section
+        title="Custom modes"
+        description="Beyond light, dark and system: named modes such as a sepia reading mode or a pure-black display mode. Each builds on light or dark and lists only what differs."
+      >
+        <Example name="theming/custom-modes" />
+        <CodeBlock
+          label="Defining and switching custom modes"
+          code={`const theme = createTheme({
+  preset: "minimal",
+  customModes: {
+    sepia: {
+      base: "light",
+      colors: { background: "#F5EEDC", foreground: "#33291A", surface: "#FBF7EC" },
+    },
+    midnight: { base: "dark", colors: { background: "#000000" } },
+  },
+});
+
+function ReadingModeMenu() {
+  const { mode, setMode, theme } = useTheme();
+  // ["sepia", "midnight"], with labels in theme.customModes[name].label
+  const custom = Object.keys(theme.customModes);
+  return <ModeSelect value={mode} options={["light", "dark", "system", ...custom]} onChange={setMode} />;
+}`}
+        />
+        <Prose>
+          <ul className="list-disc space-y-2 ps-6">
+            <li>
+              <InlineCode>setMode("sepia")</InlineCode> stores the choice like any other mode.{" "}
+              <InlineCode>resolvedMode</InlineCode> reports the base (<InlineCode>light</InlineCode>
+              ), so <InlineCode>dark:</InlineCode> utilities keep working, and{" "}
+              <InlineCode>activeMode</InlineCode> reports <InlineCode>sepia</InlineCode>.
+            </li>
+            <li>
+              <InlineCode>{"<html>"}</InlineCode> gets <InlineCode>data-mode="sepia"</InlineCode>.
+              Pass the theme to <InlineCode>ThemeScript</InlineCode> so a stored custom mode applies
+              before the first paint.
+            </li>
+            <li>
+              <InlineCode>checkThemeContrast</InlineCode> audits every custom mode too. In the
+              example, the default red was too faint on sepia paper (4.2:1), so the mode sets its
+              own <InlineCode>destructive</InlineCode>.
+            </li>
+          </ul>
         </Prose>
       </Section>
 

@@ -172,3 +172,44 @@ export function readableForeground(
   }
   return best;
 }
+
+const OPAQUE_BLACK: RgbaColor = { r: 0, g: 0, b: 0, a: 1 };
+
+/**
+ * The color, mixed toward `toward` in 5% steps until it reaches `minimum` contrast against
+ * `background`: the closest color to the original that is readable. Returns the color
+ * unchanged when it already passes or cannot be parsed (for example a `var()` reference).
+ *
+ * @example
+ * // A dark green brand color, lightened just enough for text on a dark page.
+ * ensureContrast("#0A7D4F", "#0B1120", 4.5);
+ */
+export function ensureContrast(
+  color: string,
+  background: string,
+  minimum: number,
+  toward: string = "#FFFFFF",
+): string {
+  const base = parseColor(color);
+  const target = parseColor(toward);
+  const backdrop = parseColor(background);
+  if (!base || !target || !backdrop) return color;
+  const opaqueBackdrop = compositeOver(backdrop, OPAQUE_WHITE);
+  if ((contrastRatio(base, backdrop, opaqueBackdrop) ?? 0) >= minimum) return color;
+  for (let step = 1; step <= 20; step += 1) {
+    const mixed = mixColors(target, base, step / 20);
+    if ((contrastRatio(mixed, backdrop, opaqueBackdrop) ?? 0) >= minimum) return formatHex(mixed);
+  }
+  return formatHex(target);
+}
+
+/**
+ * The hover shade of a filled control: the fill mixed toward black when its text is lighter than
+ * the fill, or toward white when its text is darker. Moving away from the text means hovering
+ * never lowers contrast, whatever the theme.
+ */
+export function hoverFill(fill: RgbaColor, foreground: RgbaColor, weight: number): RgbaColor {
+  const target =
+    relativeLuminance(foreground) > relativeLuminance(fill) ? OPAQUE_BLACK : OPAQUE_WHITE;
+  return mixColors(fill, target, weight);
+}

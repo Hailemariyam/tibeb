@@ -31,6 +31,8 @@
   },
   "dependencies": {
     "@tibeb/core": "workspace:*",
+    "@tibeb/hooks": "workspace:*",
+    "@tibeb/sound": "workspace:*",
     "@tibeb/utils": "workspace:*",
     "class-variance-authority": "catalog:",
     "lucide-react": "catalog:",

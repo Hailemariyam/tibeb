@@ -24,6 +24,8 @@ export function useReturnFocus(): AutoFocusHandlers {
     onCloseAutoFocus: (event) => {
       const target = returnTo.current;
       returnTo.current = null;
+      // A caller's own handler already placed focus.
+      if (event.defaultPrevented) return;
       if (target?.isConnected) {
         event.preventDefault();
         target.focus();

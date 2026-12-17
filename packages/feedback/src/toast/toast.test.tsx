@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
+import { SoundProvider } from "@tibeb/sound";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { toast, toastStore } from "./toast-store.js";
 import { Toaster } from "./toaster.js";
@@ -11,6 +12,13 @@ afterEach(() => {
 function openToasts() {
   return Array.from(document.querySelectorAll<HTMLElement>("[data-slot=toast]"));
 }
+
+function toastTitles() {
+  return openToasts().map((item) => item.querySelector("[data-slot=toast-title]")?.textContent);
+}
+
+// Closing runs through Radix and store timers; give slow CI machines more than the 1s default.
+const CLOSE_TIMEOUT = { timeout: 3000 };
 
 describe("toast", () => {
   it("shows a toast with a title and description", async () => {
@@ -34,17 +42,19 @@ describe("toast", () => {
       toast({ title: "Draft saved", onClose });
     });
     await user.click(await screen.findByRole("button", { name: "ዝጋ" }));
-    await waitFor(() => expect(screen.queryByText("Draft saved")).not.toBeInTheDocument());
+    await waitFor(() => expect(toastTitles()).not.toContain("Draft saved"), CLOSE_TIMEOUT);
     expect(onClose).toHaveBeenCalledOnce();
   });
 
   it("closes on its own after its duration", async () => {
     render(<Toaster />);
     act(() => {
-      toast({ title: "Copied", duration: 50 });
+      toast({ title: "Copied", duration: 300 });
     });
-    expect(await screen.findByText("Copied")).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByText("Copied")).not.toBeInTheDocument());
+    // findByText resolving proves the toast appeared. Asserting on the element afterwards would
+    // race the auto-close on a slow machine, which is exactly what this test waits for.
+    await screen.findByText("Copied");
+    await waitFor(() => expect(toastTitles()).not.toContain("Copied"), CLOSE_TIMEOUT);
   });
 
   it("runs the action and describes an alternative for screen readers", async () => {
@@ -122,8 +132,7 @@ describe("toast", () => {
       toast("Third");
     });
     expect(await screen.findByText("Third")).toBeInTheDocument();
-    await waitFor(() => expect(screen.queryByText("First")).not.toBeInTheDocument());
-    expect(screen.getByText("Second")).toBeInTheDocument();
+    await waitFor(() => expect(toastTitles()).toEqual(["Second", "Third"]), CLOSE_TIMEOUT);
   });
 
   it("dismisses everything with toast.dismiss()", async () => {
@@ -134,11 +143,53 @@ describe("toast", () => {
     });
     await screen.findByText("Two");
     act(() => toast.dismiss());
-    await waitFor(() => expect(openToasts()).toHaveLength(0));
+    await waitFor(() => expect(openToasts()).toHaveLength(0), CLOSE_TIMEOUT);
   });
 
   it("renders a focusable, labelled notifications region", () => {
     render(<Toaster label="Alerts ({hotkey})" />);
     expect(screen.getByRole("region", { name: "Alerts (F8)" })).toBeInTheDocument();
+  });
+});
+
+describe("toast sounds", () => {
+  function renderWithSound() {
+    const engine = { play: vi.fn(), setVolume: vi.fn(), setSounds: vi.fn(), supported: true };
+    render(
+      <SoundProvider engine={engine} storageKey={null}>
+        <Toaster />
+      </SoundProvider>,
+    );
+    return () => engine.play.mock.calls.map(([name]) => name);
+  }
+
+  it("plays a sound matching the tone when a toast appears", async () => {
+    const played = renderWithSound();
+    act(() => {
+      toast.success("Invoice sent");
+      toast.error("Payment failed");
+      toast("Order archived");
+      toast({ title: "Quiet", sound: false });
+    });
+    await screen.findByText("Quiet");
+    expect(played()).toEqual(["success", "error", "notification"]);
+  });
+
+  it("stays silent while loading and sounds the outcome", async () => {
+    const played = renderWithSound();
+    act(() => {
+      toast({ id: "upload", title: "Uploading…", tone: "loading", duration: Infinity });
+    });
+    await screen.findByText("Uploading…");
+    expect(played()).toEqual([]);
+    act(() => {
+      toast({ id: "upload", title: "Uploaded", tone: "success" });
+    });
+    await screen.findByText("Uploaded");
+    act(() => {
+      toast({ id: "upload", title: "Uploaded 3 files", tone: "success" });
+    });
+    await screen.findByText("Uploaded 3 files");
+    expect(played()).toEqual(["success"]);
   });
 });

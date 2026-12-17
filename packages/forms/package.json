@@ -30,14 +30,21 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
+    "@daypicker/ethiopic": "catalog:",
     "@hookform/resolvers": "catalog:",
     "@tibeb/core": "workspace:*",
     "@tibeb/hooks": "workspace:*",
     "@tibeb/navigation": "workspace:*",
+    "@tibeb/overlays": "workspace:*",
+    "@tibeb/sound": "workspace:*",
     "@tibeb/ui": "workspace:*",
     "@tibeb/utils": "workspace:*",
+    "class-variance-authority": "catalog:",
+    "date-fns": "catalog:",
+    "input-otp": "catalog:",
     "lucide-react": "catalog:",
-    "radix-ui": "catalog:"
+    "radix-ui": "catalog:",
+    "react-day-picker": "catalog:"
   },
   "peerDependencies": {
     "react": "^19.0.0",

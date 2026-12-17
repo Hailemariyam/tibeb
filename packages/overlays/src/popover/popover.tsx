@@ -1,4 +1,11 @@
-import { popoverSurface } from "@tibeb/ui";
+"use client";
+
+import {
+  type OverlayStateOptions,
+  popoverSurface,
+  useOverlayState,
+  usePortalContainer,
+} from "@tibeb/ui";
 import { cn } from "@tibeb/utils";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
@@ -7,8 +14,29 @@ import type { ComponentProps } from "react";
  * Non-modal floating content anchored to a trigger, such as filters, a date picker or a short
  * form. Controlled with `open` + `onOpenChange`, or uncontrolled.
  */
-export function Popover(props: ComponentProps<typeof PopoverPrimitive.Root>) {
-  return <PopoverPrimitive.Root data-slot="popover" {...props} />;
+export interface PopoverProps
+  extends
+    ComponentProps<typeof PopoverPrimitive.Root>,
+    Pick<OverlayStateOptions, "openSound" | "closeSound"> {}
+
+export function Popover({
+  open,
+  defaultOpen,
+  onOpenChange,
+  openSound,
+  closeSound,
+  ...props
+}: PopoverProps) {
+  const [state, setState] = useOverlayState({
+    open,
+    defaultOpen,
+    onOpenChange,
+    openSound,
+    closeSound,
+  });
+  return (
+    <PopoverPrimitive.Root data-slot="popover" open={state} onOpenChange={setState} {...props} />
+  );
 }
 
 /** Opens the popover. Use `asChild` with a `Button`. */
@@ -46,7 +74,7 @@ export function PopoverContent({
   ...props
 }: PopoverContentProps) {
   return (
-    <PopoverPrimitive.Portal container={container}>
+    <PopoverPrimitive.Portal container={usePortalContainer(container)}>
       <PopoverPrimitive.Content
         data-slot="popover-content"
         align={align}

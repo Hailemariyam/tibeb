@@ -28,7 +28,29 @@ export {
   CommandSeparator,
   CommandShortcut,
   type CommandDialogProps,
+  type CommandItemProps,
 } from "./command/command.js";
+export {
+  ContextMenu,
+  ContextMenuCheckboxItem,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
+  ContextMenuSeparator,
+  ContextMenuShortcut,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuTrigger,
+  type ContextMenuContentProps,
+  type ContextMenuItemProps,
+  type ContextMenuLabelProps,
+  type ContextMenuSubContentProps,
+  type ContextMenuSubTriggerProps,
+} from "./context-menu/context-menu.js";
 export {
   Drawer,
   DrawerBody,
@@ -50,4 +72,5 @@ export {
   PopoverContent,
   PopoverTrigger,
   type PopoverContentProps,
+  type PopoverProps,
 } from "./popover/popover.js";

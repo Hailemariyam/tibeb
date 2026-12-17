@@ -6,12 +6,18 @@ export function HeadingTextPage() {
   return (
     <DocPage
       eyebrow="Data display"
-      title="Heading & Text"
-      description="Typography components that keep the document outline and the visual scale independent."
+      title="Heading, Text & Prose"
+      description="Typography components that keep the document outline and the visual scale independent, and Prose for long-form content you don't write element by element."
     >
-      <ImportSection code={`import { Heading, Text } from "@tibeb/ui";`} />
+      <ImportSection code={`import { Heading, Prose, Text } from "@tibeb/ui";`} />
       <Section title="Example">
         <Example name="typography/basic" />
+      </Section>
+      <Section
+        title="Prose"
+        description="Styles an article, a CMS page or Markdown output: headings, lists, quotes, code, tables and links. Lines stay under 70 characters, and headings leave room for a sticky header when linked to. Sizes: sm, md and lg."
+      >
+        <Example name="typography/prose" />
       </Section>
       <Section title="Props">
         <PropsTable
@@ -69,6 +75,7 @@ export function HeadingTextPage() {
         items={[
           "Choose level from the page structure (no skipped levels), then size from the design.",
           "Headings use the theme heading font, weight and tracking.",
+          "Prose styles content but can't fix its structure: the content still needs a sensible heading order and link text.",
         ]}
       />
     </DocPage>

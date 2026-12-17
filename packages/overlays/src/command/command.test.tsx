@@ -115,6 +115,29 @@ describe("CommandDialog", () => {
     expect(elsewhere).toHaveFocus();
   });
 
+  it("lets onCloseAutoFocus place focus instead", async () => {
+    const user = userEvent.setup();
+    render(
+      <>
+        <button type="button">Opener</button>
+        <h1 tabIndex={-1}>Invoices</h1>
+        <CommandDialog
+          shortcut="mod+k"
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            screen.getByRole("heading", { name: "Invoices" }).focus();
+          }}
+        >
+          <Items onSelect={() => {}} />
+        </CommandDialog>
+      </>,
+    );
+    screen.getByRole("button", { name: "Opener" }).focus();
+    await user.keyboard("{Control>}k{/Control}");
+    await user.keyboard("{Escape}");
+    expect(screen.getByRole("heading", { name: "Invoices" })).toHaveFocus();
+  });
+
   it("can be controlled", async () => {
     const user = userEvent.setup();
     const onOpenChange = vi.fn();

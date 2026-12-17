@@ -1,7 +1,7 @@
 {
   "name": "@tibeb/feedback",
   "version": "0.1.0",
-  "description": "Alerts and toasts for TIBEB: accessible, themeable status and notification components.",
+  "description": "Alerts, toasts and empty states for TIBEB: accessible, themeable status and notification components.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": [
@@ -31,6 +31,7 @@
   },
   "dependencies": {
     "@tibeb/core": "workspace:*",
+    "@tibeb/sound": "workspace:*",
     "@tibeb/ui": "workspace:*",
     "@tibeb/utils": "workspace:*",
     "class-variance-authority": "catalog:",

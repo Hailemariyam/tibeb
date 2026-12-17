@@ -38,6 +38,13 @@ export {
 } from "./card/card.js";
 export { Checkbox, checkboxVariants, type CheckboxProps } from "./checkbox/checkbox.js";
 export {
+  DirectionProvider,
+  DirectionScope,
+  useDirection,
+  type DirectionProviderProps,
+  type DirectionScopeProps,
+} from "./direction/direction.js";
+export {
   Dialog,
   DialogClose,
   DialogContent,
@@ -84,9 +91,24 @@ export {
   type FieldProps,
 } from "./field/field.js";
 export { IconButton, type IconButtonProps } from "./icon-button/icon-button.js";
+export {
+  PortalContainerProvider,
+  usePortalContainer,
+  type PortalContainerProviderProps,
+} from "./internal/portal-container.js";
+export { useOverlayState, type OverlayStateOptions } from "./internal/use-overlay-state.js";
 export { Input, inputVariants, type InputProps } from "./input/input.js";
 export { menuItem as menuItemClasses, popoverSurface } from "./internal/popover.js";
 export { Label, type LabelProps } from "./label/label.js";
+export {
+  Link,
+  LinkProvider,
+  useLinkComponent,
+  type LinkComponent,
+  type LinkComponentProps,
+  type LinkProps,
+  type LinkProviderProps,
+} from "./link/link.js";
 export {
   Progress,
   progressVariants,
@@ -115,6 +137,11 @@ export {
   type SelectTriggerProps,
 } from "./select/select.js";
 export { Separator, type SeparatorProps } from "./separator/separator.js";
+export {
+  SegmentedControl,
+  type SegmentedControlOption,
+  type SegmentedControlProps,
+} from "./segmented-control/segmented-control.js";
 export { Skeleton } from "./skeleton/skeleton.js";
 export { Slider, type SliderProps } from "./slider/slider.js";
 export { Spinner, spinnerVariants, type SpinnerProps } from "./spinner/spinner.js";
@@ -130,10 +157,14 @@ export {
 export {
   Heading,
   headingVariants,
+  Prose,
+  proseVariants,
   Text,
   textVariants,
   type HeadingLevel,
   type HeadingProps,
   type HeadingSize,
+  type ProseProps,
   type TextProps,
 } from "./typography/typography.js";
+export { SoundToggle, type SoundToggleProps } from "./sound-toggle/sound-toggle.js";

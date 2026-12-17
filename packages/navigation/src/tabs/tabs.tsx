@@ -1,6 +1,7 @@
 "use client";
 
 import type { Orientation } from "@tibeb/core";
+import { useSound } from "@tibeb/sound";
 import { cn } from "@tibeb/utils";
 import { Tabs as TabsPrimitive } from "radix-ui";
 import { createContext, use, type ComponentProps } from "react";
@@ -29,8 +30,10 @@ export function Tabs({
   className,
   variant = "line",
   orientation = "horizontal",
+  onValueChange,
   ...props
 }: TabsProps) {
+  const { play } = useSound();
   return (
     <TabsStyleContext value={{ variant, orientation }}>
       <TabsPrimitive.Root
@@ -39,6 +42,10 @@ export function Tabs({
         orientation={orientation}
         className={cn("flex gap-4", orientation === "horizontal" && "flex-col", className)}
         {...props}
+        onValueChange={(value) => {
+          play("select");
+          onValueChange?.(value);
+        }}
       />
     </TabsStyleContext>
   );

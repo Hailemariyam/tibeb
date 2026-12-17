@@ -46,6 +46,29 @@ export function ShapePage() {
       </Section>
 
       <Section
+        title="Border width"
+        description={
+          <>
+            Every <InlineCode>border</InlineCode> and divider uses{" "}
+            <InlineCode>{theme.shape.borderWidth}</InlineCode> from{" "}
+            <InlineCode>appearance.borderWidth</InlineCode>. Explicit widths such as{" "}
+            <InlineCode>border-2</InlineCode> stay as written.
+          </>
+        }
+      >
+        <div className="grid gap-4 sm:grid-cols-3">
+          <div className="rounded-lg border bg-surface p-4 text-sm">Card outline</div>
+          <div className="grid h-control-md content-center rounded-md border border-input bg-surface px-3 text-sm text-muted-foreground">
+            Input outline
+          </div>
+          <ul className="divide-y rounded-lg border bg-surface text-sm">
+            <li className="px-4 py-2">Dividers</li>
+            <li className="px-4 py-2">between rows</li>
+          </ul>
+        </div>
+      </Section>
+
+      <Section
         title="Elevation"
         description={`Shadows for ${resolvedMode} mode. Dark mode uses stronger shadows for the same perceived depth.`}
       >

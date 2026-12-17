@@ -156,7 +156,10 @@ export function ColorsPage() {
         description={
           <>
             Each brand and status role has a translucent <InlineCode>-soft</InlineCode> fill and an{" "}
-            <InlineCode>-emphasis</InlineCode> text color that keeps AA contrast on that fill.
+            <InlineCode>-emphasis</InlineCode> text color that keeps AA contrast on that fill. For
+            hover states, <InlineCode>-hover</InlineCode> shifts a solid fill away from its text
+            color and <InlineCode>-soft-hover</InlineCode> deepens the tint, so hovering never
+            lowers contrast.
           </>
         }
       >

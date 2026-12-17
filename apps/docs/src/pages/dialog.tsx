@@ -87,7 +87,7 @@ export function DialogPage() {
           </>,
           "Focus moves into the dialog on open, Tab stays inside, and focus returns to the trigger on close.",
           "Content behind the dialog is hidden from assistive technology and cannot scroll.",
-          "Dialogs are always modal. Non-blocking content belongs in a popover (Phase 3).",
+          "Dialogs are always modal. Non-blocking content belongs in a Popover; side panels in a Drawer.",
         ]}
       />
     </DocPage>

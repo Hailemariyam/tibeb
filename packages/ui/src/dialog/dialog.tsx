@@ -1,8 +1,12 @@
+"use client";
+
 import { cn } from "@tibeb/utils";
+import { useOverlayState } from "../internal/use-overlay-state.js";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
+import { usePortalContainer } from "../internal/portal-container.js";
 
 export type DialogProps = Omit<ComponentProps<typeof DialogPrimitive.Root>, "modal">;
 
@@ -11,8 +15,11 @@ export type DialogProps = Omit<ComponentProps<typeof DialogPrimitive.Root>, "mod
  * `DialogTrigger`. Focus moves into the dialog, stays there, and returns to the trigger on close.
  * Dialogs are always modal; use a popover for non-blocking content.
  */
-export function Dialog(props: DialogProps) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />;
+export function Dialog({ open, defaultOpen, onOpenChange, ...props }: DialogProps) {
+  const [state, setState] = useOverlayState({ open, defaultOpen, onOpenChange });
+  return (
+    <DialogPrimitive.Root data-slot="dialog" open={state} onOpenChange={setState} {...props} />
+  );
 }
 
 export function DialogTrigger(props: ComponentProps<typeof DialogPrimitive.Trigger>) {
@@ -70,7 +77,7 @@ export function DialogContent({
   ...props
 }: DialogContentProps) {
   return (
-    <DialogPrimitive.Portal container={container}>
+    <DialogPrimitive.Portal container={usePortalContainer(container)}>
       <DialogPrimitive.Overlay
         data-slot="dialog-overlay"
         className={cn(

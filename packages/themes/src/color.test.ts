@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   compositeOver,
   contrastRatio,
+  ensureContrast,
   formatHex,
+  hoverFill,
   parseColor,
   readableForeground,
   relativeLuminance,
@@ -58,5 +60,40 @@ describe("contrast", () => {
   it("picks the most readable foreground", () => {
     expect(readableForeground("#2563EB", ["#FFFFFF", "#0F172A"])).toBe("#FFFFFF");
     expect(readableForeground("#FBBF24", ["#FFFFFF", "#0F172A"])).toBe("#0F172A");
+  });
+});
+
+describe("hoverFill", () => {
+  const rgb = (hex: string) => parseColor(hex)!;
+
+  it("moves away from the text color, so contrast never drops", () => {
+    // White text on blue: the hover darkens.
+    const darker = hoverFill(rgb("#2563EB"), rgb("#FFFFFF"), 0.88);
+    expect(relativeLuminance(darker)).toBeLessThan(relativeLuminance(rgb("#2563EB")));
+    expect(contrastRatio("#FFFFFF", darker)!).toBeGreaterThan(contrastRatio("#FFFFFF", "#2563EB")!);
+
+    // Dark text on amber: the hover lightens.
+    const lighter = hoverFill(rgb("#FBBF24"), rgb("#0F172A"), 0.88);
+    expect(relativeLuminance(lighter)).toBeGreaterThan(relativeLuminance(rgb("#FBBF24")));
+    expect(contrastRatio("#0F172A", lighter)!).toBeGreaterThan(
+      contrastRatio("#0F172A", "#FBBF24")!,
+    );
+  });
+});
+
+describe("ensureContrast", () => {
+  it("lightens a color just enough to reach the minimum and keeps passing colors", () => {
+    const lifted = ensureContrast("#0A7D4F", "#0B1120", 4.5);
+    const ratio = contrastRatio(lifted, "#0B1120") ?? 0;
+    expect(ratio).toBeGreaterThanOrEqual(4.5);
+    // Just enough: still clearly the brand green, not washed out to white.
+    expect(ratio).toBeLessThan(5.5);
+    expect(ensureContrast("#FBBF24", "#0B1120", 4.5)).toBe("#FBBF24");
+    expect(ensureContrast("var(--brand)", "#0B1120", 4.5)).toBe("var(--brand)");
+  });
+
+  it("can darken toward black for light backgrounds", () => {
+    const darkened = ensureContrast("#FCD34D", "#FFFFFF", 4.5, "#000000");
+    expect(contrastRatio(darkened, "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
   });
 });
