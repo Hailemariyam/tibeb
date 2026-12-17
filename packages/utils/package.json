@@ -1,8 +1,8 @@
 {
   "name": "@tibeb/utils",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic helpers for TIBEB: class merging, locale-aware formatting and type-safe utilities.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -16,7 +16,8 @@
   "files": [
     "dist",
     "src",
-    "!src/**/*.test.*"
+    "!src/**/*.test.*",
+    "LICENSE"
   ],
   "scripts": {
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
@@ -38,6 +39,6 @@
     "vitest": "catalog:"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

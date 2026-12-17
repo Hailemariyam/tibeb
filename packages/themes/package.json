@@ -1,8 +1,8 @@
 {
   "name": "@tibeb/themes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Design tokens, theme presets, CSS variable generation and theme switching for TIBEB.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -21,7 +21,8 @@
     "dist",
     "src",
     "!src/**/*.test.*",
-    "tailwind.css"
+    "tailwind.css",
+    "LICENSE"
   ],
   "scripts": {
     "build": "pnpm run clean && tsc -p tsconfig.build.json && node scripts/generate-tokens-css.mjs",
@@ -56,6 +57,6 @@
     "vitest": "catalog:"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

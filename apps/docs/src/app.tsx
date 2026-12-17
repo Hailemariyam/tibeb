@@ -67,7 +67,7 @@ export function App() {
             </span>
           </a>
           <Badge tone="primary" size="sm" className="hidden sm:inline-flex">
-            v0.1 · Phase 6
+            v0.2 · Phase 6
           </Badge>
           <div className="ms-auto flex items-center gap-2">
             <DocsSearch currentPath={path} />

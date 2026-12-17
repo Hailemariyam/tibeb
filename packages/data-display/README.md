@@ -1,0 +1,34 @@
+# @tibeb/data-display
+
+Data display for TIBEB: stat cards and change indicators, timelines, activity feeds and a keyboard-accessible Kanban board.
+
+Part of TIBEB (ጥበብ), a React 19, TypeScript and Tailwind CSS v4 design system.
+
+## Install
+
+```sh
+pnpm add @tibeb/data-display
+```
+
+Requires React 19 (`react` and `react-dom` are peer dependencies).
+
+## Styles
+
+Import the styles once in your app stylesheet, in this order:
+
+```css
+@import "tailwindcss";
+@import "@tibeb/themes/tailwind.css";
+@import "@tibeb/ui/styles.css";
+@import "@tibeb/data-display/styles.css";
+```
+
+## Usage
+
+```tsx
+import { StatCard, Timeline, KanbanBoard } from "@tibeb/data-display";
+```
+
+## License
+
+[MIT](./LICENSE)

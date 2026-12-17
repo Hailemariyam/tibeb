@@ -1,8 +1,8 @@
 {
   "name": "@tibeb/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Shared types, component contracts and theme interfaces for TIBEB.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -16,7 +16,8 @@
   "files": [
     "dist",
     "src",
-    "!src/**/*.test.*"
+    "!src/**/*.test.*",
+    "LICENSE"
   ],
   "scripts": {
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
@@ -34,6 +35,6 @@
     "vitest": "catalog:"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

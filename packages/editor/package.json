@@ -1,8 +1,8 @@
 {
   "name": "@tibeb/editor",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Rich text editing for TIBEB: a themed, accessible TinyMCE integration that joins Field and native forms.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": [
     "*.css",
@@ -22,7 +22,8 @@
     "dist",
     "src",
     "!src/**/*.test.*",
-    "styles.css"
+    "styles.css",
+    "LICENSE"
   ],
   "scripts": {
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
@@ -62,6 +63,6 @@
     "vitest": "catalog:"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

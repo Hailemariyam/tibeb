@@ -1,8 +1,8 @@
 {
   "name": "@tibeb/forms",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Forms for TIBEB: React Hook Form and Zod integration, accessible fields and multi-step forms.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -20,7 +20,8 @@
     "dist",
     "src",
     "!src/**/*.test.*",
-    "styles.css"
+    "styles.css",
+    "LICENSE"
   ],
   "scripts": {
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
@@ -73,6 +74,6 @@
     "zod": "catalog:"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

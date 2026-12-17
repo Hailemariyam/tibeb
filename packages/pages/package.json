@@ -1,8 +1,8 @@
 {
   "name": "@tibeb/pages",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Complete pages for TIBEB: sign-in, registration and recovery, error pages, and website pages (contact, blog, article, careers, job posting, legal), and application pages (CRUD list, record detail, activity, attachments, analytics with period comparison and export, settings with security, notifications, integrations and billing, profiles), with typed callbacks for any backend and router.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -20,7 +20,8 @@
     "dist",
     "src",
     "!src/**/*.test.*",
-    "styles.css"
+    "styles.css",
+    "LICENSE"
   ],
   "scripts": {
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
@@ -68,6 +69,6 @@
     "zod": "catalog:"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

@@ -1,8 +1,8 @@
 {
   "name": "@tibeb/overlays",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Advanced overlays for TIBEB: popovers, drawers, confirmation dialogs and a command palette.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -20,7 +20,8 @@
     "dist",
     "src",
     "!src/**/*.test.*",
-    "styles.css"
+    "styles.css",
+    "LICENSE"
   ],
   "scripts": {
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
@@ -63,6 +64,6 @@
     "vitest": "catalog:"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

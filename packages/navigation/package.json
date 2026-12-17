@@ -1,8 +1,8 @@
 {
   "name": "@tibeb/navigation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Accessible navigation components for TIBEB: tabs, breadcrumbs and pagination.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "sideEffects": [
     "*.css"
@@ -20,7 +20,8 @@
     "dist",
     "src",
     "!src/**/*.test.*",
-    "styles.css"
+    "styles.css",
+    "LICENSE"
   ],
   "scripts": {
     "build": "pnpm run clean && tsc -p tsconfig.build.json",
@@ -62,6 +63,6 @@
     "vitest": "catalog:"
   },
   "publishConfig": {
-    "access": "restricted"
+    "access": "public"
   }
 }

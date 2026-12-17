@@ -1,0 +1,34 @@
+# @tibeb/overlays
+
+Advanced overlays for TIBEB: popovers, drawers, confirmation dialogs and a command palette.
+
+Part of TIBEB (ጥበብ), a React 19, TypeScript and Tailwind CSS v4 design system.
+
+## Install
+
+```sh
+pnpm add @tibeb/overlays
+```
+
+Requires React 19 (`react` and `react-dom` are peer dependencies).
+
+## Styles
+
+Import the styles once in your app stylesheet, in this order:
+
+```css
+@import "tailwindcss";
+@import "@tibeb/themes/tailwind.css";
+@import "@tibeb/ui/styles.css";
+@import "@tibeb/overlays/styles.css";
+```
+
+## Usage
+
+```tsx
+import { CommandDialog, ConfirmDialog, Drawer } from "@tibeb/overlays";
+```
+
+## License
+
+[MIT](./LICENSE)

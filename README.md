@@ -3,15 +3,17 @@
 **Universal frontend engineering and design system.** _Craftsmanship meets technology._
 
 A modular, configurable foundation for building React applications with TypeScript and
-Tailwind CSS v4: reusable components, a token-driven theme engine and, over the coming phases,
-dashboards, page templates, industry starters and a project generator.
+Tailwind CSS v4: reusable components, a token-driven theme engine, dashboards, ready-made pages
+and website blocks, with industry starters and a project generator to come. TIBEB is open
+source under the [MIT license](LICENSE).
 
 > Build once. Configure everywhere. Reuse intelligently.
 
 ## Status
 
 Phases 1 (Foundation), 2 (basic component library), 3 (advanced components), 4 (design
-system engine) and 5 (dashboard engine) are complete. Overlays, forms, date and time pickers with the Ethiopian
+system engine), 5 (dashboard engine) and 6 (page and block library) are complete, released as
+version 0.2.0. Overlays, forms, date and time pickers with the Ethiopian
 calendar, comboboxes, cascading selects, color pickers, ratings, file uploads, a rich text
 editor, data tables, charts, tree views, virtualized lists, image galleries, a kanban board,
 timelines and interface sounds are available. One `createTheme` call sets colors, type scale,
@@ -77,6 +79,13 @@ pnpm check       # lint, typecheck, test, build, verify packages, check formatti
 
 ## Using TIBEB in an app
 
+Install the packages you need. Every package is published to npm under the `@tibeb` scope
+and needs React 19 and Tailwind CSS v4.
+
+```sh
+pnpm add @tibeb/themes @tibeb/ui
+```
+
 ```css
 /* styles.css */
 @import "tailwindcss";
@@ -123,6 +132,15 @@ packages/feedback  Alerts and toasts
 packages/overlays  Popover, drawer, confirm dialog, command palette
 packages/forms     Form composition and validation (React Hook Form + Zod)
 packages/sound     Interface sounds (Web Audio)
+packages/editor    Rich text editor (TinyMCE)
+packages/tables    Data tables (TanStack Table)
+packages/charts    Charts (Recharts)
+packages/data-display Tree, list, gallery, kanban, timeline, stat cards
+packages/dashboard Application shells from configuration
+packages/layouts   Website, auth and status page frames
+packages/pages     Ready-made pages on typed callbacks
+packages/blocks    Website and landing page sections
+templates/admin    Aksum Atelier admin template
 tooling/typescript Shared tsconfig presets
 tooling/eslint     Shared ESLint flat configs
 tooling/testing    Shared Vitest preset and DOM setup
@@ -135,3 +153,9 @@ docs/              Architecture decisions, conventions, roadmap
 - [Architecture](docs/architecture.md): how packages build, resolve and ship CSS.
 - [Package conventions](docs/package-conventions.md): checklist for new packages and components.
 - [Roadmap](docs/roadmap.md): phases and what is next.
+- [Contributing](CONTRIBUTING.md): setup, checks, changesets and releases.
+
+## License
+
+[MIT](LICENSE). `@tibeb/editor` builds on TinyMCE, which is licensed separately: pass
+`licenseKey="gpl"` to use it under the GNU GPL v2 or later, or a commercial key from Tiny.
