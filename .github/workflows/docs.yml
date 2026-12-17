@@ -23,11 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - uses: pnpm/action-setup@v4
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: pnpm
@@ -35,9 +35,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The docs compile the packages from source, so only the site itself needs building.
+      # The site compiles packages from source, but its Vite config imports @tibeb/themes,
+      # so turbo builds the workspace packages the docs depend on first.
       - name: Build
-        run: pnpm --filter @tibeb/docs build
+        run: pnpm exec turbo run build --filter=@tibeb/docs
 
       - uses: actions/upload-pages-artifact@v3
         with:
