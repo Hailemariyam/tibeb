@@ -1,4 +1,4 @@
-import { Label, Textarea } from "@tibeb/ui";
+import { Label, Textarea } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 const MAX = 280;

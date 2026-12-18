@@ -1,10 +1,10 @@
 "use client";
 
-import { Alert, AlertActions, AlertDescription, AlertTitle, EmptyState } from "@tibeb/feedback";
-import { useControllableState } from "@tibeb/hooks";
-import { Pagination, type PaginationLabels } from "@tibeb/navigation";
-import { Button, Input, Skeleton } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Alert, AlertActions, AlertDescription, AlertTitle, EmptyState } from "@tibeb-ui/feedback";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { Pagination, type PaginationLabels } from "@tibeb-ui/navigation";
+import { Button, Input, Skeleton } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Search, SearchX } from "lucide-react";
 import { useId, useRef, type ReactNode } from "react";
 import { PostCard, type BlogCategory, type BlogPost, type PostMetaLabels } from "./post-card.js";

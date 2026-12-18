@@ -1,5 +1,5 @@
-import { countCharacters, htmlToText, RichTextEditor } from "@tibeb/editor";
-import { Button, Field, FieldDescription, FieldError, FieldLabel } from "@tibeb/ui";
+import { countCharacters, htmlToText, RichTextEditor } from "@tibeb-ui/editor";
+import { Button, Field, FieldDescription, FieldError, FieldLabel } from "@tibeb-ui/ui";
 import { useState, type FormEvent } from "react";
 
 const draft = `<h2>Recommendation</h2>

@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { formatShortcut } from "@tibeb/hooks";
+import { toast } from "@tibeb-ui/feedback";
+import { formatShortcut } from "@tibeb-ui/hooks";
 import {
   CommandDialog,
   CommandEmpty,
@@ -9,8 +9,8 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@tibeb/overlays";
-import { Button } from "@tibeb/ui";
+} from "@tibeb-ui/overlays";
+import { Button } from "@tibeb-ui/ui";
 import { FilePlus2, FileText, Moon, Truck, UserPlus, Users } from "lucide-react";
 import { useState } from "react";
 

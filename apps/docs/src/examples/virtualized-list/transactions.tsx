@@ -1,6 +1,6 @@
-import { VirtualizedList, type VirtualizedListHandle } from "@tibeb/data-display";
-import { Badge, Button, Input, Label } from "@tibeb/ui";
-import { formatCurrency, formatDate } from "@tibeb/utils";
+import { VirtualizedList, type VirtualizedListHandle } from "@tibeb-ui/data-display";
+import { Badge, Button, Input, Label } from "@tibeb-ui/ui";
+import { formatCurrency, formatDate } from "@tibeb-ui/utils";
 import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
 import { useRef, useState } from "react";
 

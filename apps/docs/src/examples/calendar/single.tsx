@@ -1,5 +1,5 @@
-import { Calendar } from "@tibeb/forms";
-import { formatDate } from "@tibeb/utils";
+import { Calendar } from "@tibeb-ui/forms";
+import { formatDate } from "@tibeb-ui/utils";
 import { useState } from "react";
 
 export default function CalendarSingle() {

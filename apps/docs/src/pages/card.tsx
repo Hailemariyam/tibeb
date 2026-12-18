@@ -21,7 +21,7 @@ export function CardPage() {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@tibeb/ui";`}
+} from "@tibeb-ui/ui";`}
         />
       </Section>
       <Section title="Basic card">

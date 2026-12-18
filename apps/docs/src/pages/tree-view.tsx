@@ -10,7 +10,7 @@ export function TreeViewPage() {
       title="Tree view"
       description="A hierarchy people expand and collapse: folders, an account chart, permissions or an org structure. It follows the WAI-ARIA tree pattern, with one Tab stop and the arrow keys inside."
     >
-      <ImportSection code={`import { TreeView, type TreeNode } from "@tibeb/data-display";`} />
+      <ImportSection code={`import { TreeView, type TreeNode } from "@tibeb-ui/data-display";`} />
       <Section
         title="Documents"
         description="Single selection, with onAction for Enter or double click. The Archive folder loads its children on demand through loadChildren."

@@ -7,6 +7,6 @@
   "access": "public",
   "baseBranch": "main",
   "updateInternalDependencies": "patch",
-  "ignore": ["@tibeb/docs"],
+  "ignore": ["@tibeb-ui/docs"],
   "format": false
 }

@@ -1,4 +1,4 @@
-import { MilestonesSection } from "@tibeb/blocks";
+import { MilestonesSection } from "@tibeb-ui/blocks";
 
 export default function MilestonesExample() {
   return (

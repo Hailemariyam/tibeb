@@ -1,10 +1,10 @@
 "use client";
 
-import { Alert, AlertDescription } from "@tibeb/feedback";
-import { SUBMIT_ERROR_KEY } from "@tibeb/forms";
-import { useCountdown } from "@tibeb/hooks";
-import { Button } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Alert, AlertDescription } from "@tibeb-ui/feedback";
+import { SUBMIT_ERROR_KEY } from "@tibeb-ui/forms";
+import { useCountdown } from "@tibeb-ui/hooks";
+import { Button } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import { useFormState } from "react-hook-form";
 

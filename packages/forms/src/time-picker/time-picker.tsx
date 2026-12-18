@@ -1,6 +1,6 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
+import { useControllableState } from "@tibeb-ui/hooks";
 import { Clock } from "lucide-react";
 import { useState } from "react";
 import { Combobox, type ComboboxOption, type ComboboxProps } from "../combobox/combobox.js";

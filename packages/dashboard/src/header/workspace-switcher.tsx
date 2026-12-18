@@ -12,8 +12,8 @@ import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ChevronsUpDown, Plus } from "lucide-react";
 import type { ReactElement } from "react";
 import { defaultDashboardLabels } from "../config/labels.js";

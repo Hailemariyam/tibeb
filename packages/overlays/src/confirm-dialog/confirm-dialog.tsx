@@ -1,9 +1,9 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { useSound } from "@tibeb/sound";
-import { buttonVariants, Input, Spinner, useOverlayState, usePortalContainer } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { useSound } from "@tibeb-ui/sound";
+import { buttonVariants, Input, Spinner, useOverlayState, usePortalContainer } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { AlertDialog as AlertDialogPrimitive } from "radix-ui";
 import {
   type ComponentProps,

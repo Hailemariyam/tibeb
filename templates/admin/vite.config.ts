@@ -1,5 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
-import { getThemeScript } from "@tibeb/themes";
+import { getThemeScript } from "@tibeb-ui/themes";
 import react from "@vitejs/plugin-react";
 import { defaultClientConditions, defineConfig, type Plugin } from "vite";
 
@@ -22,6 +22,6 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), themeScript()],
   resolve: {
     // Use TIBEB package sources directly, for instant reloads across the monorepo.
-    conditions: ["@tibeb/source", ...defaultClientConditions],
+    conditions: ["@tibeb-ui/source", ...defaultClientConditions],
   },
 });

@@ -34,7 +34,7 @@ export function SettingsDocsPage() {
   PaymentMethodCard,
   InvoiceHistory,
   AvatarUpload,
-} from "@tibeb/pages";`}
+} from "@tibeb-ui/pages";`}
       />
       <Section
         title="Example"

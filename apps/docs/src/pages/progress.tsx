@@ -9,7 +9,7 @@ export function ProgressPage() {
       title="Progress"
       description="Shows how much of a task is complete, or that work is ongoing when the amount is unknown."
     >
-      <ImportSection code={`import { Progress } from "@tibeb/ui";`} />
+      <ImportSection code={`import { Progress } from "@tibeb-ui/ui";`} />
       <Section title="Determinate">
         <Example name="progress/basic" />
       </Section>

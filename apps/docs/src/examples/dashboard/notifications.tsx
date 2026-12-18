@@ -1,6 +1,6 @@
-import { NotificationCenter, type DashboardNotification } from "@tibeb/dashboard";
-import { Button } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+import { NotificationCenter, type DashboardNotification } from "@tibeb-ui/dashboard";
+import { Button } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { useState } from "react";
 
 const minutesAgo = (minutes: number) => new Date(Date.now() - minutes * 60_000);

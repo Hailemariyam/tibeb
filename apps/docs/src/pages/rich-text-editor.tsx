@@ -16,7 +16,7 @@ export function RichTextEditorPage() {
       title="Rich text editor"
       description="Formatted text, lists, links and tables, edited in a self-hosted TinyMCE that follows the TIBEB theme in light and dark mode and joins Field and native forms."
     >
-      <ImportSection code={`import { RichTextEditor } from "@tibeb/editor";`} />
+      <ImportSection code={`import { RichTextEditor } from "@tibeb-ui/editor";`} />
       <Section title="License">
         <Prose>
           <p>

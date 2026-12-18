@@ -1,4 +1,4 @@
-import { PlanComparison } from "@tibeb/blocks";
+import { PlanComparison } from "@tibeb-ui/blocks";
 
 export default function PlanComparisonExample() {
   return (

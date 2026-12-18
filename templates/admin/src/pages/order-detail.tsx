@@ -1,7 +1,7 @@
-import { DashboardLink, DashboardPage } from "@tibeb/dashboard";
-import { Timeline, TimelineItem, type TimelineTone } from "@tibeb/data-display";
-import { Alert, AlertDescription, AlertTitle, toast } from "@tibeb/feedback";
-import { Stepper } from "@tibeb/navigation";
+import { DashboardLink, DashboardPage } from "@tibeb-ui/dashboard";
+import { Timeline, TimelineItem, type TimelineTone } from "@tibeb-ui/data-display";
+import { Alert, AlertDescription, AlertTitle, toast } from "@tibeb-ui/feedback";
+import { Stepper } from "@tibeb-ui/navigation";
 import {
   Badge,
   Button,
@@ -34,7 +34,7 @@ import {
   Skeleton,
   Switch,
   Textarea,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import {
   ArrowRight,
   Ban,

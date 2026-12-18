@@ -1,8 +1,8 @@
 "use client";
 
-import { Alert, AlertDescription, AlertTitle } from "@tibeb/feedback";
-import { OTPInput } from "@tibeb/forms";
-import { Stepper } from "@tibeb/navigation";
+import { Alert, AlertDescription, AlertTitle } from "@tibeb-ui/feedback";
+import { OTPInput } from "@tibeb-ui/forms";
+import { Stepper } from "@tibeb-ui/navigation";
 import {
   Button,
   Field,
@@ -13,8 +13,8 @@ import {
   Link,
   RadioGroup,
   RadioGroupItem,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   ArrowLeft,
   CircleCheck,

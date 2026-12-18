@@ -1,5 +1,5 @@
-import { ColorPicker, type ColorSwatch } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
+import { ColorPicker, type ColorSwatch } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 const palette: ColorSwatch[] = [

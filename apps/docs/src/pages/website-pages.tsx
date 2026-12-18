@@ -18,7 +18,7 @@ export function ContactDocsPage() {
       title="Contact page"
       description="A message form with topics and consent, other ways to get in touch, and office addresses. It validates in the browser and hands the message to your callback."
     >
-      <ImportSection code={`import { ContactPage, type ContactValues } from "@tibeb/pages";`} />
+      <ImportSection code={`import { ContactPage, type ContactValues } from "@tibeb-ui/pages";`} />
       <Section
         title="Example"
         description="Send a message to see the confirmation; an address ending in @blocked.example shows how a failure looks."
@@ -96,7 +96,7 @@ export function BlogDocsPage() {
       description="A blog index with a featured post, categories, search and pagination, and an article page with a table of contents that follows the reader."
     >
       <ImportSection
-        code={`import { ArticlePage, BlogPage, PostCard, type BlogPost } from "@tibeb/pages";`}
+        code={`import { ArticlePage, BlogPage, PostCard, type BlogPost } from "@tibeb-ui/pages";`}
       />
       <Section
         title="Blog index"
@@ -216,7 +216,7 @@ export function CareersDocsPage() {
       description="Open roles grouped by department with search and filters, and a job posting with an application form and CV upload."
     >
       <ImportSection
-        code={`import { CareersPage, JobPostingPage, type JobOpening } from "@tibeb/pages";`}
+        code={`import { CareersPage, JobPostingPage, type JobOpening } from "@tibeb-ui/pages";`}
       />
       <Section
         title="Open positions"
@@ -298,7 +298,7 @@ export function LegalDocsPage() {
       title="Legal pages"
       description="Privacy policies, terms and other legal documents: dated, numbered sections with a table of contents, links between documents and a clean printout."
     >
-      <ImportSection code={`import { LegalPage, type LegalSection } from "@tibeb/pages";`} />
+      <ImportSection code={`import { LegalPage, type LegalSection } from "@tibeb-ui/pages";`} />
       <Section
         title="Example"
         description="On wide screens the contents stay beside the text. Print hides the navigation."

@@ -1,7 +1,7 @@
 "use client";
 
-import type { Direction } from "@tibeb/core";
-import { useIsomorphicLayoutEffect } from "@tibeb/hooks";
+import type { Direction } from "@tibeb-ui/core";
+import { useIsomorphicLayoutEffect } from "@tibeb-ui/hooks";
 import { Direction as RadixDirection } from "radix-ui";
 import type { ComponentProps, ReactNode } from "react";
 

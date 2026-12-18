@@ -1,4 +1,4 @@
-import { formatCurrency, formatNumber } from "@tibeb/utils";
+import { formatCurrency, formatNumber } from "@tibeb-ui/utils";
 
 /** The locale the template formats numbers and dates in. Change it in one place. */
 export const LOCALE = "en-US";

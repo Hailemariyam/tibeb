@@ -1,7 +1,7 @@
 "use client";
 
-import { Spinner } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Spinner } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import {
   useEffect,

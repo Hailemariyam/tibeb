@@ -1,8 +1,8 @@
 "use client";
 
-import type { AsChildProps } from "@tibeb/core";
-import { useSound, type SoundName } from "@tibeb/sound";
-import { cn } from "@tibeb/utils";
+import type { AsChildProps } from "@tibeb-ui/core";
+import { useSound, type SoundName } from "@tibeb-ui/sound";
+import { cn } from "@tibeb-ui/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Slot } from "radix-ui";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";

@@ -24,7 +24,7 @@ export function PricingBlocksPage() {
       description="Plans side by side with a billing-period switch, and a full comparison table. Prices come from your data and are formatted for the currency and locale you give."
     >
       <ImportSection
-        code={`import { PlanComparison, PricingSection, type PricingPlan } from "@tibeb/blocks";`}
+        code={`import { PlanComparison, PricingSection, type PricingPlan } from "@tibeb-ui/blocks";`}
       />
       <Section
         title="Plans"

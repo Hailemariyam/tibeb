@@ -1,4 +1,4 @@
-# @tibeb/editor
+# @tibeb-ui/editor
 
 Rich text editing for TIBEB: a themed, accessible TinyMCE integration that joins Field and native forms.
 
@@ -7,7 +7,7 @@ Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, 
 ## Install
 
 ```sh
-pnpm add @tibeb/editor
+pnpm add @tibeb-ui/editor
 ```
 
 Requires React 19 (`react` and `react-dom` are peer dependencies).
@@ -18,15 +18,15 @@ Import the styles once in your app stylesheet, in this order:
 
 ```css
 @import "tailwindcss";
-@import "@tibeb/themes/tailwind.css";
-@import "@tibeb/ui/styles.css";
-@import "@tibeb/editor/styles.css";
+@import "@tibeb-ui/themes/tailwind.css";
+@import "@tibeb-ui/ui/styles.css";
+@import "@tibeb-ui/editor/styles.css";
 ```
 
 ## Usage
 
 ```tsx
-import { RichTextEditor } from "@tibeb/editor";
+import { RichTextEditor } from "@tibeb-ui/editor";
 ```
 
 ## TinyMCE license

@@ -20,7 +20,7 @@ export function LinkPage() {
       description="A text link, and the one place to connect TIBEB to your router. Pages, blocks and layouts all render their links through LinkProvider."
     >
       <ImportSection
-        code={`import { Link, LinkProvider, type LinkComponentProps } from "@tibeb/ui";`}
+        code={`import { Link, LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";`}
       />
       <Section
         title="Text and button links"

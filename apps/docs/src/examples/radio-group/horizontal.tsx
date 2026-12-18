@@ -1,4 +1,4 @@
-import { Label, RadioGroup, RadioGroupItem } from "@tibeb/ui";
+import { Label, RadioGroup, RadioGroupItem } from "@tibeb-ui/ui";
 
 export default function RadioGroupHorizontal() {
   return (

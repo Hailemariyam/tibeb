@@ -1,9 +1,9 @@
 "use client";
 
-import { useControllableState, useKeyboardShortcut } from "@tibeb/hooks";
-import { useSound, type SoundName } from "@tibeb/sound";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState, useKeyboardShortcut } from "@tibeb-ui/hooks";
+import { useSound, type SoundName } from "@tibeb-ui/sound";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Command as CommandPrimitive } from "cmdk";
 import { Search } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";

@@ -338,61 +338,61 @@ importers:
 
   apps/docs:
     dependencies:
-      '@tibeb/blocks':
+      '@tibeb-ui/blocks':
         specifier: workspace:*
         version: link:../../packages/blocks
-      '@tibeb/charts':
+      '@tibeb-ui/charts':
         specifier: workspace:*
         version: link:../../packages/charts
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@tibeb/dashboard':
+      '@tibeb-ui/dashboard':
         specifier: workspace:*
         version: link:../../packages/dashboard
-      '@tibeb/data-display':
+      '@tibeb-ui/data-display':
         specifier: workspace:*
         version: link:../../packages/data-display
-      '@tibeb/editor':
+      '@tibeb-ui/editor':
         specifier: workspace:*
         version: link:../../packages/editor
-      '@tibeb/feedback':
+      '@tibeb-ui/feedback':
         specifier: workspace:*
         version: link:../../packages/feedback
-      '@tibeb/forms':
+      '@tibeb-ui/forms':
         specifier: workspace:*
         version: link:../../packages/forms
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../../packages/hooks
-      '@tibeb/layouts':
+      '@tibeb-ui/layouts':
         specifier: workspace:*
         version: link:../../packages/layouts
-      '@tibeb/navigation':
+      '@tibeb-ui/navigation':
         specifier: workspace:*
         version: link:../../packages/navigation
-      '@tibeb/overlays':
+      '@tibeb-ui/overlays':
         specifier: workspace:*
         version: link:../../packages/overlays
-      '@tibeb/pages':
+      '@tibeb-ui/pages':
         specifier: workspace:*
         version: link:../../packages/pages
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../../packages/sound
-      '@tibeb/tables':
+      '@tibeb-ui/tables':
         specifier: workspace:*
         version: link:../../packages/tables
-      '@tibeb/template-admin':
+      '@tibeb-ui/template-admin':
         specifier: workspace:*
         version: link:../../templates/admin
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../../packages/themes
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../../packages/utils
       date-fns:
@@ -426,10 +426,10 @@ importers:
       '@tailwindcss/vite':
         specifier: 'catalog:'
         version: 4.3.5(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
       '@types/node':
@@ -459,13 +459,13 @@ importers:
 
   packages/blocks:
     dependencies:
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       lucide-react:
@@ -484,16 +484,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -523,16 +523,16 @@ importers:
 
   packages/charts:
     dependencies:
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       lucide-react:
@@ -554,16 +554,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -593,13 +593,13 @@ importers:
 
   packages/core:
     devDependencies:
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       eslint:
@@ -614,28 +614,28 @@ importers:
 
   packages/dashboard:
     dependencies:
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/navigation':
+      '@tibeb-ui/navigation':
         specifier: workspace:*
         version: link:../navigation
-      '@tibeb/overlays':
+      '@tibeb-ui/overlays':
         specifier: workspace:*
         version: link:../overlays
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../sound
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       lucide-react:
@@ -657,13 +657,13 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -705,19 +705,19 @@ importers:
       '@tanstack/react-virtual':
         specifier: 'catalog:'
         version: 3.14.34(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../sound
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       class-variance-authority:
@@ -739,16 +739,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -778,16 +778,16 @@ importers:
 
   packages/editor:
     dependencies:
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       '@tinymce/tinymce-react':
@@ -809,16 +809,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -848,16 +848,16 @@ importers:
 
   packages/feedback:
     dependencies:
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../sound
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       class-variance-authority:
@@ -882,16 +882,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -927,25 +927,25 @@ importers:
       '@hookform/resolvers':
         specifier: 'catalog:'
         version: 7.0.15(@standard-schema/spec@1.1.0)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/navigation':
+      '@tibeb-ui/navigation':
         specifier: workspace:*
         version: link:../navigation
-      '@tibeb/overlays':
+      '@tibeb-ui/overlays':
         specifier: workspace:*
         version: link:../overlays
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../sound
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       class-variance-authority:
@@ -979,16 +979,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1036,13 +1036,13 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1072,10 +1072,10 @@ importers:
 
   packages/layouts:
     dependencies:
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       lucide-react:
@@ -1094,16 +1094,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1133,19 +1133,19 @@ importers:
 
   packages/navigation:
     dependencies:
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../sound
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       class-variance-authority:
@@ -1170,16 +1170,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1209,19 +1209,19 @@ importers:
 
   packages/overlays:
     dependencies:
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../sound
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       class-variance-authority:
@@ -1249,16 +1249,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1288,31 +1288,31 @@ importers:
 
   packages/pages:
     dependencies:
-      '@tibeb/data-display':
+      '@tibeb-ui/data-display':
         specifier: workspace:*
         version: link:../data-display
-      '@tibeb/feedback':
+      '@tibeb-ui/feedback':
         specifier: workspace:*
         version: link:../feedback
-      '@tibeb/forms':
+      '@tibeb-ui/forms':
         specifier: workspace:*
         version: link:../forms
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/navigation':
+      '@tibeb-ui/navigation':
         specifier: workspace:*
         version: link:../navigation
-      '@tibeb/overlays':
+      '@tibeb-ui/overlays':
         specifier: workspace:*
         version: link:../overlays
-      '@tibeb/tables':
+      '@tibeb-ui/tables':
         specifier: workspace:*
         version: link:../tables
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       lucide-react:
@@ -1331,16 +1331,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1388,13 +1388,13 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1427,19 +1427,19 @@ importers:
       '@tanstack/react-table':
         specifier: 'catalog:'
         version: 8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../sound
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       lucide-react:
@@ -1458,16 +1458,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1497,10 +1497,10 @@ importers:
 
   packages/themes:
     dependencies:
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
     devDependencies:
@@ -1516,13 +1516,13 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1552,16 +1552,16 @@ importers:
 
   packages/ui:
     dependencies:
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../core
-      '@tibeb/hooks':
+      '@tibeb-ui/hooks':
         specifier: workspace:*
         version: link:../hooks
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../sound
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
       class-variance-authority:
@@ -1586,16 +1586,16 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../themes
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':
@@ -1632,13 +1632,13 @@ importers:
         specifier: 'catalog:'
         version: 3.7.3
     devDependencies:
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       eslint:
@@ -1656,43 +1656,43 @@ importers:
       '@tanstack/react-table':
         specifier: 'catalog:'
         version: 8.21.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tibeb/charts':
+      '@tibeb-ui/charts':
         specifier: workspace:*
         version: link:../../packages/charts
-      '@tibeb/core':
+      '@tibeb-ui/core':
         specifier: workspace:*
         version: link:../../packages/core
-      '@tibeb/dashboard':
+      '@tibeb-ui/dashboard':
         specifier: workspace:*
         version: link:../../packages/dashboard
-      '@tibeb/data-display':
+      '@tibeb-ui/data-display':
         specifier: workspace:*
         version: link:../../packages/data-display
-      '@tibeb/feedback':
+      '@tibeb-ui/feedback':
         specifier: workspace:*
         version: link:../../packages/feedback
-      '@tibeb/forms':
+      '@tibeb-ui/forms':
         specifier: workspace:*
         version: link:../../packages/forms
-      '@tibeb/navigation':
+      '@tibeb-ui/navigation':
         specifier: workspace:*
         version: link:../../packages/navigation
-      '@tibeb/overlays':
+      '@tibeb-ui/overlays':
         specifier: workspace:*
         version: link:../../packages/overlays
-      '@tibeb/sound':
+      '@tibeb-ui/sound':
         specifier: workspace:*
         version: link:../../packages/sound
-      '@tibeb/tables':
+      '@tibeb-ui/tables':
         specifier: workspace:*
         version: link:../../packages/tables
-      '@tibeb/themes':
+      '@tibeb-ui/themes':
         specifier: workspace:*
         version: link:../../packages/themes
-      '@tibeb/ui':
+      '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../../packages/ui
-      '@tibeb/utils':
+      '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../../packages/utils
       lucide-react:
@@ -1726,13 +1726,13 @@ importers:
       '@testing-library/user-event':
         specifier: 'catalog:'
         version: 14.6.15(@testing-library/dom@10.4.2)
-      '@tibeb/eslint-config':
+      '@tibeb-ui/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
-      '@tibeb/tsconfig':
+      '@tibeb-ui/tsconfig':
         specifier: workspace:*
         version: link:../../tooling/typescript
-      '@tibeb/vitest-config':
+      '@tibeb-ui/vitest-config':
         specifier: workspace:*
         version: link:../../tooling/testing
       '@types/react':

@@ -1,8 +1,8 @@
 "use client";
 
-import { ThemeScope } from "@tibeb/themes";
-import { PortalContainerProvider } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { ThemeScope } from "@tibeb-ui/themes";
+import { PortalContainerProvider } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import type { ComponentProps, ReactNode } from "react";
 import { NotificationCenter, type DashboardNotification } from "../header/notification-center.js";
 import { DashboardSearch, type DashboardCommand } from "../header/search.js";

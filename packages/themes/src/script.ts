@@ -1,4 +1,4 @@
-import type { ResolvedThemeMode, Theme, ThemeMode } from "@tibeb/core";
+import type { ResolvedThemeMode, Theme, ThemeMode } from "@tibeb-ui/core";
 
 export const DEFAULT_STORAGE_KEY = "tibeb-theme-mode";
 

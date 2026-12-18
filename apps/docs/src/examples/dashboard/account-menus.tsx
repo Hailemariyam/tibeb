@@ -1,4 +1,4 @@
-import { ThemeSwitcher, UserMenu, WorkspaceSwitcher } from "@tibeb/dashboard";
+import { ThemeSwitcher, UserMenu, WorkspaceSwitcher } from "@tibeb-ui/dashboard";
 import { CreditCard, Keyboard, UserRound } from "lucide-react";
 import { useState } from "react";
 

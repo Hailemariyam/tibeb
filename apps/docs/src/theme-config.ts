@@ -1,5 +1,5 @@
-import type { Density, Direction, Elevation, RadiusPreset, ThemeMode } from "@tibeb/core";
-import { isThemePresetName, type CreateThemeOptions, type ThemePresetName } from "@tibeb/themes";
+import type { Density, Direction, Elevation, RadiusPreset, ThemeMode } from "@tibeb-ui/core";
+import { isThemePresetName, type CreateThemeOptions, type ThemePresetName } from "@tibeb-ui/themes";
 
 /** Colors the theme builder lets you brand. */
 export const brandRoles = [
@@ -139,7 +139,7 @@ function objectCode(value: Record<string, unknown>, indent: string): string {
 /** TypeScript that recreates the settings with `createTheme`. */
 export function themeCode(settings: DocsThemeSettings, mode?: ThemeMode): string {
   const options = toThemeOptions(settings, mode) as Record<string, unknown>;
-  return `import { createTheme } from "@tibeb/themes";
+  return `import { createTheme } from "@tibeb-ui/themes";
 
 export const theme = createTheme(${objectCode(options, "")});`;
 }

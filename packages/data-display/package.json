@@ -1,5 +1,5 @@
 {
-  "name": "@tibeb/data-display",
+  "name": "@tibeb-ui/data-display",
   "version": "0.2.0",
   "description": "Data display for TIBEB: stat cards and change indicators, timelines, activity feeds and a keyboard-accessible Kanban board.",
   "license": "MIT",
@@ -18,7 +18,7 @@
   ],
   "exports": {
     ".": {
-      "@tibeb/source": "./src/index.ts",
+      "@tibeb-ui/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
@@ -44,11 +44,11 @@
     "@dnd-kit/sortable": "catalog:",
     "@dnd-kit/utilities": "catalog:",
     "@tanstack/react-virtual": "catalog:",
-    "@tibeb/core": "workspace:*",
-    "@tibeb/hooks": "workspace:*",
-    "@tibeb/sound": "workspace:*",
-    "@tibeb/ui": "workspace:*",
-    "@tibeb/utils": "workspace:*",
+    "@tibeb-ui/core": "workspace:*",
+    "@tibeb-ui/hooks": "workspace:*",
+    "@tibeb-ui/sound": "workspace:*",
+    "@tibeb-ui/ui": "workspace:*",
+    "@tibeb-ui/utils": "workspace:*",
     "class-variance-authority": "catalog:",
     "lucide-react": "catalog:"
   },
@@ -61,10 +61,10 @@
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@testing-library/user-event": "catalog:",
-    "@tibeb/eslint-config": "workspace:*",
-    "@tibeb/themes": "workspace:*",
-    "@tibeb/tsconfig": "workspace:*",
-    "@tibeb/vitest-config": "workspace:*",
+    "@tibeb-ui/eslint-config": "workspace:*",
+    "@tibeb-ui/themes": "workspace:*",
+    "@tibeb-ui/tsconfig": "workspace:*",
+    "@tibeb-ui/vitest-config": "workspace:*",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",

@@ -1,8 +1,8 @@
-import { BarChart, ComposedChart, DonutChart, type ChartConfig } from "@tibeb/charts";
-import { DashboardPage } from "@tibeb/dashboard";
-import { StatCard } from "@tibeb/data-display";
-import { DateRangePicker, type DateRangeValue } from "@tibeb/forms";
-import { DataTable, createColumnHelper } from "@tibeb/tables";
+import { BarChart, ComposedChart, DonutChart, type ChartConfig } from "@tibeb-ui/charts";
+import { DashboardPage } from "@tibeb-ui/dashboard";
+import { StatCard } from "@tibeb-ui/data-display";
+import { DateRangePicker, type DateRangeValue } from "@tibeb-ui/forms";
+import { DataTable, createColumnHelper } from "@tibeb-ui/tables";
 import {
   Card,
   CardContent,
@@ -12,8 +12,8 @@ import {
   Label,
   SegmentedControl,
   Switch,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Banknote, Gauge, ReceiptText, Undo2, UsersRound } from "lucide-react";
 import { useId, useMemo, useState } from "react";
 import { StockBadge } from "../components/status.js";

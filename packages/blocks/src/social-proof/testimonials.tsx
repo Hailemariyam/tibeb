@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback, AvatarImage, getInitials } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Avatar, AvatarFallback, AvatarImage, getInitials } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Star } from "lucide-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Section, SectionHeader, type SectionTone } from "../section/section.js";

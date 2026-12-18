@@ -1,6 +1,6 @@
-import { PricingSection, type PricingPlan } from "@tibeb/blocks";
-import { toast } from "@tibeb/feedback";
-import { LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+import { PricingSection, type PricingPlan } from "@tibeb-ui/blocks";
+import { toast } from "@tibeb-ui/feedback";
+import { LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 // In your app this is your router's link. Here it shows where each link goes instead of leaving.

@@ -9,7 +9,7 @@ export function TimelinePage() {
       title="Timeline"
       description="Events in time order: an activity feed, an audit trail or the steps of a delivery."
     >
-      <ImportSection code={`import { Timeline, TimelineItem } from "@tibeb/data-display";`} />
+      <ImportSection code={`import { Timeline, TimelineItem } from "@tibeb-ui/data-display";`} />
       <Section
         title="Activity feed"
         description="Relative times such as “2 hours ago” show the exact time on hover and carry it in the time element. An avatar replaces the marker when a person acted; children add detail such as a comment."

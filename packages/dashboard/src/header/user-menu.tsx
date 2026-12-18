@@ -1,6 +1,6 @@
 "use client";
 
-import { formatShortcut } from "@tibeb/hooks";
+import { formatShortcut } from "@tibeb-ui/hooks";
 import {
   Avatar,
   AvatarFallback,
@@ -14,8 +14,8 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
   getInitials,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ChevronDown, LogOut } from "lucide-react";
 import type { ReactNode } from "react";
 import { defaultDashboardLabels } from "../config/labels.js";

@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@tibeb/ui";
+import { SegmentedControl } from "@tibeb-ui/ui";
 import { LayoutGrid, List, Map as MapIcon } from "lucide-react";
 import { useState } from "react";
 

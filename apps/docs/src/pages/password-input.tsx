@@ -11,7 +11,7 @@ export function PasswordInputPage() {
       description="A password field with a show and hide button and a Caps Lock warning, and a strength meter with a requirements checklist."
     >
       <ImportSection
-        code={`import { checkPassword, PasswordInput, PasswordStrength } from "@tibeb/forms";`}
+        code={`import { checkPassword, PasswordInput, PasswordStrength } from "@tibeb-ui/forms";`}
       />
       <Section
         title="Choosing a password"

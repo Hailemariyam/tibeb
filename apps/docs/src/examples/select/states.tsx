@@ -1,4 +1,4 @@
-import { Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@tibeb/ui";
+import { Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@tibeb-ui/ui";
 
 const currencies = ["ETB", "USD", "EUR", "KES"];
 

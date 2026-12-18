@@ -9,7 +9,7 @@ export function SwitchPage() {
       title="Switch"
       description="Turns a setting on or off with immediate effect."
     >
-      <ImportSection code={`import { Switch } from "@tibeb/ui";`} />
+      <ImportSection code={`import { Switch } from "@tibeb-ui/ui";`} />
       <Section title="Settings list">
         <Example name="switch/settings" />
       </Section>

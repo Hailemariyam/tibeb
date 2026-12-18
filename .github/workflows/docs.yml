@@ -35,10 +35,10 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The site compiles packages from source, but its Vite config imports @tibeb/themes,
+      # The site compiles packages from source, but its Vite config imports @tibeb-ui/themes,
       # so turbo builds the workspace packages the docs depend on first.
       - name: Build
-        run: pnpm exec turbo run build --filter=@tibeb/docs
+        run: pnpm exec turbo run build --filter=@tibeb-ui/docs
 
       - uses: actions/upload-pages-artifact@v3
         with:

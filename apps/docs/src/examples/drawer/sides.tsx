@@ -7,8 +7,8 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@tibeb/overlays";
-import { Button } from "@tibeb/ui";
+} from "@tibeb-ui/overlays";
+import { Button } from "@tibeb-ui/ui";
 
 const sides: { side: NonNullable<DrawerContentProps["side"]>; label: string }[] = [
   { side: "start", label: "Start" },

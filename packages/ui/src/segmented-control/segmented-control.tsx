@@ -1,8 +1,8 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { useSound } from "@tibeb/sound";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { useSound } from "@tibeb-ui/sound";
+import { cn } from "@tibeb-ui/utils";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { useField, useFieldControlProps } from "../field/field.js";
 

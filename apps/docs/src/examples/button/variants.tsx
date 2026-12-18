@@ -1,4 +1,4 @@
-import { Button } from "@tibeb/ui";
+import { Button } from "@tibeb-ui/ui";
 
 export default function ButtonVariants() {
   return (

@@ -1,11 +1,11 @@
 /*
- * Registers @tibeb/feedback with Tailwind CSS v4 so the utility classes its components use are
- * generated in your stylesheet. It builds on @tibeb/ui, so import both after the theme bridge:
+ * Registers @tibeb-ui/feedback with Tailwind CSS v4 so the utility classes its components use are
+ * generated in your stylesheet. It builds on @tibeb-ui/ui, so import both after the theme bridge:
  *
  *   @import "tailwindcss";
- *   @import "@tibeb/themes/tailwind.css";
- *   @import "@tibeb/ui/styles.css";
- *   @import "@tibeb/feedback/styles.css";
+ *   @import "@tibeb-ui/themes/tailwind.css";
+ *   @import "@tibeb-ui/ui/styles.css";
+ *   @import "@tibeb-ui/feedback/styles.css";
  */
 @source "./src";
 @source not "./src/**/*.test.tsx";

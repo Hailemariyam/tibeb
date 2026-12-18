@@ -10,7 +10,7 @@ export function TextFieldPage() {
       title="Input, Textarea & Label"
       description="Text entry controls with density-aware sizes, invalid and disabled states, and labels with an optional required marker."
     >
-      <ImportSection code={`import { Input, Label, Textarea } from "@tibeb/ui";`} />
+      <ImportSection code={`import { Input, Label, Textarea } from "@tibeb-ui/ui";`} />
       <Section
         title="Input"
         description="Connect hint text with aria-describedby so it is read when the field is focused."

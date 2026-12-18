@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge, Link, Progress } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Badge, Link, Progress } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   AtSign,
   Circle,

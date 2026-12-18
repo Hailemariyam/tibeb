@@ -1,18 +1,18 @@
 /*
- * Registers @tibeb/pages with Tailwind CSS v4 so the utility classes its pages use are
+ * Registers @tibeb-ui/pages with Tailwind CSS v4 so the utility classes its pages use are
  * generated in your stylesheet. Pages are built from other TIBEB packages, so import their
  * styles too, after the theme bridge:
  *
  *   @import "tailwindcss";
- *   @import "@tibeb/themes/tailwind.css";
- *   @import "@tibeb/ui/styles.css";
- *   @import "@tibeb/navigation/styles.css";
- *   @import "@tibeb/feedback/styles.css";
- *   @import "@tibeb/overlays/styles.css";
- *   @import "@tibeb/forms/styles.css";
- *   @import "@tibeb/tables/styles.css";
- *   @import "@tibeb/data-display/styles.css";
- *   @import "@tibeb/pages/styles.css";
+ *   @import "@tibeb-ui/themes/tailwind.css";
+ *   @import "@tibeb-ui/ui/styles.css";
+ *   @import "@tibeb-ui/navigation/styles.css";
+ *   @import "@tibeb-ui/feedback/styles.css";
+ *   @import "@tibeb-ui/overlays/styles.css";
+ *   @import "@tibeb-ui/forms/styles.css";
+ *   @import "@tibeb-ui/tables/styles.css";
+ *   @import "@tibeb-ui/data-display/styles.css";
+ *   @import "@tibeb-ui/pages/styles.css";
  */
 @source "./src";
 @source not "./src/**/*.test.tsx";

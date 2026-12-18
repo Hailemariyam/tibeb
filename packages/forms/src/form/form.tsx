@@ -7,7 +7,7 @@ import {
   type SubmitHandler,
   type UseFormReturn,
 } from "react-hook-form";
-import { useSound } from "@tibeb/sound";
+import { useSound } from "@tibeb-ui/sound";
 import { useId, type ComponentProps, type FormEvent } from "react";
 import { FormIdContext } from "./form-context.js";
 

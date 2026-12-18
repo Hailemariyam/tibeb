@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+import { LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   ArticlePage,

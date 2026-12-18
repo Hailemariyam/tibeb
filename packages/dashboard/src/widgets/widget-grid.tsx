@@ -10,9 +10,9 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@tibeb/overlays";
-import { Button, IconButton, Switch } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/overlays";
+import { Button, IconButton, Switch } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ArrowDown, ArrowUp, LayoutGrid, RotateCcw, Settings2 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
 import type { DashboardWidgetDefinition, WidgetSize } from "../config/types.js";

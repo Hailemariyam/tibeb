@@ -1,4 +1,4 @@
-import type { CascadeOption } from "@tibeb/forms";
+import type { CascadeOption } from "@tibeb-ui/forms";
 
 const places = (names: string[]): CascadeOption[] =>
   names.map((name) => ({ value: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), label: name }));

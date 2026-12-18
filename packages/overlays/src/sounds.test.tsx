@@ -1,7 +1,7 @@
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { SoundProvider, type SoundEngine } from "@tibeb/sound";
-import { Button } from "@tibeb/ui";
+import { SoundProvider, type SoundEngine } from "@tibeb-ui/sound";
+import { Button } from "@tibeb-ui/ui";
 import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { Command, CommandInput, CommandItem, CommandList } from "./command/command.js";

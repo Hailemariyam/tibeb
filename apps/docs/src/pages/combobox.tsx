@@ -10,7 +10,7 @@ export function ComboboxPage() {
       title="Combobox"
       description="Choose one option from a long list by typing to filter it: branches, customers, countries. For a short list of five or so, use Select."
     >
-      <ImportSection code={`import { Combobox, type ComboboxOption } from "@tibeb/forms";`} />
+      <ImportSection code={`import { Combobox, type ComboboxOption } from "@tibeb-ui/forms";`} />
       <Section
         title="Grouped and searchable"
         description="Options are searched by label, description and keywords, so people can find a branch by its Amharic name or code."

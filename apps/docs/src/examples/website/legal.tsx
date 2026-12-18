@@ -1,5 +1,5 @@
-import { LegalPage } from "@tibeb/pages";
-import { Link, LinkProvider } from "@tibeb/ui";
+import { LegalPage } from "@tibeb-ui/pages";
+import { Link, LinkProvider } from "@tibeb-ui/ui";
 import { PreviewLink } from "./kuraz-content";
 
 export default function LegalExample() {

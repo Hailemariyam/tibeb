@@ -1,5 +1,5 @@
-import { createTheme, ThemeProvider } from "@tibeb/themes";
-import { DirectionProvider } from "@tibeb/ui";
+import { createTheme, ThemeProvider } from "@tibeb-ui/themes";
+import { DirectionProvider } from "@tibeb-ui/ui";
 import { createContext, use, useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   DEFAULT_SETTINGS,

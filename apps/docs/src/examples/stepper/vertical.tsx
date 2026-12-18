@@ -1,4 +1,4 @@
-import { Stepper } from "@tibeb/navigation";
+import { Stepper } from "@tibeb-ui/navigation";
 
 const steps = [
   { title: "Order placed", description: "12 Dec, 09:14 · Bole, Addis Ababa" },

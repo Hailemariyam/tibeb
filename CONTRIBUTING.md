@@ -17,7 +17,7 @@ Read `docs/architecture.md` and `docs/package-conventions.md`, then run:
 
 ```sh
 pnpm check       # lint, typecheck, unit tests, build, package verification, formatting
-pnpm --filter @tibeb/docs build && pnpm test:e2e   # browser tests with accessibility scans
+pnpm --filter @tibeb-ui/docs build && pnpm test:e2e   # browser tests with accessibility scans
 ```
 
 Every change is expected to:

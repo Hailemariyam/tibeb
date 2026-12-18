@@ -19,7 +19,7 @@ export function BreadcrumbPage() {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@tibeb/navigation";`}
+} from "@tibeb-ui/navigation";`}
       />
       <Section title="Basic">
         <Example name="breadcrumb/basic" />

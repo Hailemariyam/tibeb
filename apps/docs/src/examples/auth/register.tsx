@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { RegisterPage } from "@tibeb/pages";
-import { type LinkComponentProps, LinkProvider } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { RegisterPage } from "@tibeb-ui/pages";
+import { type LinkComponentProps, LinkProvider } from "@tibeb-ui/ui";
 
 function wait(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));

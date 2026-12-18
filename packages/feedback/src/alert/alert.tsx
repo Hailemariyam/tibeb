@@ -1,7 +1,7 @@
 "use client";
 
-import { useSound } from "@tibeb/sound";
-import { cn } from "@tibeb/utils";
+import { useSound } from "@tibeb-ui/sound";
+import { cn } from "@tibeb-ui/utils";
 import { cva } from "class-variance-authority";
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";

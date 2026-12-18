@@ -1,4 +1,4 @@
-import { Badge, Button, Tooltip, TooltipContent, TooltipTrigger } from "@tibeb/ui";
+import { Badge, Button, Tooltip, TooltipContent, TooltipTrigger } from "@tibeb-ui/ui";
 import { Info } from "lucide-react";
 
 export default function TooltipExample() {

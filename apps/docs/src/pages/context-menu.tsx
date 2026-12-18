@@ -22,7 +22,7 @@ export function ContextMenuPage() {
   ContextMenuLabel,
   ContextMenuSeparator,
   ContextMenuShortcut,
-} from "@tibeb/overlays";`}
+} from "@tibeb-ui/overlays";`}
       />
       <Section
         title="Row actions"

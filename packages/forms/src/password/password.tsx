@@ -1,8 +1,8 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { IconButton, Input, Progress, type InputProps, type ProgressTone } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { IconButton, Input, Progress, type InputProps, type ProgressTone } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { CircleCheck, Circle, Eye, EyeOff, TriangleAlert } from "lucide-react";
 import { useState, type ComponentProps, type KeyboardEvent } from "react";
 

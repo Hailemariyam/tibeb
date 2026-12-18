@@ -1,5 +1,5 @@
-import { CareersPage } from "@tibeb/pages";
-import { LinkProvider } from "@tibeb/ui";
+import { CareersPage } from "@tibeb-ui/pages";
+import { LinkProvider } from "@tibeb-ui/ui";
 import { GraduationCap, HeartPulse, Laptop, Plane } from "lucide-react";
 import { jobs, PreviewLink } from "./kuraz-content";
 

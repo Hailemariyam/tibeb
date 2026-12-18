@@ -1,5 +1,5 @@
-import { TimePicker } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
+import { TimePicker } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 export default function TimePickerAppointment() {

@@ -1,4 +1,4 @@
-import type { Theme, ThemeColorToken, ThemeColors } from "@tibeb/core";
+import type { Theme, ThemeColorToken, ThemeColors } from "@tibeb-ui/core";
 import {
   compositeOver,
   contrastRatio,
@@ -28,7 +28,7 @@ export const toneRoles = [
 export type ToneRole = (typeof toneRoles)[number];
 
 /**
- * Derived colors defined in `@tibeb/themes/tailwind.css`. Keep these constants in sync with it:
+ * Derived colors defined in `@tibeb-ui/themes/tailwind.css`. Keep these constants in sync with it:
  * `--color-<tone>-soft: color-mix(in srgb, var(--tb-<tone>) 12%, transparent)`,
  * `--color-<tone>-soft-hover: color-mix(in srgb, var(--tb-<tone>) 20%, transparent)` and
  * `--color-<tone>-emphasis: color-mix(in srgb, var(--tb-<tone>) 70%, var(--tb-foreground))`.

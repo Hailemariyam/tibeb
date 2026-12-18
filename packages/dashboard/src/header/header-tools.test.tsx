@@ -1,7 +1,7 @@
 import { act, render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { SoundProvider, type SoundEngine } from "@tibeb/sound";
-import { createTheme, ThemeProvider } from "@tibeb/themes";
+import { SoundProvider, type SoundEngine } from "@tibeb-ui/sound";
+import { createTheme, ThemeProvider } from "@tibeb-ui/themes";
 import { FileDown, Landmark } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { describe, expect, it, vi } from "vitest";

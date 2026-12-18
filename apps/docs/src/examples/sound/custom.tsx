@@ -1,5 +1,5 @@
-import { SoundProvider, type SoundSet } from "@tibeb/sound";
-import { Button, Field, FieldLabel, Slider, Switch } from "@tibeb/ui";
+import { SoundProvider, type SoundSet } from "@tibeb-ui/sound";
+import { Button, Field, FieldLabel, Slider, Switch } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 // A brand chime: a rising pentatonic phrase on a warm triangle wave.

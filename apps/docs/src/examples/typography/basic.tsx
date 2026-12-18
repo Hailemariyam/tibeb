@@ -1,4 +1,4 @@
-import { Heading, Text } from "@tibeb/ui";
+import { Heading, Text } from "@tibeb-ui/ui";
 
 export default function TypographyExample() {
   return (

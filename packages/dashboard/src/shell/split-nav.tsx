@@ -1,7 +1,7 @@
 "use client";
 
-import { Tooltip, TooltipContent, TooltipTrigger } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Tabs } from "radix-ui";
 import { useState, type ReactNode } from "react";
 import { Monogram, NavIcon } from "../internal/icon.js";

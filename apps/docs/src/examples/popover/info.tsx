@@ -1,5 +1,5 @@
-import { Popover, PopoverContent, PopoverTrigger } from "@tibeb/overlays";
-import { Field, FieldDescription, FieldLabel, IconButton, Input } from "@tibeb/ui";
+import { Popover, PopoverContent, PopoverTrigger } from "@tibeb-ui/overlays";
+import { Field, FieldDescription, FieldLabel, IconButton, Input } from "@tibeb-ui/ui";
 import { Info } from "lucide-react";
 
 export default function PopoverInfo() {

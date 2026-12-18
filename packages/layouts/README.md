@@ -1,4 +1,4 @@
-# @tibeb/layouts
+# @tibeb-ui/layouts
 
 Page frames for TIBEB: website, authentication and status layouts that adapt to the space they are given.
 
@@ -7,7 +7,7 @@ Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, 
 ## Install
 
 ```sh
-pnpm add @tibeb/layouts
+pnpm add @tibeb-ui/layouts
 ```
 
 Requires React 19 (`react` and `react-dom` are peer dependencies).
@@ -18,15 +18,15 @@ Import the styles once in your app stylesheet, in this order:
 
 ```css
 @import "tailwindcss";
-@import "@tibeb/themes/tailwind.css";
-@import "@tibeb/ui/styles.css";
-@import "@tibeb/layouts/styles.css";
+@import "@tibeb-ui/themes/tailwind.css";
+@import "@tibeb-ui/ui/styles.css";
+@import "@tibeb-ui/layouts/styles.css";
 ```
 
 ## Usage
 
 ```tsx
-import { AuthLayout, SiteLayout } from "@tibeb/layouts";
+import { AuthLayout, SiteLayout } from "@tibeb-ui/layouts";
 ```
 
 ## License

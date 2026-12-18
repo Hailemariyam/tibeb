@@ -1,5 +1,5 @@
 {
-  "extends": "@tibeb/tsconfig/base.json",
+  "extends": "@tibeb-ui/tsconfig/base.json",
   "compilerOptions": {
     "module": "ESNext",
     "moduleResolution": "Bundler",

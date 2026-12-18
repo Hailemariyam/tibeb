@@ -1,5 +1,5 @@
-import { AreaChart } from "@tibeb/charts";
-import { formatDate } from "@tibeb/utils";
+import { AreaChart } from "@tibeb-ui/charts";
+import { formatDate } from "@tibeb-ui/utils";
 
 // Weekly active mobile banking customers over the last 12 weeks.
 const weeks = [

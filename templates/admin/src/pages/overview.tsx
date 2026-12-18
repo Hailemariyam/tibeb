@@ -1,6 +1,6 @@
-import { BarChart, ComposedChart, DonutChart } from "@tibeb/charts";
-import { DashboardLink, DashboardPage } from "@tibeb/dashboard";
-import { StatCard } from "@tibeb/data-display";
+import { BarChart, ComposedChart, DonutChart } from "@tibeb-ui/charts";
+import { DashboardLink, DashboardPage } from "@tibeb-ui/dashboard";
+import { StatCard } from "@tibeb-ui/data-display";
 import {
   Card,
   CardAction,
@@ -9,8 +9,8 @@ import {
   CardHeader,
   CardTitle,
   SegmentedControl,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   ArrowUpRight,
   Boxes,

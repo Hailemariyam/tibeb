@@ -8,7 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { useState } from "react";
 
 export default function DialogConfirm() {

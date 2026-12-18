@@ -1,4 +1,4 @@
-import { FeatureSection } from "@tibeb/blocks";
+import { FeatureSection } from "@tibeb-ui/blocks";
 import { BookOpen, Briefcase, Code2, GraduationCap, Laptop, Users } from "lucide-react";
 
 export default function FeaturesExample() {

@@ -1,4 +1,4 @@
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import type { ComponentProps } from "react";
 
 export interface ScrollRegionProps extends ComponentProps<"div"> {

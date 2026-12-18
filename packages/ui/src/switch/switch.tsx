@@ -1,7 +1,7 @@
 "use client";
 
-import { useSound } from "@tibeb/sound";
-import { cn } from "@tibeb/utils";
+import { useSound } from "@tibeb-ui/sound";
+import { cn } from "@tibeb-ui/utils";
 import { Switch as SwitchPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { useFieldControlProps } from "../field/field.js";

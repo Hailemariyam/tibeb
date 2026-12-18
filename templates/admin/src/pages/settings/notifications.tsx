@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { TimePicker } from "@tibeb/forms";
+import { toast } from "@tibeb-ui/feedback";
+import { TimePicker } from "@tibeb-ui/forms";
 import {
   Button,
   Checkbox,
@@ -12,7 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { BellRing, Mail, MessageSquareText, MoonStar } from "lucide-react";
 import { useId, useState } from "react";
 import { LOCALE } from "../../lib/format.js";

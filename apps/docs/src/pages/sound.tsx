@@ -16,8 +16,8 @@ export function SoundPage() {
       >
         <CodeBlock
           label="App root"
-          code={`import { SoundProvider } from "@tibeb/sound";
-import { SoundToggle } from "@tibeb/ui";
+          code={`import { SoundProvider } from "@tibeb-ui/sound";
+import { SoundToggle } from "@tibeb-ui/ui";
 
 <SoundProvider>
   <Header actions={<SoundToggle />} />

@@ -1,5 +1,5 @@
 {
-  "name": "@tibeb/eslint-config",
+  "name": "@tibeb-ui/eslint-config",
   "version": "0.1.0",
   "private": true,
   "description": "Shared ESLint flat configs for TIBEB packages and apps.",

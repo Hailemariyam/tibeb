@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+import { LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 import { describe, expect, it } from "vitest";
 import { isCurrentLink, SiteFooter, SiteHeader, SiteLayout } from "./site-layout.js";
 

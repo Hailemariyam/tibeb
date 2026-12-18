@@ -1,6 +1,6 @@
-import { KanbanBoard, type KanbanColumn } from "@tibeb/data-display";
-import { Badge } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+import { KanbanBoard, type KanbanColumn } from "@tibeb-ui/data-display";
+import { Badge } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { useState } from "react";
 
 interface LoanApplication {

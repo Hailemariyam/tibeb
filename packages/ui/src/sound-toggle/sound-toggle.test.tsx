@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { SoundProvider, type SoundEngine } from "@tibeb/sound";
+import { SoundProvider, type SoundEngine } from "@tibeb-ui/sound";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SoundToggle } from "./sound-toggle.js";
 

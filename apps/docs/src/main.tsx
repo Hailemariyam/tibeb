@@ -1,7 +1,7 @@
-import { Toaster } from "@tibeb/feedback";
-import { ConfirmProvider } from "@tibeb/overlays";
-import { SoundProvider } from "@tibeb/sound";
-import { TooltipProvider } from "@tibeb/ui";
+import { Toaster } from "@tibeb-ui/feedback";
+import { ConfirmProvider } from "@tibeb-ui/overlays";
+import { SoundProvider } from "@tibeb-ui/sound";
+import { TooltipProvider } from "@tibeb-ui/ui";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./app.js";

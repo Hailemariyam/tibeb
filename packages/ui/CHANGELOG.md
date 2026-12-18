@@ -1,4 +1,4 @@
-# @tibeb/ui
+# @tibeb-ui/ui
 
 ## 0.2.0
 
@@ -7,7 +7,7 @@
 - 4a562fd: Advanced data tables, a dashboard side panel and themed overlays everywhere, for the new admin
   template (`templates/admin`, Aksum Atelier).
 
-  - `@tibeb/tables`:
+  - `@tibeb-ui/tables`:
     - `DataTable` server mode: `server={{ rowCount, onQueryChange }}` turns paging, sorting,
       search (debounced) and filters into one query; facet options accept server `count`s; a
       server table keeps its rows dimmed under a progress bar while the next page loads.
@@ -22,7 +22,7 @@
     - New `CsvImportDialog`: upload or drop a file, match columns (automatic by heading or alias),
       review problems by line, import the valid rows. Also `parseCsv`, `toCsv`, `csvCell`,
       `downloadFile` and `ColumnManagerDialog`.
-  - `@tibeb/dashboard`:
+  - `@tibeb-ui/dashboard`:
     - `DashboardShell` `aside`, `asideTitle` and `defaultAsideOpen`: a side panel beside the page
       on wide screens (toggled from the header and remembered with `layout.storageKey`) and in a
       drawer on narrow ones. Parts exported for custom layouts: `useDashboardAside`,
@@ -36,67 +36,67 @@
       (a form on a settings page no longer resets when the layout changes).
     - `DashboardPage` lays its sections in one flexible column, so wide content scrolls inside its
       own box instead of widening the page.
-  - `@tibeb/ui`: `PortalContainerProvider` and `usePortalContainer`. Dialog, DropdownMenu,
+  - `@tibeb-ui/ui`: `PortalContainerProvider` and `usePortalContainer`. Dialog, DropdownMenu,
     Select and Tooltip render into the provided container unless given their own `container`.
-  - `@tibeb/overlays`: Popover, Drawer, ContextMenu and AlertDialog follow `PortalContainerProvider`.
-  - `@tibeb/charts`: line series take `dashed: true`, for a comparison such as the previous period
+  - `@tibeb-ui/overlays`: Popover, Drawer, ContextMenu and AlertDialog follow `PortalContainerProvider`.
+  - `@tibeb-ui/charts`: line series take `dashed: true`, for a comparison such as the previous period
     or a target; their legend and tooltip keys are dashed too, so they aren't told apart by color
     alone. `seriesShape` and the `SeriesShape` type are exported for custom legends.
 
 - e7045d2: Phase 2 basic component library.
 
-  - `@tibeb/ui` adds IconButton, Label, Input, Textarea, Checkbox, RadioGroup, Switch, Slider,
+  - `@tibeb-ui/ui` adds IconButton, Label, Input, Textarea, Checkbox, RadioGroup, Switch, Slider,
     Select, Avatar, Heading, Text, Separator, AspectRatio, Skeleton, Progress, Dialog,
     DropdownMenu and Tooltip.
-  - New `@tibeb/navigation` package: Tabs, Breadcrumb and Pagination (with `getPaginationItems`).
-  - New `@tibeb/feedback` package: Alert, and Toast with `<Toaster />` and the `toast()` API.
-  - `@tibeb/themes/tailwind.css` adds motion utilities (`animate-fade-in`, `animate-scale-in`,
+  - New `@tibeb-ui/navigation` package: Tabs, Breadcrumb and Pagination (with `getPaginationItems`).
+  - New `@tibeb-ui/feedback` package: Alert, and Toast with `<Toaster />` and the `toast()` API.
+  - `@tibeb-ui/themes/tailwind.css` adds motion utilities (`animate-fade-in`, `animate-scale-in`,
     `animate-toast-in`, …) and `bg-scrim`, overridable with `--tb-scrim`.
 
-  Import the new packages' `styles.css` after `@tibeb/ui/styles.css` so Tailwind generates their
+  Import the new packages' `styles.css` after `@tibeb-ui/ui/styles.css` so Tailwind generates their
   classes.
 
 - 4a562fd: Phase 3, first slice: overlays, forms, stepper and interface sounds.
 
-  - `@tibeb/ui` adds `Field` (with `FieldLabel`, `FieldDescription`, `FieldError`,
+  - `@tibeb-ui/ui` adds `Field` (with `FieldLabel`, `FieldDescription`, `FieldError`,
     `FieldControl`); Input, Textarea, Checkbox, Switch, RadioGroup, Slider and Select pick up its
     wiring. Also `SoundToggle` and `useOverlayState`. Button gains a `sound` prop.
-  - New `@tibeb/overlays`: Popover, Drawer, ConfirmDialog / `useConfirm()`, and a cmdk-based
+  - New `@tibeb-ui/overlays`: Popover, Drawer, ConfirmDialog / `useConfirm()`, and a cmdk-based
     Command palette with `CommandDialog`. Dialogs without a trigger return focus to where it was.
-  - New `@tibeb/forms`: `Form`, `FormField`, `FormErrorSummary`, `FormSubmit`, `useZodForm` and
+  - New `@tibeb-ui/forms`: `Form`, `FormField`, `FormErrorSummary`, `FormSubmit`, `useZodForm` and
     `MultiStepForm`, built on React Hook Form and Zod (peer dependencies).
-  - `@tibeb/navigation` adds Stepper.
-  - `@tibeb/hooks` adds `useKeyboardShortcut` and `formatShortcut`.
-  - `@tibeb/themes` adds `bg-<tone>-hover` (computed per theme so hovering never lowers text
+  - `@tibeb-ui/navigation` adds Stepper.
+  - `@tibeb-ui/hooks` adds `useKeyboardShortcut` and `formatShortcut`.
+  - `@tibeb-ui/themes` adds `bg-<tone>-hover` (computed per theme so hovering never lowers text
     contrast) and `bg-<tone>-soft-hover`, both covered by `checkThemeContrast`. Buttons use them.
-  - New `@tibeb/sound`: opt-in synthesized sounds. Inside a `SoundProvider`, buttons tap,
+  - New `@tibeb-ui/sound`: opt-in synthesized sounds. Inside a `SoundProvider`, buttons tap,
     toggles tick, overlays open and close, toasts chime by tone, confirmations and failed submits
     sound their outcome. Users can mute with `SoundToggle`; the choice persists.
-  - `@tibeb/feedback`: toasts accept a `sound` option.
+  - `@tibeb-ui/feedback`: toasts accept a `sound` option.
 
 - 4a562fd: Phase 3, second slice: date pickers and advanced inputs.
 
-  - `@tibeb/forms` adds `Calendar`, `DatePicker` and `DateRangePicker` (with presets) on React
+  - `@tibeb-ui/forms` adds `Calendar`, `DatePicker` and `DateRangePicker` (with presets) on React
     DayPicker; `Combobox` with server search; `MultiSelect`; `OTPInput` on input-otp; and
     `FileUploader` with type, size and count checks and per-file progress and errors. All join
     `Field` and `FormField`, play interface sounds, and submit with native forms through `name`.
-    `@tibeb/forms` now depends on `@tibeb/overlays`; import its styles too.
+    `@tibeb-ui/forms` now depends on `@tibeb-ui/overlays`; import its styles too.
   - Day buttons are named with the number they show ("December 1, 2026", not "1st"), so speech
     users can say what they see (WCAG 2.5.3).
-  - `@tibeb/overlays`: `Popover` takes `openSound` and `closeSound`, and `CommandItem` takes
+  - `@tibeb-ui/overlays`: `Popover` takes `openSound` and `closeSound`, and `CommandItem` takes
     `sound`; `false` silences them.
-  - `@tibeb/ui`: `useOverlayState` accepts `false` for either sound.
-  - `@tibeb/utils` adds `formatFileSize`.
+  - `@tibeb-ui/ui`: `useOverlayState` accepts `false` for either sound.
+  - `@tibeb-ui/utils` adds `formatFileSize`.
 
 - 4a562fd: Phase 4, the design system engine: a type scale and border width from the theme, custom modes,
   readable brand colors in dark mode, and right-to-left support.
 
-  - `@tibeb/core`: `ThemeTypography` gains `fontSize`, `fontWeight` and `letterSpacing`;
+  - `@tibeb-ui/core`: `ThemeTypography` gains `fontSize`, `fontWeight` and `letterSpacing`;
     `ThemeShape` gains `borderWidth`; `Theme` gains `customModes`; `ThemeMode` accepts custom mode
     names; new `BuiltInThemeMode` and `ThemeCustomMode` types.
     Migration: themes from `createTheme` need no change. A hand-built `Theme` object must add
     `customModes: {}`, `shape.borderWidth` and the three typography fields.
-  - `@tibeb/themes`:
+  - `@tibeb-ui/themes`:
     - `createTheme` accepts `typography.fontSize`, `fontWeight` and `letterSpacing`,
       `appearance.borderWidth` and `customModes` (for example a sepia mode built on light), and
       validates them.
@@ -110,19 +110,19 @@
     - Brand colors carried from `colors` into dark mode are now lightened just enough to read at
       4.5:1 on the dark background; `darkColors` still wins. New `ensureContrast` helper.
     - `isThemeMode` takes the custom mode names as an optional second argument.
-  - `@tibeb/ui`: `DirectionProvider` (sets `<html dir>` and gives Radix components the direction
+  - `@tibeb-ui/ui`: `DirectionProvider` (sets `<html dir>` and gives Radix components the direction
     for arrow keys), `DirectionScope` and `useDirection`.
-  - `@tibeb/forms`: Calendar follows a right-to-left `DirectionProvider`, arrow keys included.
+  - `@tibeb-ui/forms`: Calendar follows a right-to-left `DirectionProvider`, arrow keys included.
     One-time code boxes stay left to right.
-  - `@tibeb/editor`: RichTextEditor writes right to left with a mirrored toolbar when its element
+  - `@tibeb-ui/editor`: RichTextEditor writes right to left with a mirrored toolbar when its element
     is right to left, follows custom modes, uses the theme's base font size and restarts when the
     direction changes.
-  - `@tibeb/charts`: the plot area stays left to right on right-to-left pages, so axis labels no
+  - `@tibeb-ui/charts`: the plot area stays left to right on right-to-left pages, so axis labels no
     longer overlap the bars; the tooltip follows the page direction.
 
 - 4a562fd: Analytics pages, a segmented control and change indicators.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `AnalyticsPage`: a report for any period. Preset buttons (7D, 30D, 90D, 12M) and a
       calendar for a custom range, compared with the previous period, the same period last year
       or nothing. Headline figures show their change, worked out from `value` and `previous`
@@ -135,25 +135,25 @@
       `AnalyticsSection` (a titled panel for report tables).
     - Period helpers: `createPeriod`, `comparisonRange`, `lastDays`, `lastMonths`, `eachDay`,
       `daysInRange`, `isoDate`, `formatRange` and `defaultPeriodPresets`.
-  - `@tibeb/ui`: `SegmentedControl`, a row of options side by side built from native radio
+  - `@tibeb-ui/ui`: `SegmentedControl`, a row of options side by side built from native radio
     buttons, with sizes, full width, disabled options and `Field` support.
-  - `@tibeb/data-display`: `DeltaIndicator` shows a change with an arrow and a sign, colored by
+  - `@tibeb-ui/data-display`: `DeltaIndicator` shows a change with an arrow and a sign, colored by
     whether it is good; `relativeChange` works out the fraction from two figures. `StatCard`
     uses it, and its `delta` takes a `format`, such as points.
-  - `@tibeb/tables`: `DataTable` takes `pagination={false}` to show every row of a short report
+  - `@tibeb-ui/tables`: `DataTable` takes `pagination={false}` to show every row of a short report
     table without paging controls.
 
 - 4a562fd: Phase 6 begins: ready-made authentication and error pages, the frames around them, and the
   pieces they are built from.
 
-  - New `@tibeb/layouts`:
+  - New `@tibeb-ui/layouts`:
     - `AuthLayout` in three variants: `split` (form beside a brand panel from 48rem, which can
       sit at either end), `centered` (a card) and `simple`. `AuthQuote` and `AuthHighlights`
       fill the brand panel.
     - `StatusLayout` for standalone error, maintenance and offline pages.
     - Both respond to their own width and can drop their landmarks (`landmark={false}`) when
       embedded.
-  - New `@tibeb/pages`:
+  - New `@tibeb-ui/pages`:
     - The ten authentication pages: `LoginPage`, `RegisterPage`, `ForgotPasswordPage`,
       `ResetPasswordPage`, `OtpVerificationPage`, `TwoFactorPage`, `EmailVerificationPage`,
       `SessionExpiredPage`, `AuthErrorPage` and `AccountRecoveryPage`.
@@ -163,17 +163,17 @@
       to show the message. Every string is in `labels`, with exported defaults.
     - Helpers: `maskEmail`, `maskPhone`, `ResendButton`, `AuthHeader`, `AuthProviderButtons` and
       `AuthFormError`.
-  - `@tibeb/ui`: `LinkProvider` connects every TIBEB link, button-styled ones included, to your
+  - `@tibeb-ui/ui`: `LinkProvider` connects every TIBEB link, button-styled ones included, to your
     router's `linkComponent`; `Link` renders it as a text link or `unstyled`, and
     `useLinkComponent` reads it.
-  - `@tibeb/forms`: `PasswordInput` (show/hide toggle, Caps Lock warning), `PasswordStrength` (a
+  - `@tibeb-ui/forms`: `PasswordInput` (show/hide toggle, Caps Lock warning), `PasswordStrength` (a
     meter with a requirements checklist), `checkPassword` and `defaultPasswordRules`.
-  - `@tibeb/hooks`: `useCountdown` (resend cooldowns), `useNow` (a shared ticking clock) and
+  - `@tibeb-ui/hooks`: `useCountdown` (resend cooldowns), `useNow` (a shared ticking clock) and
     `useOnlineStatus`.
 
 - 4a562fd: Website building blocks and a website frame, enough to build a complete landing page.
 
-  - New `@tibeb/blocks`:
+  - New `@tibeb-ui/blocks`:
     - `Section` and `SectionHeader`: the frame every block uses, with a `tone` band
       (`default`, `muted`, `primary`) and a content `width`.
     - `HeroSection` (centered, or split beside media) and `HeroBadge`.
@@ -184,15 +184,15 @@
       locale; a plan's action is a link or an `onSelect` callback.
     - `TestimonialSection` (grid or featured), `FaqSection` (native `details`, optionally one
       open at a time), `CtaSection`, `NewsletterForm` and `NewsletterSection`.
-  - `@tibeb/layouts`: `SiteLayout` (skip link and main landmark), `SiteHeader` (marks the current
+  - `@tibeb-ui/layouts`: `SiteLayout` (skip link and main landmark), `SiteHeader` (marks the current
     page; links fold into a menu below 48rem) and `SiteFooter` (link columns, social links,
     legal line). `isCurrentLink` is exported for custom navigation.
-  - `@tibeb/ui`: Button `inverse` variant, for actions on a primary-colored panel.
+  - `@tibeb-ui/ui`: Button `inverse` variant, for actions on a primary-colored panel.
 
 - 4a562fd: Website pages for company and product sites. Each page takes typed data and async callbacks:
   saving, sending and loading stay in your app.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `ContactPage`: a validated form (topics, company, phone, privacy consent), contact
       channels and office addresses. After sending, focus moves to the confirmation.
     - `BlogPage`: category filter, search and pagination, done on the client or, with
@@ -207,17 +207,17 @@
       button.
     - Shared helpers: `WebsitePage`, `PageIntro`, `TableOfContents` and `formatDate`.
       Date-only strings (`2026-12-01`) are read as local dates.
-  - `@tibeb/blocks`: `TeamSection`, `MilestonesSection` (a timeline) and `PortfolioSection`
+  - `@tibeb-ui/blocks`: `TeamSection`, `MilestonesSection` (a timeline) and `PortfolioSection`
     (filterable case studies).
-  - `@tibeb/ui`: `Prose`, which styles rich text such as articles and policies.
-  - `@tibeb/feedback`: `EmptyState`, for empty lists and searches with no results.
-  - `@tibeb/hooks`: `useScrollSpy`, which reports the section being read.
+  - `@tibeb-ui/ui`: `Prose`, which styles rich text such as articles and policies.
+  - `@tibeb-ui/feedback`: `EmptyState`, for empty lists and searches with no results.
+  - `@tibeb-ui/hooks`: `useScrollSpy`, which reports the section being read.
 
 ### Patch Changes
 
 - 4a562fd: Settings pages.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `SettingsPage`: settings in sections, as a list beside the content on wide screens and a
       scrolling row on narrow ones. Sections are routes (`href`) or state (`onSectionChange`).
     - `SettingsForm`: a card that is a form, with a Zod schema, Save and Discard, "Unsaved
@@ -230,16 +230,16 @@
     - `ThemeOptionPicker`, `IntegrationList` (search, categories, connect, settings and
       disconnect), billing blocks (`PlanCard`, `UsageList`, `PaymentMethodCard`,
       `InvoiceHistory`) and `AvatarUpload` (type and size checks, preview, remove).
-  - `@tibeb/overlays`: `ConfirmDialog` takes `confirmText`, text people type before confirming;
+  - `@tibeb-ui/overlays`: `ConfirmDialog` takes `confirmText`, text people type before confirming;
     Enter in the box confirms once it matches.
-  - `@tibeb/ui`: a `Field` in a taller grid row keeps its label and control together at the top.
+  - `@tibeb-ui/ui`: a `Field` in a taller grid row keeps its label and control together at the top.
 
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
-  - @tibeb/hooks@0.2.0
-  - @tibeb/sound@0.2.0
-  - @tibeb/utils@0.2.0
-  - @tibeb/core@0.2.0
+  - @tibeb-ui/hooks@0.2.0
+  - @tibeb-ui/sound@0.2.0
+  - @tibeb-ui/utils@0.2.0
+  - @tibeb-ui/core@0.2.0

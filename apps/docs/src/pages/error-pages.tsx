@@ -18,7 +18,7 @@ export function ErrorPagesPage() {
   NotFoundPage,
   OfflinePage,
   ServerErrorPage,
-} from "@tibeb/pages";`}
+} from "@tibeb-ui/pages";`}
       />
       <Section
         title="Not found"

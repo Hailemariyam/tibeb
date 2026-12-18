@@ -1,5 +1,5 @@
-import { Alert, AlertActions, AlertDescription, AlertTitle } from "@tibeb/feedback";
-import { Button } from "@tibeb/ui";
+import { Alert, AlertActions, AlertDescription, AlertTitle } from "@tibeb-ui/feedback";
+import { Button } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 export default function AlertDismissible() {

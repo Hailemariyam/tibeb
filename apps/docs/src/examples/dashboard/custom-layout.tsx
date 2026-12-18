@@ -9,8 +9,8 @@ import {
   NavTree,
   UserMenu,
   useDashboard,
-} from "@tibeb/dashboard";
-import { Badge } from "@tibeb/ui";
+} from "@tibeb-ui/dashboard";
+import { Badge } from "@tibeb-ui/ui";
 import { BookOpen, CircleCheck, Inbox, Megaphone, UserRound } from "lucide-react";
 import { useState } from "react";
 

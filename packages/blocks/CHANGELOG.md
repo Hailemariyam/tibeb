@@ -1,4 +1,4 @@
-# @tibeb/blocks
+# @tibeb-ui/blocks
 
 ## 0.2.0
 
@@ -6,7 +6,7 @@
 
 - 4a562fd: Website building blocks and a website frame, enough to build a complete landing page.
 
-  - New `@tibeb/blocks`:
+  - New `@tibeb-ui/blocks`:
     - `Section` and `SectionHeader`: the frame every block uses, with a `tone` band
       (`default`, `muted`, `primary`) and a content `width`.
     - `HeroSection` (centered, or split beside media) and `HeroBadge`.
@@ -17,15 +17,15 @@
       locale; a plan's action is a link or an `onSelect` callback.
     - `TestimonialSection` (grid or featured), `FaqSection` (native `details`, optionally one
       open at a time), `CtaSection`, `NewsletterForm` and `NewsletterSection`.
-  - `@tibeb/layouts`: `SiteLayout` (skip link and main landmark), `SiteHeader` (marks the current
+  - `@tibeb-ui/layouts`: `SiteLayout` (skip link and main landmark), `SiteHeader` (marks the current
     page; links fold into a menu below 48rem) and `SiteFooter` (link columns, social links,
     legal line). `isCurrentLink` is exported for custom navigation.
-  - `@tibeb/ui`: Button `inverse` variant, for actions on a primary-colored panel.
+  - `@tibeb-ui/ui`: Button `inverse` variant, for actions on a primary-colored panel.
 
 - 4a562fd: Website pages for company and product sites. Each page takes typed data and async callbacks:
   saving, sending and loading stay in your app.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `ContactPage`: a validated form (topics, company, phone, privacy consent), contact
       channels and office addresses. After sending, focus moves to the confirmation.
     - `BlogPage`: category filter, search and pagination, done on the client or, with
@@ -40,11 +40,11 @@
       button.
     - Shared helpers: `WebsitePage`, `PageIntro`, `TableOfContents` and `formatDate`.
       Date-only strings (`2026-12-01`) are read as local dates.
-  - `@tibeb/blocks`: `TeamSection`, `MilestonesSection` (a timeline) and `PortfolioSection`
+  - `@tibeb-ui/blocks`: `TeamSection`, `MilestonesSection` (a timeline) and `PortfolioSection`
     (filterable case studies).
-  - `@tibeb/ui`: `Prose`, which styles rich text such as articles and policies.
-  - `@tibeb/feedback`: `EmptyState`, for empty lists and searches with no results.
-  - `@tibeb/hooks`: `useScrollSpy`, which reports the section being read.
+  - `@tibeb-ui/ui`: `Prose`, which styles rich text such as articles and policies.
+  - `@tibeb-ui/feedback`: `EmptyState`, for empty lists and searches with no results.
+  - `@tibeb-ui/hooks`: `useScrollSpy`, which reports the section being read.
 
 ### Patch Changes
 
@@ -58,6 +58,6 @@
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
-  - @tibeb/ui@0.2.0
-  - @tibeb/hooks@0.2.0
-  - @tibeb/utils@0.2.0
+  - @tibeb-ui/ui@0.2.0
+  - @tibeb-ui/hooks@0.2.0
+  - @tibeb-ui/utils@0.2.0

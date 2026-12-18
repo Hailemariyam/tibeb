@@ -1,4 +1,4 @@
-import { TreeView, type TreeNode } from "@tibeb/data-display";
+import { TreeView, type TreeNode } from "@tibeb-ui/data-display";
 import { FileSpreadsheet, FileText, Folder, Image } from "lucide-react";
 import { useState } from "react";
 

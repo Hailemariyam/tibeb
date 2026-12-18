@@ -1,8 +1,8 @@
 "use client";
 
-import type { ControlSize } from "@tibeb/core";
-import { selectTriggerVariants, useFieldControlProps } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import type { ControlSize } from "@tibeb-ui/core";
+import { selectTriggerVariants, useFieldControlProps } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import type { ComponentProps, ReactNode } from "react";
 
 export interface PickerTriggerProps extends ComponentProps<"button"> {

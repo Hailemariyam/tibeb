@@ -1,8 +1,8 @@
 "use client";
 
-import { useCopyToClipboard, useNow, useOnlineStatus } from "@tibeb/hooks";
-import { Button, Input, Label, Link } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useCopyToClipboard, useNow, useOnlineStatus } from "@tibeb-ui/hooks";
+import { Button, Input, Label, Link } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   ArrowLeft,
   Check,

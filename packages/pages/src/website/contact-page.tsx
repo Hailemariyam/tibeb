@@ -1,6 +1,6 @@
 "use client";
 
-import { Form, FormField, FormSubmit, useZodForm } from "@tibeb/forms";
+import { Form, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
 import {
   Button,
   Checkbox,
@@ -12,8 +12,8 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { CircleCheck, MapPin } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import { z } from "zod";

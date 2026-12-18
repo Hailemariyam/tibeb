@@ -11,7 +11,7 @@ export function TabsPage() {
       description="Switches between related panels in place, with line and segmented styles and vertical orientation."
     >
       <ImportSection
-        code={`import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb/navigation";`}
+        code={`import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb-ui/navigation";`}
       />
       <Section
         title="Line"

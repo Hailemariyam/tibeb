@@ -1,5 +1,5 @@
-import { BlogPage } from "@tibeb/pages";
-import { Label, LinkProvider, Switch } from "@tibeb/ui";
+import { BlogPage } from "@tibeb-ui/pages";
+import { Label, LinkProvider, Switch } from "@tibeb-ui/ui";
 import { useRef, useState } from "react";
 import { categories, posts as allPosts, PreviewLink } from "./kuraz-content";
 

@@ -1,4 +1,4 @@
-# @tibeb/themes
+# @tibeb-ui/themes
 
 Design tokens, theme presets, CSS variable generation and theme switching for TIBEB.
 
@@ -7,7 +7,7 @@ Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, 
 ## Install
 
 ```sh
-pnpm add @tibeb/themes
+pnpm add @tibeb-ui/themes
 ```
 
 Requires React 19 (`react` and `react-dom` are peer dependencies).
@@ -18,13 +18,13 @@ Import the styles once in your app stylesheet, in this order:
 
 ```css
 @import "tailwindcss";
-@import "@tibeb/themes/tailwind.css";
+@import "@tibeb-ui/themes/tailwind.css";
 ```
 
 ## Usage
 
 ```tsx
-import { createTheme, ThemeProvider } from "@tibeb/themes";
+import { createTheme, ThemeProvider } from "@tibeb-ui/themes";
 ```
 
 ## License

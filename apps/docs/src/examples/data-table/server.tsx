@@ -1,6 +1,11 @@
-import { createColumnHelper, CsvImportDialog, DataTable, type DataTableQuery } from "@tibeb/tables";
-import { Badge, Button } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+import {
+  createColumnHelper,
+  CsvImportDialog,
+  DataTable,
+  type DataTableQuery,
+} from "@tibeb-ui/tables";
+import { Badge, Button } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { CloudOff, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 

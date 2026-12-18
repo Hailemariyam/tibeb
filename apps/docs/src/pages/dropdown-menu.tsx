@@ -25,7 +25,7 @@ export function DropdownMenuPage() {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@tibeb/ui";`}
+} from "@tibeb-ui/ui";`}
       />
       <Section title="Row actions">
         <Example name="dropdown-menu/actions" />

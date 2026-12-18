@@ -1,4 +1,4 @@
-import { BarChart } from "@tibeb/charts";
+import { BarChart } from "@tibeb-ui/charts";
 import {
   createDashboard,
   DashboardPage,
@@ -6,10 +6,10 @@ import {
   DashboardWidget,
   useDashboard,
   type DashboardNotification,
-} from "@tibeb/dashboard";
-import { StatCard } from "@tibeb/data-display";
-import { Badge } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+} from "@tibeb-ui/dashboard";
+import { StatCard } from "@tibeb-ui/data-display";
+import { Badge } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { ChefHat, Coins, Receipt, Users } from "lucide-react";
 import { useState } from "react";
 

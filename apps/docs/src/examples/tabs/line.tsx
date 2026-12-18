@@ -1,5 +1,5 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb/navigation";
-import { Badge } from "@tibeb/ui";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb-ui/navigation";
+import { Badge } from "@tibeb-ui/ui";
 
 export default function TabsLine() {
   return (

@@ -8,7 +8,7 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 

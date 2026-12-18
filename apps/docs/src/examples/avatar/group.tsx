@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarGroup, getInitials } from "@tibeb/ui";
+import { Avatar, AvatarFallback, AvatarGroup, getInitials } from "@tibeb-ui/ui";
 
 const team = [
   "Hanna Tesfaye",

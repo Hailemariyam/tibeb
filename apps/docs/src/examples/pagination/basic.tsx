@@ -1,5 +1,5 @@
-import { Pagination } from "@tibeb/navigation";
-import { formatNumber } from "@tibeb/utils";
+import { Pagination } from "@tibeb-ui/navigation";
+import { formatNumber } from "@tibeb-ui/utils";
 import { useState } from "react";
 
 const TOTAL_ORDERS = 1_284;

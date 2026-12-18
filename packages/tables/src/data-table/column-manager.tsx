@@ -11,7 +11,7 @@ import {
   DialogHeader,
   DialogTitle,
   IconButton,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 

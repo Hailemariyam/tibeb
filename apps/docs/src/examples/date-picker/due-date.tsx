@@ -1,6 +1,6 @@
-import { DatePicker } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
-import { formatDate } from "@tibeb/utils";
+import { DatePicker } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
+import { formatDate } from "@tibeb-ui/utils";
 import { addBusinessDays, addDays, startOfToday } from "date-fns";
 import { useState } from "react";
 

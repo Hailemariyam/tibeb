@@ -19,7 +19,7 @@ export function NavigationMenuPage() {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@tibeb/navigation";`}
+} from "@tibeb-ui/navigation";`}
       />
       <Section
         title="Mega menu"

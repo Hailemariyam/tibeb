@@ -1,5 +1,5 @@
-import { Slider } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+import { Slider } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { useState } from "react";
 
 export default function SliderExample() {

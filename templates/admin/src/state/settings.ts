@@ -1,6 +1,6 @@
-import type { Density, RadiusPreset } from "@tibeb/core";
-import type { DashboardLayoutType, SidebarMode } from "@tibeb/dashboard";
-import type { ThemePresetName } from "@tibeb/themes";
+import type { Density, RadiusPreset } from "@tibeb-ui/core";
+import type { DashboardLayoutType, SidebarMode } from "@tibeb-ui/dashboard";
+import type { ThemePresetName } from "@tibeb-ui/themes";
 import { useCallback, useState } from "react";
 
 /** How the admin looks: everything the customizer and the Appearance settings change. */

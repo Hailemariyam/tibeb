@@ -1,5 +1,5 @@
-import { FileUploader, getFileKey } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
+import { FileUploader, getFileKey } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
 import { useEffect, useRef, useState } from "react";
 
 const MAX_SIZE = 5 * 1024 * 1024;

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import { CircleAlert } from "lucide-react";
 import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
 import { useFormContext, useFormState, type FieldErrors, type FieldValues } from "react-hook-form";

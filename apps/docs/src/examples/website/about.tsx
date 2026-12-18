@@ -5,8 +5,8 @@ import {
   MilestonesSection,
   StatsSection,
   TeamSection,
-} from "@tibeb/blocks";
-import { Button, Link, LinkProvider } from "@tibeb/ui";
+} from "@tibeb-ui/blocks";
+import { Button, Link, LinkProvider } from "@tibeb-ui/ui";
 import { Handshake, Lightbulb, ShieldCheck, Smartphone, UserRound } from "lucide-react";
 import { PreviewLink } from "./kuraz-content";
 

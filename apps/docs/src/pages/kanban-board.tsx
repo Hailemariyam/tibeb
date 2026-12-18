@@ -11,7 +11,7 @@ export function KanbanBoardPage() {
       description="Cards in columns that move between stages: loan applications, support tickets, hiring. Drag with a pointer, move from the keyboard, or use each card's Move menu."
     >
       <ImportSection
-        code={`import { KanbanBoard, moveKanbanItem, type KanbanColumn } from "@tibeb/data-display";`}
+        code={`import { KanbanBoard, moveKanbanItem, type KanbanColumn } from "@tibeb-ui/data-display";`}
       />
       <Section
         title="Loan pipeline"
@@ -62,7 +62,7 @@ export function KanbanBoardPage() {
       </Section>
       <Section title="Moving cards yourself">
         <PropsTable
-          caption="Helpers exported from @tibeb/data-display"
+          caption="Helpers exported from @tibeb-ui/data-display"
           rows={[
             {
               name: "moveKanbanItem(items, id, columnId, index)",

@@ -1,6 +1,6 @@
-import type { Tone } from "@tibeb/core";
-import { toast } from "@tibeb/feedback";
-import { useConfirm } from "@tibeb/overlays";
+import type { Tone } from "@tibeb-ui/core";
+import { toast } from "@tibeb-ui/feedback";
+import { useConfirm } from "@tibeb-ui/overlays";
 import { useCallback } from "react";
 import type { Order, OrderStatus } from "../data/types.js";
 import { orderStatusMeta } from "../components/status.js";

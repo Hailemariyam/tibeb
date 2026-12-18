@@ -1,7 +1,7 @@
 "use client";
 
-import type { ResolvedThemeMode, Theme, ThemeMode } from "@tibeb/core";
-import { useIsomorphicLayoutEffect, usePrefersDarkMode } from "@tibeb/hooks";
+import type { ResolvedThemeMode, Theme, ThemeMode } from "@tibeb-ui/core";
+import { useIsomorphicLayoutEffect, usePrefersDarkMode } from "@tibeb-ui/hooks";
 import {
   createContext,
   use,

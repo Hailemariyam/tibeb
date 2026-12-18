@@ -9,7 +9,7 @@ export function EmptyStatePage() {
       title="Empty state"
       description="What to show when there is nothing to show: before the first item, after a search with no results, or when everything is done. Say why it's empty and offer the next step."
     >
-      <ImportSection code={`import { EmptyState } from "@tibeb/feedback";`} />
+      <ImportSection code={`import { EmptyState } from "@tibeb-ui/feedback";`} />
       <Section
         title="Variants"
         description="Dashed for an area people are meant to fill; plain for results and finished lists. Small fits panels and cards."

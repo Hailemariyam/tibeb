@@ -10,7 +10,7 @@ export function CompanyBlocksPage() {
       description="Blocks for about pages and studios: the team, a history timeline and a filterable portfolio of work."
     >
       <ImportSection
-        code={`import { MilestonesSection, PortfolioSection, TeamSection } from "@tibeb/blocks";`}
+        code={`import { MilestonesSection, PortfolioSection, TeamSection } from "@tibeb-ui/blocks";`}
       />
       <Section
         title="Team"

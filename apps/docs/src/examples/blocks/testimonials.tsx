@@ -1,4 +1,4 @@
-import { TestimonialSection } from "@tibeb/blocks";
+import { TestimonialSection } from "@tibeb-ui/blocks";
 
 export default function TestimonialsExample() {
   return (

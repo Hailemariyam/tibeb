@@ -11,7 +11,7 @@ export function ImageGalleryPage() {
       description="A grid of thumbnails that opens a lightbox with the image at full size, its caption, a counter, previous and next buttons and a strip of thumbnails."
     >
       <ImportSection
-        code={`import { ImageGallery, type GalleryImage } from "@tibeb/data-display";`}
+        code={`import { ImageGallery, type GalleryImage } from "@tibeb-ui/data-display";`}
       />
       <Section
         title="Product photos"

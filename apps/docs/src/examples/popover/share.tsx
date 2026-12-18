@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { Popover, PopoverContent, PopoverTrigger } from "@tibeb/overlays";
-import { Button, Field, FieldDescription, FieldLabel, Input, Switch } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { Popover, PopoverContent, PopoverTrigger } from "@tibeb-ui/overlays";
+import { Button, Field, FieldDescription, FieldLabel, Input, Switch } from "@tibeb-ui/ui";
 import { Copy, Share2 } from "lucide-react";
 import { useId } from "react";
 

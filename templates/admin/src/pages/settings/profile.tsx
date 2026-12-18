@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { Form, FormField, FormSubmit, useZodForm } from "@tibeb/forms";
+import { toast } from "@tibeb-ui/feedback";
+import { Form, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
 import {
   Avatar,
   AvatarFallback,
@@ -14,8 +14,8 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Camera, ShieldCheck, Trash2 } from "lucide-react";
 import { useId, useState } from "react";
 import { z } from "zod";

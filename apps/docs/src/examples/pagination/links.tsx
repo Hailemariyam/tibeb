@@ -1,4 +1,4 @@
-import { Pagination } from "@tibeb/navigation";
+import { Pagination } from "@tibeb-ui/navigation";
 
 export default function PaginationLinks() {
   return (

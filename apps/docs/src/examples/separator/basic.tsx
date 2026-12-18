@@ -1,4 +1,4 @@
-import { Separator } from "@tibeb/ui";
+import { Separator } from "@tibeb-ui/ui";
 
 export default function SeparatorExample() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import { useOverlayState } from "../internal/use-overlay-state.js";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";

@@ -1,5 +1,5 @@
 {
-  "name": "@tibeb/core",
+  "name": "@tibeb-ui/core",
   "version": "0.2.0",
   "description": "Shared types, component contracts and theme interfaces for TIBEB.",
   "license": "MIT",
@@ -16,7 +16,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@tibeb/source": "./src/index.ts",
+      "@tibeb-ui/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
@@ -36,9 +36,9 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "devDependencies": {
-    "@tibeb/eslint-config": "workspace:*",
-    "@tibeb/tsconfig": "workspace:*",
-    "@tibeb/vitest-config": "workspace:*",
+    "@tibeb-ui/eslint-config": "workspace:*",
+    "@tibeb-ui/tsconfig": "workspace:*",
+    "@tibeb-ui/vitest-config": "workspace:*",
     "eslint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

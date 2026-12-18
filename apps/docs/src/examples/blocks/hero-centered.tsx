@@ -1,6 +1,6 @@
-import { HeroBadge, HeroSection } from "@tibeb/blocks";
-import { toast } from "@tibeb/feedback";
-import { Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+import { HeroBadge, HeroSection } from "@tibeb-ui/blocks";
+import { toast } from "@tibeb-ui/feedback";
+import { Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 import { PlayCircle } from "lucide-react";
 
 // In your app this is your router's link. Here it shows where each link goes instead of leaving.

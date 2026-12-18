@@ -1,4 +1,10 @@
-import type { Density, Elevation, RadiusPreset, ThemeColors, ThemeTypography } from "@tibeb/core";
+import type {
+  Density,
+  Elevation,
+  RadiusPreset,
+  ThemeColors,
+  ThemeTypography,
+} from "@tibeb-ui/core";
 import { MONO_FALLBACK, SERIF_FALLBACK, fontStack } from "./fonts.js";
 
 export const themePresetNames = [

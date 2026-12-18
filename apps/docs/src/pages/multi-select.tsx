@@ -10,7 +10,7 @@ export function MultiSelectPage() {
       title="Multi-select"
       description="Choose several options from a searchable list, such as regions, tags or team members. The choices show as chips in the field."
     >
-      <ImportSection code={`import { MultiSelect, type ComboboxOption } from "@tibeb/forms";`} />
+      <ImportSection code={`import { MultiSelect, type ComboboxOption } from "@tibeb-ui/forms";`} />
       <Section
         title="With a limit"
         description="The list stays open while choosing. Once maxSelected is reached the other options are disabled and a message says why."

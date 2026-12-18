@@ -7,8 +7,8 @@ import {
   FormSubmit,
   useZodForm,
   type FileUploaderLabels,
-} from "@tibeb/forms";
-import { Badge, Button, Checkbox, Input, Link, Prose, Textarea } from "@tibeb/ui";
+} from "@tibeb-ui/forms";
+import { Badge, Button, Checkbox, Input, Link, Prose, Textarea } from "@tibeb-ui/ui";
 import { ArrowLeft, CircleCheck } from "lucide-react";
 import { useId, useState, type MouseEvent, type ReactNode } from "react";
 import { z } from "zod";

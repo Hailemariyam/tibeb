@@ -1,8 +1,8 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { Button, Skeleton, useField } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { Button, Skeleton, useField } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import type { IAllProps } from "@tinymce/tinymce-react";
 import type { Editor as TinyMCEEditor } from "tinymce";
 import {

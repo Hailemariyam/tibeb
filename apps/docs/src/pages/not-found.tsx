@@ -1,4 +1,4 @@
-import { Button } from "@tibeb/ui";
+import { Button } from "@tibeb-ui/ui";
 import { DocPage } from "../components/doc-page.js";
 import { href } from "../router.js";
 

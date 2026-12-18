@@ -1,5 +1,5 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb/navigation";
-import { formatCurrency } from "@tibeb/utils";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb-ui/navigation";
+import { formatCurrency } from "@tibeb-ui/utils";
 
 const totals = { day: 48_200, week: 312_900, month: 1_284_500 };
 

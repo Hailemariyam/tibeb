@@ -6,7 +6,7 @@ import type {
   ThemeDensityTokens,
   ThemeLayout,
   ThemeShadows,
-} from "@tibeb/core";
+} from "@tibeb-ui/core";
 
 export const radiusScale: Readonly<Record<RadiusPreset, string>> = {
   none: "0px",

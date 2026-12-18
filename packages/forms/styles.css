@@ -1,15 +1,15 @@
 /*
- * Registers @tibeb/forms with Tailwind CSS v4 so the utility classes its components use are
- * generated in your stylesheet. It builds on @tibeb/ui, @tibeb/navigation (MultiStepForm
- * shows a Stepper) and @tibeb/overlays (pickers open in a popover), so import them all after
+ * Registers @tibeb-ui/forms with Tailwind CSS v4 so the utility classes its components use are
+ * generated in your stylesheet. It builds on @tibeb-ui/ui, @tibeb-ui/navigation (MultiStepForm
+ * shows a Stepper) and @tibeb-ui/overlays (pickers open in a popover), so import them all after
  * the theme bridge:
  *
  *   @import "tailwindcss";
- *   @import "@tibeb/themes/tailwind.css";
- *   @import "@tibeb/ui/styles.css";
- *   @import "@tibeb/navigation/styles.css";
- *   @import "@tibeb/overlays/styles.css";
- *   @import "@tibeb/forms/styles.css";
+ *   @import "@tibeb-ui/themes/tailwind.css";
+ *   @import "@tibeb-ui/ui/styles.css";
+ *   @import "@tibeb-ui/navigation/styles.css";
+ *   @import "@tibeb-ui/overlays/styles.css";
+ *   @import "@tibeb-ui/forms/styles.css";
  */
 @source "./src";
 @source not "./src/**/*.test.tsx";

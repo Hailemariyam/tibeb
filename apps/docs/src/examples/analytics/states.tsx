@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { AnalyticsPage, createPeriod } from "@tibeb/pages";
-import { Label, RadioGroup, RadioGroupItem } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { AnalyticsPage, createPeriod } from "@tibeb-ui/pages";
+import { Label, RadioGroup, RadioGroupItem } from "@tibeb-ui/ui";
 import { useId, useState } from "react";
 import { TODAY } from "./kuraz-collections.js";
 

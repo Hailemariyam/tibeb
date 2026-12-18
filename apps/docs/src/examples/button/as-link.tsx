@@ -1,4 +1,4 @@
-import { Button } from "@tibeb/ui";
+import { Button } from "@tibeb-ui/ui";
 import { BookOpen } from "lucide-react";
 
 export default function ButtonAsLink() {

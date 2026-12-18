@@ -1,4 +1,4 @@
-import { Progress } from "@tibeb/ui";
+import { Progress } from "@tibeb-ui/ui";
 
 export default function ProgressIndeterminate() {
   return (

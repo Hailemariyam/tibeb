@@ -1,5 +1,5 @@
 {
-  "extends": "@tibeb/tsconfig/vite-app.json",
+  "extends": "@tibeb-ui/tsconfig/vite-app.json",
   "compilerOptions": {
     "types": ["vite/client", "@testing-library/jest-dom/vitest"]
   },

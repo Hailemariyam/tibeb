@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb/forms";
-import { Input, Label, RadioGroup, RadioGroupItem } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
+import { Input, Label, RadioGroup, RadioGroupItem } from "@tibeb-ui/ui";
 import { z } from "zod";
 
 const banks = ["Commercial Bank of Ethiopia", "Awash Bank", "Dashen Bank"] as const;

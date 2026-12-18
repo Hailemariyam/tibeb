@@ -1,4 +1,4 @@
-import { ComposedChart, type ChartConfig } from "@tibeb/charts";
+import { ComposedChart, type ChartConfig } from "@tibeb-ui/charts";
 
 // Bags of coffee shipped each week, with the four-week average. Both share one axis.
 const weeks = [

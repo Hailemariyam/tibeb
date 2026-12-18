@@ -1,5 +1,5 @@
-import { EmptyState, toast } from "@tibeb/feedback";
-import { Button } from "@tibeb/ui";
+import { EmptyState, toast } from "@tibeb-ui/feedback";
+import { Button } from "@tibeb-ui/ui";
 import { FilePlus2, Inbox, SearchX } from "lucide-react";
 
 export default function EmptyStateVariants() {

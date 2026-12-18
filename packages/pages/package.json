@@ -1,5 +1,5 @@
 {
-  "name": "@tibeb/pages",
+  "name": "@tibeb-ui/pages",
   "version": "0.2.0",
   "description": "Complete pages for TIBEB: sign-in, registration and recovery, error pages, and website pages (contact, blog, article, careers, job posting, legal), and application pages (CRUD list, record detail, activity, attachments, analytics with period comparison and export, settings with security, notifications, integrations and billing, profiles), with typed callbacks for any backend and router.",
   "license": "MIT",
@@ -18,7 +18,7 @@
   ],
   "exports": {
     ".": {
-      "@tibeb/source": "./src/index.ts",
+      "@tibeb-ui/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
@@ -40,15 +40,15 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@tibeb/data-display": "workspace:*",
-    "@tibeb/feedback": "workspace:*",
-    "@tibeb/forms": "workspace:*",
-    "@tibeb/hooks": "workspace:*",
-    "@tibeb/navigation": "workspace:*",
-    "@tibeb/overlays": "workspace:*",
-    "@tibeb/tables": "workspace:*",
-    "@tibeb/ui": "workspace:*",
-    "@tibeb/utils": "workspace:*",
+    "@tibeb-ui/data-display": "workspace:*",
+    "@tibeb-ui/feedback": "workspace:*",
+    "@tibeb-ui/forms": "workspace:*",
+    "@tibeb-ui/hooks": "workspace:*",
+    "@tibeb-ui/navigation": "workspace:*",
+    "@tibeb-ui/overlays": "workspace:*",
+    "@tibeb-ui/tables": "workspace:*",
+    "@tibeb-ui/ui": "workspace:*",
+    "@tibeb-ui/utils": "workspace:*",
     "lucide-react": "catalog:"
   },
   "peerDependencies": {
@@ -62,10 +62,10 @@
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@testing-library/user-event": "catalog:",
-    "@tibeb/eslint-config": "workspace:*",
-    "@tibeb/themes": "workspace:*",
-    "@tibeb/tsconfig": "workspace:*",
-    "@tibeb/vitest-config": "workspace:*",
+    "@tibeb-ui/eslint-config": "workspace:*",
+    "@tibeb-ui/themes": "workspace:*",
+    "@tibeb-ui/tsconfig": "workspace:*",
+    "@tibeb-ui/vitest-config": "workspace:*",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",

@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { CrudPage } from "@tibeb/pages";
-import { Button, Label, LinkProvider, RadioGroup, RadioGroupItem } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { CrudPage } from "@tibeb-ui/pages";
+import { Button, Label, LinkProvider, RadioGroup, RadioGroupItem } from "@tibeb-ui/ui";
 import { Upload } from "lucide-react";
 import { useId, useState } from "react";
 import { PreviewLink } from "../website/kuraz-content";

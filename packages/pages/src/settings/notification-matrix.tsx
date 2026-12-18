@@ -1,9 +1,9 @@
 "use client";
 
-import { toast } from "@tibeb/feedback";
-import { useControllableState } from "@tibeb/hooks";
-import { Checkbox } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { toast } from "@tibeb-ui/feedback";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { Checkbox } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useId, useState, type ReactNode } from "react";
 
 export interface NotificationChannel {

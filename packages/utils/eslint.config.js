@@ -1,3 +1,3 @@
-import { base } from "@tibeb/eslint-config";
+import { base } from "@tibeb-ui/eslint-config";
 
 export default base;

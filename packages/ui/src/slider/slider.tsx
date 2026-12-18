@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import { Slider as SliderPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { useField } from "../field/field.js";

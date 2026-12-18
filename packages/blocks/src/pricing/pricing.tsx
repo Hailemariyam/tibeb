@@ -1,8 +1,8 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { Button, Link } from "@tibeb/ui";
-import { cn, formatCurrency, type Locale } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { Button, Link } from "@tibeb-ui/ui";
+import { cn, formatCurrency, type Locale } from "@tibeb-ui/utils";
 import { Check, Minus } from "lucide-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Section, SectionHeader, type SectionTone } from "../section/section.js";

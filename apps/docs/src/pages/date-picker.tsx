@@ -11,7 +11,7 @@ export function DatePickerPage() {
       description="A field that shows a date or a range and opens a calendar to change it. Use DatePicker for one day and DateRangePicker for a period."
     >
       <ImportSection
-        code={`import { DatePicker, DateRangePicker, type DateRangeValue } from "@tibeb/forms";`}
+        code={`import { DatePicker, DateRangePicker, type DateRangeValue } from "@tibeb-ui/forms";`}
       />
       <Section
         title="Limits and disabled days"

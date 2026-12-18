@@ -1,6 +1,6 @@
-import { DashboardWidget } from "@tibeb/dashboard";
-import { Button } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+import { DashboardWidget } from "@tibeb-ui/dashboard";
+import { Button } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { useState } from "react";
 
 const repayments = [

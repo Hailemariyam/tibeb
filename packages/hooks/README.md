@@ -1,4 +1,4 @@
-# @tibeb/hooks
+# @tibeb-ui/hooks
 
 Reusable React hooks for TIBEB components and applications.
 
@@ -7,7 +7,7 @@ Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, 
 ## Install
 
 ```sh
-pnpm add @tibeb/hooks
+pnpm add @tibeb-ui/hooks
 ```
 
 Requires React 19 (`react` and `react-dom` are peer dependencies).
@@ -15,7 +15,7 @@ Requires React 19 (`react` and `react-dom` are peer dependencies).
 ## Usage
 
 ```tsx
-import { useControllableState, useMediaQuery } from "@tibeb/hooks";
+import { useControllableState, useMediaQuery } from "@tibeb-ui/hooks";
 ```
 
 ## License

@@ -1,8 +1,8 @@
 "use client";
 
-import { useSound } from "@tibeb/sound";
-import { Dialog, DialogContent, DialogTitle, IconButton } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useSound } from "@tibeb-ui/sound";
+import { Dialog, DialogContent, DialogTitle, IconButton } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   useEffect,

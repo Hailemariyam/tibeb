@@ -1,6 +1,6 @@
 "use client";
 
-import { EmptyState } from "@tibeb/feedback";
+import { EmptyState } from "@tibeb-ui/feedback";
 import {
   Button,
   Input,
@@ -10,8 +10,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ChevronRight, Search, SearchX } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import { formatDate, PageIntro, toDateTime, WebsitePage, type DateInput } from "./shared.js";

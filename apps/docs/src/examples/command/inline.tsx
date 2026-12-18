@@ -5,8 +5,8 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@tibeb/overlays";
-import { Avatar, AvatarFallback, getInitials } from "@tibeb/ui";
+} from "@tibeb-ui/overlays";
+import { Avatar, AvatarFallback, getInitials } from "@tibeb-ui/ui";
 import { Check } from "lucide-react";
 import { useState } from "react";
 

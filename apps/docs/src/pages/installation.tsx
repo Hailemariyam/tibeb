@@ -18,12 +18,12 @@ export function InstallationPage() {
         </Prose>
         <CodeBlock
           label="Install command"
-          code={`pnpm add @tibeb/ui @tibeb/themes @tibeb/utils
+          code={`pnpm add @tibeb-ui/ui @tibeb-ui/themes @tibeb-ui/utils
 # optional component packages
-pnpm add @tibeb/navigation @tibeb/feedback @tibeb/overlays @tibeb/forms
-pnpm add @tibeb/tables @tibeb/charts @tibeb/data-display @tibeb/editor
-pnpm add @tibeb/dashboard
-pnpm add @tibeb/layouts @tibeb/pages @tibeb/blocks
+pnpm add @tibeb-ui/navigation @tibeb-ui/feedback @tibeb-ui/overlays @tibeb-ui/forms
+pnpm add @tibeb-ui/tables @tibeb-ui/charts @tibeb-ui/data-display @tibeb-ui/editor
+pnpm add @tibeb-ui/dashboard
+pnpm add @tibeb-ui/layouts @tibeb-ui/pages @tibeb-ui/blocks
 # peer dependencies
 pnpm add react react-dom
 pnpm add -D tailwindcss @tailwindcss/vite`}
@@ -39,19 +39,19 @@ pnpm add -D tailwindcss @tailwindcss/vite`}
           code={`@import "tailwindcss";
 
 /* Maps TIBEB design tokens to utilities such as bg-primary and h-control-md. */
-@import "@tibeb/themes/tailwind.css";
+@import "@tibeb-ui/themes/tailwind.css";
 
 /* Tells Tailwind to scan the TIBEB component sources. Add one line per UI package. */
-@import "@tibeb/ui/styles.css";
-@import "@tibeb/navigation/styles.css";
-@import "@tibeb/feedback/styles.css";
+@import "@tibeb-ui/ui/styles.css";
+@import "@tibeb-ui/navigation/styles.css";
+@import "@tibeb-ui/feedback/styles.css";
 /* …and the same for each optional package you install, e.g. */
-@import "@tibeb/charts/styles.css";
-@import "@tibeb/editor/styles.css";
-@import "@tibeb/dashboard/styles.css";
-@import "@tibeb/layouts/styles.css";
-@import "@tibeb/pages/styles.css";
-@import "@tibeb/blocks/styles.css";`}
+@import "@tibeb-ui/charts/styles.css";
+@import "@tibeb-ui/editor/styles.css";
+@import "@tibeb-ui/dashboard/styles.css";
+@import "@tibeb-ui/layouts/styles.css";
+@import "@tibeb-ui/pages/styles.css";
+@import "@tibeb-ui/blocks/styles.css";`}
         />
         <Prose>
           <p>
@@ -65,8 +65,8 @@ pnpm add -D tailwindcss @tailwindcss/vite`}
       <Section title="3. Apply a theme">
         <CodeBlock
           label="src/main.tsx"
-          code={`import { createTheme, ThemeProvider } from "@tibeb/themes";
-import { Button } from "@tibeb/ui";
+          code={`import { createTheme, ThemeProvider } from "@tibeb-ui/themes";
+import { Button } from "@tibeb-ui/ui";
 import "./styles.css";
 
 const theme = createTheme({ preset: "modern-saas" });
@@ -92,7 +92,7 @@ export function App() {
           label="vite.config.ts"
           code={`import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
-import { getThemeScript } from "@tibeb/themes";
+import { getThemeScript } from "@tibeb-ui/themes";
 import { defineConfig } from "vite";
 
 export default defineConfig({
@@ -113,7 +113,7 @@ export default defineConfig({
         </Prose>
         <CodeBlock
           label="app/layout.tsx"
-          code={`import { createTheme, ThemeProvider, ThemeScript } from "@tibeb/themes";
+          code={`import { createTheme, ThemeProvider, ThemeScript } from "@tibeb-ui/themes";
 import "./globals.css";
 
 const theme = createTheme({ preset: "corporate" });
@@ -141,7 +141,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <InlineCode>{"<html>"}</InlineCode> for dark mode.
           </p>
         </Prose>
-        <CodeBlock label="CSS-only setup" code={`@import "@tibeb/themes/tokens.css";`} />
+        <CodeBlock label="CSS-only setup" code={`@import "@tibeb-ui/themes/tokens.css";`} />
       </Section>
 
       <Section title="Requirements">

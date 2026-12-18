@@ -1,6 +1,6 @@
-import { CtaSection, NewsletterSection } from "@tibeb/blocks";
-import { toast } from "@tibeb/feedback";
-import { Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+import { CtaSection, NewsletterSection } from "@tibeb-ui/blocks";
+import { toast } from "@tibeb-ui/feedback";
+import { Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 
 // In your app this is your router's link. Here it shows where each link goes instead of leaving.
 function PreviewLink({ href, onClick, children, ...props }: LinkComponentProps) {

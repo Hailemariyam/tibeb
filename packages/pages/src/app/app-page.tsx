@@ -5,9 +5,9 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@tibeb/navigation";
-import { Link } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/navigation";
+import { Link } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Fragment, type ComponentProps, type ReactNode, type Ref } from "react";
 
 export interface PageCrumb {

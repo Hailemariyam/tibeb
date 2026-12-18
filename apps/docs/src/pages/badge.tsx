@@ -11,7 +11,7 @@ export function BadgePage() {
       description="A compact label for status, category or count. Eight tones in solid, soft and outline appearances."
     >
       <Section title="Import">
-        <CodeBlock label="Import" code={`import { Badge } from "@tibeb/ui";`} />
+        <CodeBlock label="Import" code={`import { Badge } from "@tibeb-ui/ui";`} />
       </Section>
       <Section title="Tones">
         <Example name="badge/tones" />

@@ -1,9 +1,14 @@
 "use client";
 
-import { useControllableState, useMediaQuery } from "@tibeb/hooks";
-import { Popover, PopoverContent, PopoverTrigger, type PopoverContentProps } from "@tibeb/overlays";
-import { Button, useField } from "@tibeb/ui";
-import { formatDate } from "@tibeb/utils";
+import { useControllableState, useMediaQuery } from "@tibeb-ui/hooks";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  type PopoverContentProps,
+} from "@tibeb-ui/overlays";
+import { Button, useField } from "@tibeb-ui/ui";
+import { formatDate } from "@tibeb-ui/utils";
 import { formatISO, isBefore, isSameDay } from "date-fns";
 import { CalendarDays } from "lucide-react";
 import { useState, type ReactNode } from "react";

@@ -1,6 +1,6 @@
 "use client";
 
-import { formatShortcut } from "@tibeb/hooks";
+import { formatShortcut } from "@tibeb-ui/hooks";
 import {
   CommandDialog,
   CommandEmpty,
@@ -9,8 +9,8 @@ import {
   CommandItem,
   CommandList,
   CommandShortcut,
-} from "@tibeb/overlays";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/overlays";
+import { cn } from "@tibeb-ui/utils";
 import { Search } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import type { AccessRules } from "../config/access.js";

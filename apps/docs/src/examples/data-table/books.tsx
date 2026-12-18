@@ -1,7 +1,7 @@
-import { toast } from "@tibeb/feedback";
-import { createColumnHelper, DataTable, type DataTableCardContext } from "@tibeb/tables";
-import { Badge, Button } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+import { toast } from "@tibeb-ui/feedback";
+import { createColumnHelper, DataTable, type DataTableCardContext } from "@tibeb-ui/tables";
+import { Badge, Button } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { ShoppingBasket } from "lucide-react";
 import type { CSSProperties } from "react";
 

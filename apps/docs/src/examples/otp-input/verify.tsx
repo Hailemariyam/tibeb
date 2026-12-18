@@ -1,7 +1,7 @@
-import { toast } from "@tibeb/feedback";
-import { OTPInput } from "@tibeb/forms";
-import { useSound } from "@tibeb/sound";
-import { Button, Field, FieldDescription, FieldError, FieldLabel, Spinner } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { OTPInput } from "@tibeb-ui/forms";
+import { useSound } from "@tibeb-ui/sound";
+import { Button, Field, FieldDescription, FieldError, FieldLabel, Spinner } from "@tibeb-ui/ui";
 import { CircleCheck } from "lucide-react";
 import { useState } from "react";
 

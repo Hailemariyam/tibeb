@@ -1,6 +1,6 @@
-import type { Tone } from "@tibeb/core";
-import { Badge } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import type { Tone } from "@tibeb-ui/core";
+import { Badge } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   CircleCheck,
   CircleDashed,

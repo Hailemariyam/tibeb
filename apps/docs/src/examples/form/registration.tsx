@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { Form, FormField, FormSubmit, useZodForm } from "@tibeb/forms";
+import { toast } from "@tibeb-ui/feedback";
+import { Form, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
 import {
   Checkbox,
   Input,
@@ -8,7 +8,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { z } from "zod";
 
 const regions = [

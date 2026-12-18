@@ -1,8 +1,8 @@
 "use client";
 
-import { useCopyToClipboard } from "@tibeb/hooks";
-import { Button, Link, Prose } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useCopyToClipboard } from "@tibeb-ui/hooks";
+import { Button, Link, Prose } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ArrowLeft, Check, Link2 } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import {

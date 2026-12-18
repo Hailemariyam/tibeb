@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback, getInitials } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Avatar, AvatarFallback, getInitials } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import type { ReactNode } from "react";
 
 const tints = [

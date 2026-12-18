@@ -1,9 +1,9 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { useSound } from "@tibeb/sound";
-import { useField, useFieldControlProps } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { useSound } from "@tibeb-ui/sound";
+import { useField, useFieldControlProps } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { cva } from "class-variance-authority";
 import { Star } from "lucide-react";
 import {

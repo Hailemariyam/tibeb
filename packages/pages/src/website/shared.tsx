@@ -1,7 +1,7 @@
 "use client";
 
-import { useScrollSpy } from "@tibeb/hooks";
-import { cn } from "@tibeb/utils";
+import { useScrollSpy } from "@tibeb-ui/hooks";
+import { cn } from "@tibeb-ui/utils";
 import { useId, type ComponentProps, type MouseEvent, type ReactNode } from "react";
 
 /** A date as a `Date` or an ISO string. Date-only strings ("2026-11-20") are local dates. */

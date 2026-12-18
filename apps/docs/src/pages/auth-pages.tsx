@@ -9,7 +9,7 @@ import {
 import { Example } from "../components/example.js";
 import { PropsTable } from "../components/props-table.js";
 
-const routerCode = `import { LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+const routerCode = `import { LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 import { Link } from "react-router";
 
 // Pass every prop on, so button-styled links keep their classes and focus ring.
@@ -46,8 +46,8 @@ export function AuthPagesPage() {
       description="Ten ready-made pages for signing in, signing up and getting back into an account. They validate input, show progress and errors, and manage focus; your app supplies the backend through typed callbacks."
     >
       <ImportSection
-        code={`import { LoginPage, RegisterPage, TwoFactorPage } from "@tibeb/pages";
-import { AuthLayout } from "@tibeb/layouts";`}
+        code={`import { LoginPage, RegisterPage, TwoFactorPage } from "@tibeb-ui/pages";
+import { AuthLayout } from "@tibeb-ui/layouts";`}
       />
       <Section
         title="Sign in"
@@ -63,7 +63,7 @@ import { AuthLayout } from "@tibeb/layouts";`}
       </Section>
       <Section
         title="Connect your router"
-        description="Links, including button-styled ones, render the link component from LinkProvider in @tibeb/ui. One provider connects pages, blocks and layouts; without one, links are plain anchors."
+        description="Links, including button-styled ones, render the link component from LinkProvider in @tibeb-ui/ui. One provider connects pages, blocks and layouts; without one, links are plain anchors."
       >
         <CodeBlock code={routerCode} label="React Router adapter" />
       </Section>

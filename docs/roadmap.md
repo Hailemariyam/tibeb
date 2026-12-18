@@ -21,7 +21,7 @@
 - [x] Package conventions and package output verification
 - [x] Theme foundation: tokens, 10 presets, `createTheme`, light/dark/system, scoped themes,
       flash-free mode script, automated WCAG contrast audit
-- [x] Core architecture: `@tibeb/core`, `@tibeb/utils`, `@tibeb/hooks`
+- [x] Core architecture: `@tibeb-ui/core`, `@tibeb-ui/utils`, `@tibeb-ui/hooks`
 - [x] Initial documentation application
 - [x] CI workflow and Changesets
 
@@ -29,14 +29,14 @@
 
 Each component has a typed API, tests, a documentation page and live examples.
 
-- [x] Actions (`@tibeb/ui`): Button, IconButton
-- [x] Forms (`@tibeb/ui`): Label, Input, Textarea, Checkbox, RadioGroup, Switch, Slider, Select
-- [x] Data display (`@tibeb/ui`): Avatar, Badge, Card, Heading, Text
-- [x] Layout (`@tibeb/ui`): Separator (also the divider), AspectRatio
-- [x] Feedback: Spinner, Skeleton, Progress (`@tibeb/ui`); Alert, Toast (`@tibeb/feedback`)
-- [x] Overlays (`@tibeb/ui`): Dialog, DropdownMenu, Tooltip
-- [x] Basic navigation (`@tibeb/navigation`): Tabs, Breadcrumb, Pagination
-- [x] Motion tokens and a scrim color in `@tibeb/themes/tailwind.css`
+- [x] Actions (`@tibeb-ui/ui`): Button, IconButton
+- [x] Forms (`@tibeb-ui/ui`): Label, Input, Textarea, Checkbox, RadioGroup, Switch, Slider, Select
+- [x] Data display (`@tibeb-ui/ui`): Avatar, Badge, Card, Heading, Text
+- [x] Layout (`@tibeb-ui/ui`): Separator (also the divider), AspectRatio
+- [x] Feedback: Spinner, Skeleton, Progress (`@tibeb-ui/ui`); Alert, Toast (`@tibeb-ui/feedback`)
+- [x] Overlays (`@tibeb-ui/ui`): Dialog, DropdownMenu, Tooltip
+- [x] Basic navigation (`@tibeb-ui/navigation`): Tabs, Breadcrumb, Pagination
+- [x] Motion tokens and a scrim color in `@tibeb-ui/themes/tailwind.css`
 - [x] End-to-end tests (Playwright + axe): WCAG 2.2 AA scan of every docs page in light and dark
       mode, rendered contrast for all ten presets, keyboard flows for overlays, no horizontal
       scrolling at 360px
@@ -45,43 +45,43 @@ Each component has a typed API, tests, a documentation page and live examples.
 
 Delivered so far, each with tests, a documentation page and live examples:
 
-- [x] `Field` in `@tibeb/ui`: label, hint, error and required wiring that TIBEB controls pick up
-- [x] Overlays (`@tibeb/overlays`): Popover, Drawer, ConfirmDialog with async handling and
+- [x] `Field` in `@tibeb-ui/ui`: label, hint, error and required wiring that TIBEB controls pick up
+- [x] Overlays (`@tibeb-ui/overlays`): Popover, Drawer, ConfirmDialog with async handling and
       `useConfirm()`, Command / CommandDialog (command palette, used for the docs search)
-- [x] Forms (`@tibeb/forms`): `Form`, `FormField`, `FormErrorSummary`, `FormSubmit`,
+- [x] Forms (`@tibeb-ui/forms`): `Form`, `FormField`, `FormErrorSummary`, `FormSubmit`,
       `useZodForm`, `MultiStepForm`
 - [x] Navigation: Stepper (container-query responsive)
 - [x] Hooks: `useKeyboardShortcut`, `formatShortcut`
-- [x] Sound (`@tibeb/sound`): synthesized interaction and feedback sounds played by components,
+- [x] Sound (`@tibeb-ui/sound`): synthesized interaction and feedback sounds played by components,
       `SoundProvider`, `useSound()`, `SoundToggle`
 - [x] Themes: `-hover` and `-soft-hover` tone tokens, included in the contrast audit
-- [x] Dates (`@tibeb/forms`): Calendar, DatePicker, DateRangePicker with presets, on React
+- [x] Dates (`@tibeb-ui/forms`): Calendar, DatePicker, DateRangePicker with presets, on React
       DayPicker; the docs show the Ethiopian calendar date beside the Gregorian one
-- [x] Selection and input (`@tibeb/forms`): Combobox (with server search), MultiSelect,
+- [x] Selection and input (`@tibeb-ui/forms`): Combobox (with server search), MultiSelect,
       OTPInput, FileUploader (validation, per-file progress and errors)
 - [x] Utils: `formatFileSize`
 
 - [x] Ethiopian calendar grid: `calendar="ethiopic"` on Calendar, DatePicker and
       DateRangePicker (`@daypicker/ethiopic`), with Amharic month names and day labels
-- [x] TimePicker (`@tibeb/forms`) with typed times; ContextMenu (`@tibeb/overlays`)
-- [x] Tables (`@tibeb/tables`): DataTable on TanStack Table with sorting, search, facet filters,
+- [x] TimePicker (`@tibeb-ui/forms`) with typed times; ContextMenu (`@tibeb-ui/overlays`)
+- [x] Tables (`@tibeb-ui/tables`): DataTable on TanStack Table with sorting, search, facet filters,
       pagination, column visibility, row selection and bulk actions, announced to screen readers
-- [x] Charts (`@tibeb/charts`): LineChart, AreaChart, BarChart, ComposedChart, DonutChart and
+- [x] Charts (`@tibeb-ui/charts`): LineChart, AreaChart, BarChart, ComposedChart, DonutChart and
       PieChart on Recharts, with a validated colour-blind-safe palette (`--tb-chart-1…8`), table
       views and keyboard tooltips
-- [x] Data display (`@tibeb/data-display`): KanbanBoard on dnd-kit (pointer, keyboard and menu
+- [x] Data display (`@tibeb-ui/data-display`): KanbanBoard on dnd-kit (pointer, keyboard and menu
       moves, announced), Timeline, StatCard
 
 The rest of the advanced component catalog (PRD §5.2):
 
-- [x] Rich text editor (new `@tibeb/editor`): a self-hosted TinyMCE 8 that follows the theme in
+- [x] Rich text editor (new `@tibeb-ui/editor`): a self-hosted TinyMCE 8 that follows the theme in
       light and dark mode, joins Field and native forms, and counts characters and words in any
       script. The app chooses its TinyMCE license with the required `licenseKey` prop
-- [x] Forms (`@tibeb/forms`): ColorPicker and ColorPickerPanel (keyboard 2D area, hue and
+- [x] Forms (`@tibeb-ui/forms`): ColorPicker and ColorPickerPanel (keyboard 2D area, hue and
       opacity sliders, hex field, named swatches), CascadingSelect (level-by-level drilling,
       search across levels, lazy levels), Rating (native radios, half stars, read-only image)
-- [x] Navigation (`@tibeb/navigation`): NavigationMenu with a shared viewport for mega menus
-- [x] Data display (`@tibeb/data-display`): TreeView (WAI-ARIA tree with tri-state checkboxes and
+- [x] Navigation (`@tibeb-ui/navigation`): NavigationMenu with a shared viewport for mega menus
+- [x] Data display (`@tibeb-ui/data-display`): TreeView (WAI-ARIA tree with tri-state checkboxes and
       lazy children), VirtualizedList (TanStack Virtual, measured rows, infinite loading,
       announced pages), ImageGallery (lightbox with keys, swipe and focus return)
 
@@ -107,7 +107,7 @@ every page, and the e2e suite checks the result.
       heading tracking and line height
 - [x] Density and radius: unchanged scales, now editable in the theme builder with elevation and
       border width
-- [x] RTL support: `DirectionProvider`, `DirectionScope` and `useDirection` in `@tibeb/ui`;
+- [x] RTL support: `DirectionProvider`, `DirectionScope` and `useDirection` in `@tibeb-ui/ui`;
       Calendar, the rich text editor (content and toolbar) and charts follow the direction;
       one-time codes, color areas and code stay left to right; an e2e pass runs every page right
       to left (axe and no sideways overflow) and checks arrow keys
@@ -119,7 +119,7 @@ The docs run a lending back office (sidebar), a restaurant point of sale (topbar
 operator (split navigation), a school (every layout from one navigation), a support desk
 (custom) and a clinic (phone width) on one `DashboardShell`; e2e tests drive them.
 
-- [x] New package `@tibeb/dashboard`: `createDashboard` validates and resolves a serializable
+- [x] New package `@tibeb-ui/dashboard`: `createDashboard` validates and resolves a serializable
       configuration (icon names, ids, external links, theme from `appearance`)
 - [x] Sidebar layouts: expanded, collapsible (Ctrl/⌘+B, remembered with `storageKey` or
       controlled) and mini, with tooltips and flyouts for nested items
@@ -141,8 +141,8 @@ operator (split navigation), a school (every layout from one navigation), a supp
       or on your server, reconciled when the configuration changes
 - [x] Permission metadata: permissions (all), roles (any) and feature flags on groups, items,
       commands and widgets, with the reminder that hiding is not authorization
-- [x] Also: `useOptionalTheme` in `@tibeb/themes`, a `container` for `CommandDialog` in
-      `@tibeb/overlays`
+- [x] Also: `useOptionalTheme` in `@tibeb-ui/themes`, a `container` for `CommandDialog` in
+      `@tibeb-ui/overlays`
 
 ## Admin template (ahead of Phases 6 and 7)
 
@@ -156,11 +156,11 @@ the first consumer of every package together.
       density, corners and the side panel, remembered on the device
 - [x] Data through a store and an orders adapter with realistic latency, errors and retry, so
       an API replaces the sample data in one place
-- [x] `@tibeb/tables`: server mode, CSV and JSON export, CSV import dialog, column reordering,
+- [x] `@tibeb-ui/tables`: server mode, CSV and JSON export, CSV import dialog, column reordering,
       density, error and retry, row click and a sticky header
-- [x] `@tibeb/dashboard`: a side panel (`aside`) beside the page or in a drawer
-- [x] `@tibeb/ui`: `PortalContainerProvider`, so overlays follow a scoped theme
-- [x] Runs on its own (`pnpm --filter @tibeb/template-admin dev`) and embedded in the docs,
+- [x] `@tibeb-ui/dashboard`: a side panel (`aside`) beside the page or in a drawer
+- [x] `@tibeb-ui/ui`: `PortalContainerProvider`, so overlays follow a scoped theme
+- [x] Runs on its own (`pnpm --filter @tibeb-ui/template-admin dev`) and embedded in the docs,
       where the end-to-end suite checks it with axe in light, dark and right-to-left
 
 ## Phase 6 deliverables
@@ -175,35 +175,35 @@ notification and export failures), and every page documents a "Connecting your d
 with a query library. Each page has unit tests and e2e tests with axe scans in light and dark
 mode and at phone width.
 
-- [x] New package `@tibeb/layouts`: `AuthLayout` (split with a brand panel, centered, simple;
+- [x] New package `@tibeb-ui/layouts`: `AuthLayout` (split with a brand panel, centered, simple;
       `AuthQuote`, `AuthHighlights`) and `StatusLayout`, responsive to their own width
-- [x] New package `@tibeb/pages`, authentication: login (email, username or phone; providers),
+- [x] New package `@tibeb-ui/pages`, authentication: login (email, username or phone; providers),
       registration (strength meter, terms), forgot and reset password, one-time code,
       two-step verification (app, SMS, backup code, trusted device), email verification,
       session expiration (unlock in place), authentication errors (lockout countdown,
       copyable details) and account recovery
 - [x] Error pages: `ErrorPage` and not found, forbidden (request access), server error,
       maintenance (countdown) and offline (live connection status) presets
-- [x] `@tibeb/forms`: `PasswordInput` (show/hide, Caps Lock warning), `PasswordStrength` and
+- [x] `@tibeb-ui/forms`: `PasswordInput` (show/hide, Caps Lock warning), `PasswordStrength` and
       `checkPassword`
-- [x] `@tibeb/hooks`: `useCountdown`, `useNow`, `useOnlineStatus`
-- [x] `LinkProvider` and `Link` in `@tibeb/ui`: one router connection for pages, blocks and
+- [x] `@tibeb-ui/hooks`: `useCountdown`, `useNow`, `useOnlineStatus`
+- [x] `LinkProvider` and `Link` in `@tibeb-ui/ui`: one router connection for pages, blocks and
       layouts
-- [x] New package `@tibeb/blocks`: `Section` frame; hero; logo cloud; feature grid and
+- [x] New package `@tibeb-ui/blocks`: `Section` frame; hero; logo cloud; feature grid and
       highlight; stats; pricing with a billing-period switch and a plan comparison table;
       testimonials; FAQ; CTA and newsletter signup
-- [x] Website frame in `@tibeb/layouts`: `SiteLayout`, `SiteHeader` (mobile menu, current
+- [x] Website frame in `@tibeb-ui/layouts`: `SiteLayout`, `SiteHeader` (mobile menu, current
       page) and `SiteFooter`
 - [x] SaaS landing page example built only from blocks (docs: Pages → Landing page)
-- [x] Website pages in `@tibeb/pages`: contact (form, channels, offices), blog (filters,
+- [x] Website pages in `@tibeb-ui/pages`: contact (form, channels, offices), blog (filters,
       search, pagination, client or server data), article (table of contents, copy link,
       related posts), careers and job posting (application with CV upload), legal (numbered
       sections, contents, print)
 - [x] Company blocks: team, milestones timeline and filterable portfolio; an about page example
       built from blocks (docs: Pages → About)
-- [x] `Prose` in `@tibeb/ui`, `EmptyState` in `@tibeb/feedback`, `useScrollSpy` in
-      `@tibeb/hooks`
-- [x] App pages in `@tibeb/pages`: `AppPage` and `AppPageHeader` (breadcrumbs, status, meta,
+- [x] `Prose` in `@tibeb-ui/ui`, `EmptyState` in `@tibeb-ui/feedback`, `useScrollSpy` in
+      `@tibeb-ui/hooks`
+- [x] App pages in `@tibeb-ui/pages`: `AppPage` and `AppPageHeader` (breadcrumbs, status, meta,
       actions); `CrudPage` (search, facets, sorting, pagination, table or card grid, create
       and edit drawer on a Zod schema, delete confirmation, row and bulk actions, export,
       empty, loading and error states, client or server data); `DetailPage` (summary,
@@ -211,20 +211,20 @@ mode and at phone width.
       `ActivityFeed`, `RelatedList` and `AttachmentList`
 - [x] `DataTable` grid view (`renderCard`, table/grid switch, sort menu, card selection) and
       `ConfirmDialog` `onCloseAutoFocus`
-- [x] Analytics pages in `@tibeb/pages`: `AnalyticsPage` (preset and custom periods, comparison
+- [x] Analytics pages in `@tibeb-ui/pages`: `AnalyticsPage` (preset and custom periods, comparison
       with the previous period or last year, headline figures with their change, highlights,
       export actions, refresh, loading, updating and error states), `PeriodFilter` and period
       helpers, `MetricGrid`, `BreakdownList`, `AnalyticsSummary` and `AnalyticsSection`
-- [x] `SegmentedControl` in `@tibeb/ui` (the admin template now uses it); `DeltaIndicator` and
-      `relativeChange` in `@tibeb/data-display`; `DataTable` `pagination={false}` for report
+- [x] `SegmentedControl` in `@tibeb-ui/ui` (the admin template now uses it); `DeltaIndicator` and
+      `relativeChange` in `@tibeb-ui/data-display`; `DataTable` `pagination={false}` for report
       tables
-- [x] Settings pages in `@tibeb/pages`: `SettingsPage` (sections as routes or state),
+- [x] Settings pages in `@tibeb-ui/pages`: `SettingsPage` (sections as routes or state),
       `SettingsForm` (save, discard, unsaved changes), `SettingsCard`, `SettingsRow`,
       `DangerZone`, `PasswordChangeForm`, `TwoFactorCard`, `SessionList`,
       `NotificationMatrix`, `ThemeOptionPicker`, `IntegrationList`, `PlanCard`, `UsageList`,
       `PaymentMethodCard`, `InvoiceHistory` and `AvatarUpload`
 - [x] `ConfirmDialog` `confirmText` (type a name to confirm, Enter confirms)
-- [x] Profile pages in `@tibeb/pages`: `ProfilePage` (cover, photo, status, local time with
+- [x] Profile pages in `@tibeb-ui/pages`: `ProfilePage` (cover, photo, status, local time with
       the difference from the viewer, stats, tabs, side column, loading and error states),
       `ProfileAbout`, `ContactPanel` and `ProfileCompleteness`; `RelatedList` items take `media`
 
@@ -233,5 +233,5 @@ mode and at phone width.
 - Storybook: the custom docs site covers current needs. Revisit with the Phase 8 playground.
 - Visual regression snapshots: the e2e suite checks accessibility and layout; pixel snapshots
   need a pinned rendering environment (CI container) to be stable.
-- `tooling/tailwind`: not needed yet, because `@tibeb/themes/tailwind.css` and per-package
+- `tooling/tailwind`: not needed yet, because `@tibeb-ui/themes/tailwind.css` and per-package
   `styles.css` cover Tailwind setup.

@@ -17,7 +17,7 @@ export function PopoverPage() {
   PopoverClose,
   PopoverContent,
   PopoverTrigger,
-} from "@tibeb/overlays";`}
+} from "@tibeb-ui/overlays";`}
       />
       <Section
         title="Interactive content"

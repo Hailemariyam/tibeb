@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { FileUploader, Form, FormField, FormSubmit, useZodForm } from "@tibeb/forms";
+import { toast } from "@tibeb-ui/feedback";
+import { FileUploader, Form, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
 import { z } from "zod";
 
 const schema = z.object({

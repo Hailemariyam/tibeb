@@ -1,4 +1,4 @@
-import { Field, FieldDescription, FieldLabel, SegmentedControl } from "@tibeb/ui";
+import { Field, FieldDescription, FieldLabel, SegmentedControl } from "@tibeb-ui/ui";
 import { Monitor, Moon, Sun } from "lucide-react";
 
 export default function SegmentedControlField() {

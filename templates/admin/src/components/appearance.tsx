@@ -6,10 +6,10 @@ import {
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from "@tibeb/overlays";
-import { useOptionalTheme } from "@tibeb/themes";
-import { Button, Label, SegmentedControl, Switch } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/overlays";
+import { useOptionalTheme } from "@tibeb-ui/themes";
+import { Button, Label, SegmentedControl, Switch } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Check, Monitor, Moon, RotateCcw, Sun } from "lucide-react";
 import { useId, useRef, type ReactNode } from "react";
 import {

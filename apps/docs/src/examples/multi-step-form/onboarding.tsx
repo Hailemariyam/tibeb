@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { FormErrorSummary, FormField, MultiStepForm, useZodForm } from "@tibeb/forms";
+import { toast } from "@tibeb-ui/feedback";
+import { FormErrorSummary, FormField, MultiStepForm, useZodForm } from "@tibeb-ui/forms";
 import {
   Input,
   Select,
@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { useState } from "react";
 import { useWatch, type Control } from "react-hook-form";
 import { z } from "zod";

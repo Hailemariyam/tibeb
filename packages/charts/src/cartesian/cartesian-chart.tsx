@@ -1,6 +1,6 @@
 "use client";
 
-import { usePrefersReducedMotion } from "@tibeb/hooks";
+import { usePrefersReducedMotion } from "@tibeb-ui/hooks";
 import type { ReactElement, ReactNode } from "react";
 import {
   Area,

@@ -1,5 +1,5 @@
-import { StatCard } from "@tibeb/data-display";
-import { formatCurrency, formatNumber } from "@tibeb/utils";
+import { StatCard } from "@tibeb-ui/data-display";
+import { formatCurrency, formatNumber } from "@tibeb-ui/utils";
 import { Banknote, Clock, Smartphone, Users } from "lucide-react";
 
 export default function StatCardKpis() {

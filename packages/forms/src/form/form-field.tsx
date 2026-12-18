@@ -1,6 +1,6 @@
 "use client";
 
-import { Field, FieldDescription, FieldError, FieldLabel } from "@tibeb/ui";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@tibeb-ui/ui";
 import type { ReactNode } from "react";
 import {
   Controller,

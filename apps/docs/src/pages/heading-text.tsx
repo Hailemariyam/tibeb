@@ -9,7 +9,7 @@ export function HeadingTextPage() {
       title="Heading, Text & Prose"
       description="Typography components that keep the document outline and the visual scale independent, and Prose for long-form content you don't write element by element."
     >
-      <ImportSection code={`import { Heading, Prose, Text } from "@tibeb/ui";`} />
+      <ImportSection code={`import { Heading, Prose, Text } from "@tibeb-ui/ui";`} />
       <Section title="Example">
         <Example name="typography/basic" />
       </Section>

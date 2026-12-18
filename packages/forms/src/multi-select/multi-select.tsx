@@ -1,9 +1,9 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { CommandItem, Popover, PopoverContent, PopoverTrigger } from "@tibeb/overlays";
-import { Badge, Button, useField } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { CommandItem, Popover, PopoverContent, PopoverTrigger } from "@tibeb-ui/overlays";
+import { Badge, Button, useField } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { useRef, useState } from "react";
 import {

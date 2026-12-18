@@ -1,8 +1,8 @@
 "use client";
 
-import { OTPInput } from "@tibeb/forms";
-import { Button, Checkbox, Field, FieldError, FieldLabel, Input, Label, Link } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { OTPInput } from "@tibeb-ui/forms";
+import { Button, Checkbox, Field, FieldError, FieldLabel, Input, Label, Link } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { CircleCheck, KeyRound, MessageSquareText, ShieldCheck, Smartphone } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import {

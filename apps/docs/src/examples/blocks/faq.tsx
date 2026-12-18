@@ -1,4 +1,4 @@
-import { FaqSection } from "@tibeb/blocks";
+import { FaqSection } from "@tibeb-ui/blocks";
 
 export default function FaqExample() {
   return (

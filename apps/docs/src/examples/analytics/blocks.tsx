@@ -1,4 +1,4 @@
-import { AnalyticsSummary, BreakdownList, MetricGrid } from "@tibeb/pages";
+import { AnalyticsSummary, BreakdownList, MetricGrid } from "@tibeb-ui/pages";
 import { Globe, Mail, MessageCircle, Search } from "lucide-react";
 
 const etb = (value: number) =>

@@ -1,4 +1,4 @@
-import { AspectRatio } from "@tibeb/ui";
+import { AspectRatio } from "@tibeb-ui/ui";
 
 export default function AspectRatioExample() {
   return (

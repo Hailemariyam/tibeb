@@ -1,4 +1,4 @@
-import { cn, formatDate, formatRelativeTime, toDate } from "@tibeb/utils";
+import { cn, formatDate, formatRelativeTime, toDate } from "@tibeb-ui/utils";
 import { cva } from "class-variance-authority";
 import { Check } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";

@@ -1,8 +1,8 @@
-import type { ResolvedThemeMode } from "@tibeb/core";
-import { Alert, AlertDescription, AlertTitle, toast } from "@tibeb/feedback";
-import { ColorPicker, type ColorSwatch } from "@tibeb/forms";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb/navigation";
-import { useConfirm } from "@tibeb/overlays";
+import type { ResolvedThemeMode } from "@tibeb-ui/core";
+import { Alert, AlertDescription, AlertTitle, toast } from "@tibeb-ui/feedback";
+import { ColorPicker, type ColorSwatch } from "@tibeb-ui/forms";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb-ui/navigation";
+import { useConfirm } from "@tibeb-ui/overlays";
 import {
   checkThemeContrast,
   createTheme,
@@ -12,7 +12,7 @@ import {
   ThemeScope,
   useTheme,
   type Theme,
-} from "@tibeb/themes";
+} from "@tibeb-ui/themes";
 import {
   Badge,
   Button,
@@ -28,7 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { Check, RotateCcw } from "lucide-react";
 import { useId, useMemo, useState, type ReactNode } from "react";
 import { CodeBlock, InlineCode } from "../components/code-block.js";

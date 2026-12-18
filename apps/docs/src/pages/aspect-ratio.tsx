@@ -9,7 +9,7 @@ export function AspectRatioPage() {
       title="Aspect ratio"
       description="Reserves space for media at a fixed ratio, so the layout does not shift while it loads."
     >
-      <ImportSection code={`import { AspectRatio } from "@tibeb/ui";`} />
+      <ImportSection code={`import { AspectRatio } from "@tibeb-ui/ui";`} />
       <Section title="Example">
         <Example name="aspect-ratio/basic" />
       </Section>

@@ -1,4 +1,4 @@
-import { Calendar } from "@tibeb/forms";
+import { Calendar } from "@tibeb-ui/forms";
 import { useState } from "react";
 import { arSA } from "react-day-picker/locale";
 

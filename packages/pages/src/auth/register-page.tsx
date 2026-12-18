@@ -11,9 +11,9 @@ import {
   useZodForm,
   type PasswordRule,
   type PasswordStrengthLabels,
-} from "@tibeb/forms";
-import { Checkbox, Input, Link } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/forms";
+import { Checkbox, Input, Link } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useId, useState, type ReactNode } from "react";
 import { useWatch } from "react-hook-form";
 import { z } from "zod";

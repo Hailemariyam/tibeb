@@ -10,7 +10,7 @@ export function VirtualizedListPage() {
       title="Virtualized list"
       description="A long list that stays fast: only the items in view are in the page, so ten thousand rows scroll like ten. Items may differ in height and are measured as they render."
     >
-      <ImportSection code={`import { VirtualizedList } from "@tibeb/data-display";`} />
+      <ImportSection code={`import { VirtualizedList } from "@tibeb-ui/data-display";`} />
       <Section
         title="Ten thousand transactions"
         description="getItemKey keeps rows stable. Some rows carry a note and are taller; they are measured, not guessed. listRef.scrollToIndex jumps to an item, here from a transaction number."

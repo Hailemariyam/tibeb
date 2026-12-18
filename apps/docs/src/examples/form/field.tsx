@@ -1,4 +1,4 @@
-import { Field, FieldDescription, FieldError, FieldLabel, Input, Textarea } from "@tibeb/ui";
+import { Field, FieldDescription, FieldError, FieldLabel, Input, Textarea } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 export default function FieldExample() {

@@ -1,8 +1,8 @@
-import { DashboardLink, DashboardPage } from "@tibeb/dashboard";
-import { KanbanBoard, type KanbanColumn } from "@tibeb/data-display";
-import { Alert, AlertActions, AlertDescription, AlertTitle } from "@tibeb/feedback";
-import { Badge, Button, Skeleton } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { DashboardLink, DashboardPage } from "@tibeb-ui/dashboard";
+import { KanbanBoard, type KanbanColumn } from "@tibeb-ui/data-display";
+import { Alert, AlertActions, AlertDescription, AlertTitle } from "@tibeb-ui/feedback";
+import { Badge, Button, Skeleton } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   Clock3,
   Crown,

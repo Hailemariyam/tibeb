@@ -1,5 +1,5 @@
-import { useTheme } from "@tibeb/themes";
-import { Button } from "@tibeb/ui";
+import { useTheme } from "@tibeb-ui/themes";
+import { Button } from "@tibeb-ui/ui";
 import { InlineCode } from "../components/code-block.js";
 import { DocPage, Section } from "../components/doc-page.js";
 

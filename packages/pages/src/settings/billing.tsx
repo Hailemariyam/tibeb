@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge, Button, Link, Progress } from "@tibeb/ui";
-import { cn, formatNumber } from "@tibeb/utils";
+import { Badge, Button, Link, Progress } from "@tibeb-ui/ui";
+import { cn, formatNumber } from "@tibeb-ui/utils";
 import { Check, CreditCard, Download, Landmark, Smartphone } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { formatDate, type DateInput } from "../website/shared.js";

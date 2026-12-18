@@ -1,4 +1,4 @@
-import { toast } from "@tibeb/feedback";
+import { toast } from "@tibeb-ui/feedback";
 import {
   ActivityFeed,
   AttachmentList,
@@ -7,8 +7,16 @@ import {
   RelatedList,
   type ActivityItem,
   type Attachment,
-} from "@tibeb/pages";
-import { Avatar, AvatarFallback, Badge, Button, getInitials, Link, LinkProvider } from "@tibeb/ui";
+} from "@tibeb-ui/pages";
+import {
+  Avatar,
+  AvatarFallback,
+  Badge,
+  Button,
+  getInitials,
+  Link,
+  LinkProvider,
+} from "@tibeb-ui/ui";
 import { Archive, CircleCheck, FilePlus2, Mail, Pencil, Send } from "lucide-react";
 import { useState } from "react";
 import { PreviewLink, wait } from "../website/kuraz-content";

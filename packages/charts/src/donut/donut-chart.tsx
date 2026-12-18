@@ -1,7 +1,7 @@
 "use client";
 
-import { usePrefersReducedMotion } from "@tibeb/hooks";
-import { formatPercent } from "@tibeb/utils";
+import { usePrefersReducedMotion } from "@tibeb-ui/hooks";
+import { formatPercent } from "@tibeb-ui/utils";
 import {
   Cell,
   Label,

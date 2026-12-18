@@ -1,5 +1,5 @@
-import { StatusLayout } from "@tibeb/layouts";
-import { MaintenancePage } from "@tibeb/pages";
+import { StatusLayout } from "@tibeb-ui/layouts";
+import { MaintenancePage } from "@tibeb-ui/pages";
 import { Landmark } from "lucide-react";
 
 // The work ends 47 minutes after the page loads.

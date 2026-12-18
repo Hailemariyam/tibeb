@@ -1,4 +1,4 @@
-import { formatShortcut, isApplePlatform } from "@tibeb/hooks";
+import { formatShortcut, isApplePlatform } from "@tibeb-ui/hooks";
 import {
   CommandDialog,
   CommandEmpty,
@@ -6,8 +6,8 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-} from "@tibeb/overlays";
-import { Button } from "@tibeb/ui";
+} from "@tibeb-ui/overlays";
+import { Button } from "@tibeb-ui/ui";
 import { Search } from "lucide-react";
 import { useRef, useState } from "react";
 import { navigation } from "../nav.js";

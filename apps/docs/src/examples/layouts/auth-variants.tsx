@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { AuthLayout, AuthQuote, type AuthLayoutVariant } from "@tibeb/layouts";
-import { LoginPage } from "@tibeb/pages";
+import { toast } from "@tibeb-ui/feedback";
+import { AuthLayout, AuthQuote, type AuthLayoutVariant } from "@tibeb-ui/layouts";
+import { LoginPage } from "@tibeb-ui/pages";
 import {
   Label,
   type LinkComponentProps,
@@ -10,7 +10,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { Landmark } from "lucide-react";
 import { useState } from "react";
 

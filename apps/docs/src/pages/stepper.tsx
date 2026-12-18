@@ -10,7 +10,7 @@ export function StepperPage() {
       title="Stepper"
       description="Shows progress through a sequence of steps, such as onboarding or checkout. For a complete multi-step form with validation, use MultiStepForm."
     >
-      <ImportSection code={`import { Stepper } from "@tibeb/navigation";`} />
+      <ImportSection code={`import { Stepper } from "@tibeb-ui/navigation";`} />
       <Section
         title="Horizontal"
         description="Completed steps become buttons when onStepSelect is set. When the stepper is narrow only the markers show, so display the current title nearby. It responds to its own width, not the screen."

@@ -6,7 +6,7 @@ import type {
   ProfilePerson,
   ProfileStat,
   RelatedItem,
-} from "@tibeb/pages";
+} from "@tibeb-ui/pages";
 
 export { wait } from "../website/kuraz-content";
 

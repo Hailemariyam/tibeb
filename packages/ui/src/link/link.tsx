@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import { createContext, use, type ComponentProps, type ComponentType, type ReactNode } from "react";
 
 /** What a router link receives: `href` and every anchor prop, `ref` included. */

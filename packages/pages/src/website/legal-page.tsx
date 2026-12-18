@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, Link, Prose } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Button, Link, Prose } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Printer } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { formatDate, TableOfContents, toDateTime, WebsitePage, type DateInput } from "./shared.js";

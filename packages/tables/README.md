@@ -1,4 +1,4 @@
-# @tibeb/tables
+# @tibeb-ui/tables
 
 Data tables for TIBEB: sorting, filtering, pagination, column management, row selection, bulk actions and a card grid view on TanStack Table.
 
@@ -7,7 +7,7 @@ Part of [TIBEB (ጥበብ)](https://github.com/Hailemariyam/tibeb), a React 19, 
 ## Install
 
 ```sh
-pnpm add @tibeb/tables
+pnpm add @tibeb-ui/tables
 ```
 
 Requires React 19 (`react` and `react-dom` are peer dependencies).
@@ -18,15 +18,15 @@ Import the styles once in your app stylesheet, in this order:
 
 ```css
 @import "tailwindcss";
-@import "@tibeb/themes/tailwind.css";
-@import "@tibeb/ui/styles.css";
-@import "@tibeb/tables/styles.css";
+@import "@tibeb-ui/themes/tailwind.css";
+@import "@tibeb-ui/ui/styles.css";
+@import "@tibeb-ui/tables/styles.css";
 ```
 
 ## Usage
 
 ```tsx
-import { DataTable } from "@tibeb/tables";
+import { DataTable } from "@tibeb-ui/tables";
 ```
 
 ## License

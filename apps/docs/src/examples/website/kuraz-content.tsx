@@ -1,7 +1,7 @@
 // Sample content for the Kuraz website examples. Kuraz is a fictional invoicing company.
-import { toast } from "@tibeb/feedback";
-import type { BlogCategory, BlogPost, JobOpening } from "@tibeb/pages";
-import type { LinkComponentProps } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import type { BlogCategory, BlogPost, JobOpening } from "@tibeb-ui/pages";
+import type { LinkComponentProps } from "@tibeb-ui/ui";
 
 /** Shows where a link would go instead of leaving the docs. */
 export function PreviewLink({ href, onClick, children, ...props }: LinkComponentProps) {

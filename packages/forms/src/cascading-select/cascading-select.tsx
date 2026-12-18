@@ -1,6 +1,6 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
+import { useControllableState } from "@tibeb-ui/hooks";
 import {
   Command,
   CommandEmpty,
@@ -13,9 +13,9 @@ import {
   PopoverContent,
   PopoverTrigger,
   type PopoverContentProps,
-} from "@tibeb/overlays";
-import { useField } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/overlays";
+import { useField } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Check, ChevronLeft, ChevronRight, ChevronsUpDown } from "lucide-react";
 import { useState, type KeyboardEvent, type ReactNode } from "react";
 import { flushSync } from "react-dom";

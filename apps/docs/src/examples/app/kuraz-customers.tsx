@@ -1,6 +1,6 @@
-import { FormField } from "@tibeb/forms";
-import type { CrudCardContext, CrudFormConfig } from "@tibeb/pages";
-import { createColumnHelper, type DataTableFacet } from "@tibeb/tables";
+import { FormField } from "@tibeb-ui/forms";
+import type { CrudCardContext, CrudFormConfig } from "@tibeb-ui/pages";
+import { createColumnHelper, type DataTableFacet } from "@tibeb-ui/tables";
 import {
   Badge,
   Input,
@@ -10,8 +10,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { z } from "zod";
 
 export type CustomerStatus = "active" | "overdue" | "archived";

@@ -2,10 +2,10 @@ import { fileURLToPath } from "node:url";
 import { defaultClientConditions } from "vite";
 
 /**
- * Packages are consumed from source during tests through the `@tibeb/source`
+ * Packages are consumed from source during tests through the `@tibeb-ui/source`
  * export condition, so tests never depend on a stale `dist/` build.
  */
-const conditions = ["@tibeb/source", ...defaultClientConditions];
+const conditions = ["@tibeb-ui/source", ...defaultClientConditions];
 
 /**
  * Shared Vitest configuration for TIBEB packages.

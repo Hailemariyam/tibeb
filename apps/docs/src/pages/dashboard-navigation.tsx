@@ -36,7 +36,7 @@ const navigationExample = `navigation: [
   },
 ]`;
 
-const helpers = `import { createAccessCheck, filterNavigation, findActiveTrail } from "@tibeb/dashboard";
+const helpers = `import { createAccessCheck, filterNavigation, findActiveTrail } from "@tibeb-ui/dashboard";
 
 // The same rules outside the shell, for example to build a sitemap or a server-side menu.
 const can = createAccessCheck(session.access);

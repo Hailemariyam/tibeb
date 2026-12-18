@@ -1,4 +1,4 @@
-import { Avatar, AvatarFallback, AvatarImage, getInitials } from "@tibeb/ui";
+import { Avatar, AvatarFallback, AvatarImage, getInitials } from "@tibeb-ui/ui";
 
 const people = ["Hanna Tesfaye", "Dawit Alemu", "Selam Bekele", "Yonas Girma", "Meron Haile"];
 const sizes = ["xs", "sm", "md", "lg", "xl"] as const;

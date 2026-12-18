@@ -43,7 +43,7 @@ export function MarketingBlocksPage() {
   NewsletterSection,
   StatsSection,
   TestimonialSection,
-} from "@tibeb/blocks";`}
+} from "@tibeb-ui/blocks";`}
       />
       <Section
         title="Composing a page"

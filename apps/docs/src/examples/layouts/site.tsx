@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { SiteFooter, SiteHeader, SiteLayout } from "@tibeb/layouts";
-import { Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { SiteFooter, SiteHeader, SiteLayout } from "@tibeb-ui/layouts";
+import { Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 import { Mountain } from "lucide-react";
 
 // In your app this is your router's link. Here it shows where each link goes instead of leaving.

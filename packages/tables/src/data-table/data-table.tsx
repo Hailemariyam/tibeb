@@ -1,7 +1,7 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { useSound } from "@tibeb/sound";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { useSound } from "@tibeb-ui/sound";
 import {
   Badge,
   Button,
@@ -23,8 +23,8 @@ import {
   SelectTrigger,
   SelectValue,
   Skeleton,
-} from "@tibeb/ui";
-import { cn, formatNumber } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn, formatNumber } from "@tibeb-ui/utils";
 import {
   flexRender,
   getCoreRowModel,

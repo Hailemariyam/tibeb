@@ -1,4 +1,4 @@
-import { createDashboard, type Dashboard } from "@tibeb/dashboard";
+import { createDashboard, type Dashboard } from "@tibeb-ui/dashboard";
 import {
   BarChart3,
   Boxes,

@@ -1,7 +1,7 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { useSound } from "@tibeb/sound";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { useSound } from "@tibeb-ui/sound";
 import type { FocusEvent } from "react";
 
 export interface PickerPopoverOptions {

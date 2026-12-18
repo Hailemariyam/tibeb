@@ -1,4 +1,4 @@
-import { toast } from "@tibeb/feedback";
+import { toast } from "@tibeb-ui/feedback";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
@@ -83,10 +83,12 @@ describe("PeriodFilter custom range", () => {
     render(<PeriodFilter today={today} onValueChange={onValueChange} />);
 
     await user.click(screen.getByRole("combobox", { name: "Custom range" }));
-    // Two months show, and a month's grid repeats the neighbors' days: take the last.
-    const day = (name: RegExp) => screen.getAllByRole("button", { name }).at(-1)!;
-    await user.click(day(/^Tuesday, December 1, 2026/));
-    await user.click(day(/^Thursday, December 10, 2026/));
+    // Two months show, and a month's grid repeats the neighbors' days: take the last. The real
+    // current date's label starts with "Today, ", so a test run on that date still finds it.
+    const day = (date: string) =>
+      screen.getAllByRole("button", { name: new RegExp(`^(?:Today, )?${date}`) }).at(-1)!;
+    await user.click(day("Tuesday, December 1, 2026"));
+    await user.click(day("Thursday, December 10, 2026"));
     const custom = onValueChange.mock.lastCall![0];
     expect(custom.preset).toBe("custom");
     expect([isoDate(custom.range.from), isoDate(custom.range.to)]).toEqual([
@@ -96,7 +98,7 @@ describe("PeriodFilter custom range", () => {
     expect(screen.queryByRole("radio", { checked: true })).not.toBeInTheDocument();
     // Days after today can't be picked.
     await user.click(screen.getByRole("combobox", { name: "Custom range" }));
-    expect(day(/^Friday, December 18, 2026/)).toBeDisabled();
+    expect(day("Friday, December 18, 2026")).toBeDisabled();
   });
 });
 

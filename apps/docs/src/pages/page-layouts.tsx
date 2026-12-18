@@ -5,11 +5,11 @@ import { PropsTable } from "../components/props-table.js";
 
 const setupCode = `/* Your stylesheet */
 @import "tailwindcss";
-@import "@tibeb/themes/tailwind.css";
-@import "@tibeb/ui/styles.css";
-@import "@tibeb/layouts/styles.css";
-@import "@tibeb/pages/styles.css";
-@import "@tibeb/blocks/styles.css";`;
+@import "@tibeb-ui/themes/tailwind.css";
+@import "@tibeb-ui/ui/styles.css";
+@import "@tibeb-ui/layouts/styles.css";
+@import "@tibeb-ui/pages/styles.css";
+@import "@tibeb-ui/blocks/styles.css";`;
 
 const siteCode = `<SiteLayout
   header={
@@ -41,7 +41,7 @@ export function PageLayoutsPage() {
   SiteHeader,
   SiteLayout,
   StatusLayout,
-} from "@tibeb/layouts";`}
+} from "@tibeb-ui/layouts";`}
       />
       <Section
         title="Site layout"

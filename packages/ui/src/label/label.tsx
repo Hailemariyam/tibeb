@@ -1,4 +1,4 @@
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import { Label as LabelPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 

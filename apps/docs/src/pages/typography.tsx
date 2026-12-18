@@ -1,4 +1,4 @@
-import { useTheme } from "@tibeb/themes";
+import { useTheme } from "@tibeb-ui/themes";
 import { InlineCode } from "../components/code-block.js";
 import { DocPage, Section } from "../components/doc-page.js";
 

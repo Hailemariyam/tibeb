@@ -1,6 +1,6 @@
-import { FormField } from "@tibeb/forms";
-import { createColumnHelper } from "@tibeb/tables";
-import { Input } from "@tibeb/ui";
+import { FormField } from "@tibeb-ui/forms";
+import { createColumnHelper } from "@tibeb-ui/tables";
+import { Input } from "@tibeb-ui/ui";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";

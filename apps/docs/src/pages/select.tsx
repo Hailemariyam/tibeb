@@ -20,7 +20,7 @@ export function SelectPage() {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";`}
+} from "@tibeb-ui/ui";`}
       />
       <Section title="Grouped options">
         <Example name="select/basic" />

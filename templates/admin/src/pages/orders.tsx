@@ -1,7 +1,7 @@
-import type { Tone } from "@tibeb/core";
-import { DashboardLink, DashboardPage, useDashboard } from "@tibeb/dashboard";
-import { toast } from "@tibeb/feedback";
-import { DateRangePicker, type DateRangePreset, type DateRangeValue } from "@tibeb/forms";
+import type { Tone } from "@tibeb-ui/core";
+import { DashboardLink, DashboardPage, useDashboard } from "@tibeb-ui/dashboard";
+import { toast } from "@tibeb-ui/feedback";
+import { DateRangePicker, type DateRangePreset, type DateRangeValue } from "@tibeb-ui/forms";
 import {
   createColumnHelper,
   CsvImportDialog,
@@ -9,7 +9,7 @@ import {
   type ColumnDef,
   type CsvImportField,
   type DataTableQuery,
-} from "@tibeb/tables";
+} from "@tibeb-ui/tables";
 import {
   Button,
   DropdownMenu,
@@ -21,8 +21,8 @@ import {
   Field,
   FieldLabel,
   IconButton,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   Ban,
   CloudOff,

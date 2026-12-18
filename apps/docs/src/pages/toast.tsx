@@ -10,7 +10,7 @@ export function ToastPage() {
       title="Toast"
       description="Brief, non-blocking notifications that close on their own, pause on hover, and can be swiped away."
     >
-      <ImportSection code={`import { Toaster, toast } from "@tibeb/feedback";`} />
+      <ImportSection code={`import { Toaster, toast } from "@tibeb-ui/feedback";`} />
       <Section title="Setup" description="Render one Toaster near the root of your app.">
         <CodeBlock
           label="Toaster setup"

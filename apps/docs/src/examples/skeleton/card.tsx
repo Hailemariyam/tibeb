@@ -1,4 +1,4 @@
-import { Skeleton } from "@tibeb/ui";
+import { Skeleton } from "@tibeb-ui/ui";
 
 export default function SkeletonCard() {
   return (

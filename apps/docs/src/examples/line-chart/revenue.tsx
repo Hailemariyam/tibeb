@@ -1,5 +1,5 @@
-import { LineChart, type ChartConfig } from "@tibeb/charts";
-import { formatCurrency } from "@tibeb/utils";
+import { LineChart, type ChartConfig } from "@tibeb-ui/charts";
+import { formatCurrency } from "@tibeb-ui/utils";
 
 // Monthly figures for a coffee exporter, July 2025 to June 2026 (the Ethiopian fiscal year).
 const months = [

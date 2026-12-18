@@ -1,4 +1,4 @@
-import { Checkbox, Label } from "@tibeb/ui";
+import { Checkbox, Label } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 const reports = [

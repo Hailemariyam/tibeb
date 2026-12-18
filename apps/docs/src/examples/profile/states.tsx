@@ -1,5 +1,5 @@
-import { ProfilePage } from "@tibeb/pages";
-import { Label, RadioGroup, RadioGroupItem } from "@tibeb/ui";
+import { ProfilePage } from "@tibeb-ui/pages";
+import { Label, RadioGroup, RadioGroupItem } from "@tibeb-ui/ui";
 import { useId, useState } from "react";
 import { selam } from "./kuraz-profile";
 

@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { Button } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { Button } from "@tibeb-ui/ui";
 
 export default function ToastExample() {
   return (

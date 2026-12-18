@@ -24,7 +24,7 @@ export function ProfileDocsPage() {
   ProfileCompleteness,
   ActivityFeed,
   RelatedList,
-} from "@tibeb/pages";`}
+} from "@tibeb-ui/pages";`}
       />
       <Section
         title="Example"

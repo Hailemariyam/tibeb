@@ -1,6 +1,6 @@
-import { createColumnHelper, DataTable } from "@tibeb/tables";
-import { Label, Switch } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+import { createColumnHelper, DataTable } from "@tibeb-ui/tables";
+import { Label, Switch } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { useState } from "react";
 
 interface Officer {

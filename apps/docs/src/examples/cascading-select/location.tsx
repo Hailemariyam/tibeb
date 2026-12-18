@@ -1,5 +1,5 @@
-import { CascadingSelect } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
+import { CascadingSelect } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
 import { useState } from "react";
 import { regions } from "./regions.js";
 

@@ -1,4 +1,4 @@
-import { Badge } from "@tibeb/ui";
+import { Badge } from "@tibeb-ui/ui";
 import { CircleCheck, Clock, CircleX } from "lucide-react";
 
 export default function BadgeWithIcon() {

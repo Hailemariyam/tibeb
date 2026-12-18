@@ -1,4 +1,4 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb/navigation";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb-ui/navigation";
 
 const sections = [
   { value: "profile", label: "Profile", body: "Business name, logo and contact details." },

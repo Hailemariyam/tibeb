@@ -1,5 +1,5 @@
-import { TeamSection } from "@tibeb/blocks";
-import { LinkProvider } from "@tibeb/ui";
+import { TeamSection } from "@tibeb-ui/blocks";
+import { LinkProvider } from "@tibeb-ui/ui";
 import { PenLine, UserRound } from "lucide-react";
 import { PreviewLink } from "../website/kuraz-content";
 

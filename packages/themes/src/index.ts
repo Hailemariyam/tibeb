@@ -83,4 +83,4 @@ export type {
   ThemeColors,
   ThemeCustomMode,
   ThemeMode,
-} from "@tibeb/core";
+} from "@tibeb-ui/core";

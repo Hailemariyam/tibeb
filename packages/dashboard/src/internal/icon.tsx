@@ -1,5 +1,5 @@
-import { Badge } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Badge } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { isValidElement, type ReactNode } from "react";
 import type { ResolvedIcon, ResolvedNavBadge } from "../config/types.js";
 

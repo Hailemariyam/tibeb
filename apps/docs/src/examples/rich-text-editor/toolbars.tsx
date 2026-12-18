@@ -1,5 +1,5 @@
-import { RichTextEditor } from "@tibeb/editor";
-import { Field, FieldLabel } from "@tibeb/ui";
+import { RichTextEditor } from "@tibeb-ui/editor";
+import { Field, FieldLabel } from "@tibeb-ui/ui";
 
 const reply = "<p>Selam Hana, thank you for the documents. We will call you by Thursday.</p>";
 

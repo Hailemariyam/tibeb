@@ -1,5 +1,5 @@
-import { Stepper } from "@tibeb/navigation";
-import { Button } from "@tibeb/ui";
+import { Stepper } from "@tibeb-ui/navigation";
+import { Button } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 const steps = [

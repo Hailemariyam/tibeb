@@ -5,10 +5,10 @@ import { PropsTable } from "../components/props-table.js";
 
 const runIt = `# From the repository root
 pnpm install
-pnpm --filter @tibeb/template-admin dev     # http://localhost:5173
-pnpm --filter @tibeb/template-admin build   # static files in templates/admin/dist`;
+pnpm --filter @tibeb-ui/template-admin dev     # http://localhost:5173
+pnpm --filter @tibeb-ui/template-admin build   # static files in templates/admin/dist`;
 
-const adapter = `import type { OrdersAdapter } from "@tibeb/template-admin";
+const adapter = `import type { OrdersAdapter } from "@tibeb-ui/template-admin";
 
 // Implement the interface over your API; every orders screen works unchanged.
 export const ordersApi: OrdersAdapter = {
@@ -129,8 +129,8 @@ export function AdminTemplatePage() {
         <Prose>
           <p>
             The orders table is the <InlineCode>DataTable</InlineCode> from{" "}
-            <InlineCode>@tibeb/tables</InlineCode> in server mode: it turns paging, sorting, search
-            and filters into one query object and leaves loading to you.
+            <InlineCode>@tibeb-ui/tables</InlineCode> in server mode: it turns paging, sorting,
+            search and filters into one query object and leaves loading to you.
           </p>
         </Prose>
         <CodeBlock code={serverTable} label="A server-side data table" />

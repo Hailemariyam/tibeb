@@ -6,7 +6,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@tibeb/navigation";
+} from "@tibeb-ui/navigation";
 
 const reports = [
   { title: "Daily cash position", href: "#/components/navigation-menu" },

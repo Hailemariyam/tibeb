@@ -1,4 +1,4 @@
-import { IconButton } from "@tibeb/ui";
+import { IconButton } from "@tibeb-ui/ui";
 import { Plus } from "lucide-react";
 
 export default function IconButtonVariants() {

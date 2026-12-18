@@ -1,7 +1,15 @@
 "use client";
 
-import { useControllableState, useNow } from "@tibeb/hooks";
-import { Avatar, AvatarFallback, AvatarImage, Badge, getInitials, Link, Skeleton } from "@tibeb/ui";
+import { useControllableState, useNow } from "@tibeb-ui/hooks";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  Badge,
+  getInitials,
+  Link,
+  Skeleton,
+} from "@tibeb-ui/ui";
 import { CalendarDays, Clock, MapPin } from "lucide-react";
 import { useId, type ReactNode } from "react";
 import { AppPage, PageBreadcrumbs, type PageCrumb } from "../app/app-page.js";

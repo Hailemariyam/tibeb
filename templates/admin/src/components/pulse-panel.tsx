@@ -1,6 +1,6 @@
-import { DashboardLink } from "@tibeb/dashboard";
-import { Progress } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { DashboardLink } from "@tibeb-ui/dashboard";
+import { Progress } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ArrowUpRight, Sparkles, TriangleAlert } from "lucide-react";
 import { useId } from "react";
 import { isRevenue } from "../data/metrics.js";

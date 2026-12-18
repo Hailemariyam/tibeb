@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import type { ReactNode } from "react";
 import { flattenNavigation } from "../config/navigation.js";
 import { useDashboard } from "./context.js";

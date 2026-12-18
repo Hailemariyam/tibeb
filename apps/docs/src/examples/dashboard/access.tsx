@@ -6,7 +6,7 @@ import {
   useDashboard,
   type DashboardAccess,
   type NavGroupConfig,
-} from "@tibeb/dashboard";
+} from "@tibeb-ui/dashboard";
 import {
   Label,
   Select,
@@ -15,7 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import {
   Banknote,
   ChartColumn,

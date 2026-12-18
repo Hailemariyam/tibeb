@@ -1,7 +1,7 @@
 "use client";
 
-import { DateRangePicker, type DateRangePickerProps, type DateRangeValue } from "@tibeb/forms";
-import { useControllableState } from "@tibeb/hooks";
+import { DateRangePicker, type DateRangePickerProps, type DateRangeValue } from "@tibeb-ui/forms";
+import { useControllableState } from "@tibeb-ui/hooks";
 import {
   SegmentedControl,
   Select,
@@ -9,8 +9,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useState, type ComponentProps } from "react";
 import {
   createPeriod,

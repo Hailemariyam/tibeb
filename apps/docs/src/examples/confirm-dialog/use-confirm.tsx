@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { useConfirm } from "@tibeb/overlays";
-import { Button } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { useConfirm } from "@tibeb-ui/overlays";
+import { Button } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 const members = ["Tigist Bekele", "Dawit Haile", "Selam Tesfaye"];

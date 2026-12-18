@@ -14,8 +14,8 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";
-import { cn, formatNumber } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn, formatNumber } from "@tibeb-ui/utils";
 import { CircleCheck, FileSpreadsheet, TriangleAlert, Upload } from "lucide-react";
 import { useId, useState, type DragEvent, type ReactNode } from "react";
 import { downloadFile, parseCsv, toCsv } from "./csv.js";

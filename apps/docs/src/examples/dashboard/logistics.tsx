@@ -4,10 +4,10 @@ import {
   DashboardShell,
   DashboardWidget,
   useDashboard,
-} from "@tibeb/dashboard";
-import { StatCard } from "@tibeb/data-display";
-import { Badge, Button } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+} from "@tibeb-ui/dashboard";
+import { StatCard } from "@tibeb-ui/data-display";
+import { Badge, Button } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import {
   Building2,
   Clock,

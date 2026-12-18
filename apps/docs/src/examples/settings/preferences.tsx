@@ -1,5 +1,5 @@
-import { FormField } from "@tibeb/forms";
-import { SettingsForm, type SettingsFormApi } from "@tibeb/pages";
+import { FormField } from "@tibeb-ui/forms";
+import { SettingsForm, type SettingsFormApi } from "@tibeb-ui/pages";
 import {
   SegmentedControl,
   Select,
@@ -7,7 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { useState } from "react";
 import { useWatch } from "react-hook-form";
 import { z } from "zod";

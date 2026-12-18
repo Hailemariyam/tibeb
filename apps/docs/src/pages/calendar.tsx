@@ -10,7 +10,7 @@ export function CalendarPage() {
       title="Calendar"
       description="A month grid for picking a day, several days or a range. It is the calendar inside DatePicker and DateRangePicker, and can be placed on a page by itself."
     >
-      <ImportSection code={`import { Calendar } from "@tibeb/forms";`} />
+      <ImportSection code={`import { Calendar } from "@tibeb-ui/forms";`} />
       <Section
         title="Single day"
         description="The footer is announced as the selection changes. Here it shows the same day in the Ethiopian calendar with formatDate."

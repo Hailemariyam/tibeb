@@ -10,7 +10,7 @@ export function LineChartPage() {
       title="Line chart"
       description="Trends over time for one or several series. Name lines at their ends when the ends sit apart, and mark targets with a reference line."
     >
-      <ImportSection code={`import { LineChart, type ChartConfig } from "@tibeb/charts";`} />
+      <ImportSection code={`import { LineChart, type ChartConfig } from "@tibeb-ui/charts";`} />
       <Section
         title="Revenue against a target"
         description="Hover or focus the chart and use the arrow keys: the tooltip lists every series at that month. Switch to the table view for every value."

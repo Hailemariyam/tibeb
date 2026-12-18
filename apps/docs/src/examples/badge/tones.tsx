@@ -1,4 +1,4 @@
-import { Badge } from "@tibeb/ui";
+import { Badge } from "@tibeb-ui/ui";
 
 export default function BadgeTones() {
   return (

@@ -7,7 +7,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@tibeb/navigation";
+} from "@tibeb-ui/navigation";
 import {
   Building2,
   Car,

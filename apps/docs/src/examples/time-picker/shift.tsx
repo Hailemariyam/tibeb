@@ -1,5 +1,5 @@
-import { TimePicker } from "@tibeb/forms";
-import { Field, FieldLabel } from "@tibeb/ui";
+import { TimePicker } from "@tibeb-ui/forms";
+import { Field, FieldLabel } from "@tibeb-ui/ui";
 
 export default function TimePickerShift() {
   return (

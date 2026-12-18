@@ -23,7 +23,7 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { useSound } from "@tibeb/sound";
+import { useSound } from "@tibeb-ui/sound";
 import {
   Badge,
   DropdownMenu,
@@ -33,8 +33,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   IconButton,
-} from "@tibeb/ui";
-import { cn, formatNumber } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn, formatNumber } from "@tibeb-ui/utils";
 import { ArrowDown, ArrowRightLeft, ArrowUp, GripVertical } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { columnItems, moveKanbanItem, type KanbanItemBase } from "./move.js";

@@ -3,7 +3,7 @@ import {
   DashboardProvider,
   DashboardSearch,
   type DashboardCommand,
-} from "@tibeb/dashboard";
+} from "@tibeb-ui/dashboard";
 import { Download, Send, UserPlus } from "lucide-react";
 import { useState } from "react";
 

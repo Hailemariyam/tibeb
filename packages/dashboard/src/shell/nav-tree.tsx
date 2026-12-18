@@ -1,8 +1,8 @@
 "use client";
 
-import { Popover, PopoverContent, PopoverTrigger } from "@tibeb/overlays";
-import { Tooltip, TooltipContent, TooltipTrigger, useDirection } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Popover, PopoverContent, PopoverTrigger } from "@tibeb-ui/overlays";
+import { Tooltip, TooltipContent, TooltipTrigger, useDirection } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ChevronRight } from "lucide-react";
 import { Collapsible } from "radix-ui";
 import { useId, useState, type MouseEvent } from "react";

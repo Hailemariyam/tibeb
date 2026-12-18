@@ -1,6 +1,6 @@
-import { useCopyToClipboard } from "@tibeb/hooks";
-import { Button } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useCopyToClipboard } from "@tibeb-ui/hooks";
+import { Button } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Check, Copy } from "lucide-react";
 
 export interface CodeBlockProps {

@@ -9,7 +9,7 @@ export function SliderPage() {
       title="Slider"
       description="Selects a value or a range within limits by dragging or with the keyboard."
     >
-      <ImportSection code={`import { Slider } from "@tibeb/ui";`} />
+      <ImportSection code={`import { Slider } from "@tibeb-ui/ui";`} />
       <Section
         title="Value and range"
         description="Values are arrays: one number for a single thumb, two for a range. Show the current value as text."

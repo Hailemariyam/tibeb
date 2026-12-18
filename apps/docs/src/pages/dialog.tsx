@@ -20,7 +20,7 @@ export function DialogPage() {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@tibeb/ui";`}
+} from "@tibeb-ui/ui";`}
       />
       <Section title="Confirmation">
         <Example name="dialog/confirm" />

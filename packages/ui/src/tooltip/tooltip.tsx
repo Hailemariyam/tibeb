@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { createContext, use, type ComponentProps } from "react";
 import { usePortalContainer } from "../internal/portal-container.js";

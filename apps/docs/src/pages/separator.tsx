@@ -9,7 +9,7 @@ export function SeparatorPage() {
       title="Separator"
       description="A thin horizontal or vertical divider, also used as a divider between groups of content."
     >
-      <ImportSection code={`import { Separator } from "@tibeb/ui";`} />
+      <ImportSection code={`import { Separator } from "@tibeb-ui/ui";`} />
       <Section title="Example">
         <Example name="separator/basic" />
       </Section>

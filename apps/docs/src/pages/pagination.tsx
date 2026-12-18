@@ -10,7 +10,9 @@ export function PaginationPage() {
       title="Pagination"
       description="Moves through pages of results. The control keeps the same width as the page changes, so buttons do not shift under the pointer."
     >
-      <ImportSection code={`import { Pagination, getPaginationItems } from "@tibeb/navigation";`} />
+      <ImportSection
+        code={`import { Pagination, getPaginationItems } from "@tibeb-ui/navigation";`}
+      />
       <Section title="Controlled">
         <Example name="pagination/basic" />
       </Section>

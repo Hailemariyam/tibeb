@@ -1,5 +1,5 @@
-import { useSound, type SoundName } from "@tibeb/sound";
-import { Button } from "@tibeb/ui";
+import { useSound, type SoundName } from "@tibeb-ui/sound";
+import { Button } from "@tibeb-ui/ui";
 import { Play } from "lucide-react";
 
 const groups: { title: string; sounds: { name: SoundName; use: string }[] }[] = [

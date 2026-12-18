@@ -1,7 +1,7 @@
 "use client";
 
-import { useOverlayState, usePortalContainer } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useOverlayState, usePortalContainer } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { Dialog as DialogPrimitive } from "radix-ui";

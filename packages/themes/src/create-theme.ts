@@ -11,7 +11,7 @@ import type {
   ThemeMode,
   ThemeModeTokens,
   ThemeTypography,
-} from "@tibeb/core";
+} from "@tibeb-ui/core";
 import { ensureContrast, readableForeground } from "./color.js";
 import { MONO_FALLBACK, SANS_FALLBACK, fontStack } from "./fonts.js";
 import { isThemePresetName, themePresets, type ThemePresetName } from "./presets.js";

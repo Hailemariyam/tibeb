@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, Heading, Skeleton, type HeadingLevel } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Button, Heading, Skeleton, type HeadingLevel } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { CircleAlert, Inbox, RotateCw } from "lucide-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 

@@ -1,10 +1,16 @@
 "use client";
 
-import { toast } from "@tibeb/feedback";
-import { Form, FormErrorSummary, FormSubmit, useZodForm, type ZodFormSchema } from "@tibeb/forms";
-import { ConfirmDialog } from "@tibeb/overlays";
-import { Button, Field, FieldDescription, FieldLabel } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { toast } from "@tibeb-ui/feedback";
+import {
+  Form,
+  FormErrorSummary,
+  FormSubmit,
+  useZodForm,
+  type ZodFormSchema,
+} from "@tibeb-ui/forms";
+import { ConfirmDialog } from "@tibeb-ui/overlays";
+import { Button, Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useEffect, useId, useRef, type ComponentProps, type ReactNode } from "react";
 import type { DefaultValues, UseFormReturn } from "react-hook-form";
 import type { z } from "zod";

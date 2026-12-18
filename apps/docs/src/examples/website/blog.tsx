@@ -1,6 +1,6 @@
-import { NewsletterForm } from "@tibeb/blocks";
-import { BlogPage } from "@tibeb/pages";
-import { LinkProvider } from "@tibeb/ui";
+import { NewsletterForm } from "@tibeb-ui/blocks";
+import { BlogPage } from "@tibeb-ui/pages";
+import { LinkProvider } from "@tibeb-ui/ui";
 import { categories, featuredPost, posts, PreviewLink, wait } from "./kuraz-content";
 
 export default function BlogExample() {

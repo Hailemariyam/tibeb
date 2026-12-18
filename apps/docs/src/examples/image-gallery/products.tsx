@@ -1,4 +1,4 @@
-import { ImageGallery, type GalleryImage } from "@tibeb/data-display";
+import { ImageGallery, type GalleryImage } from "@tibeb-ui/data-display";
 
 // Paths are relative to the page, so the gallery works wherever the docs are hosted.
 const products: GalleryImage[] = [

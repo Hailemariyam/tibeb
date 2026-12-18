@@ -1,5 +1,5 @@
-import { DonutChart, PieChart, type ChartConfig } from "@tibeb/charts";
-import { formatCurrency } from "@tibeb/utils";
+import { DonutChart, PieChart, type ChartConfig } from "@tibeb-ui/charts";
+import { formatCurrency } from "@tibeb-ui/utils";
 
 const payments = [
   { channel: "telebirr", amount: 6_210_000 },

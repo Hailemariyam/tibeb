@@ -1,7 +1,7 @@
 "use client";
 
-import { Popover, PopoverContent, PopoverTrigger } from "@tibeb/overlays";
-import { cn } from "@tibeb/utils";
+import { Popover, PopoverContent, PopoverTrigger } from "@tibeb-ui/overlays";
+import { cn } from "@tibeb-ui/utils";
 import { ChevronDown } from "lucide-react";
 import { useState, type MouseEvent } from "react";
 import { itemHref, topLevelItems } from "../config/navigation.js";

@@ -1,4 +1,4 @@
 {
-  "extends": "@tibeb/tsconfig/vite-app.json",
+  "extends": "@tibeb-ui/tsconfig/vite-app.json",
   "include": ["src"]
 }

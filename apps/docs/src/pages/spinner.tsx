@@ -11,7 +11,7 @@ export function SpinnerPage() {
       description="An indeterminate loading indicator that inherits the current text color."
     >
       <Section title="Import">
-        <CodeBlock label="Import" code={`import { Spinner } from "@tibeb/ui";`} />
+        <CodeBlock label="Import" code={`import { Spinner } from "@tibeb-ui/ui";`} />
       </Section>
       <Section title="Sizes">
         <Example name="spinner/sizes" />

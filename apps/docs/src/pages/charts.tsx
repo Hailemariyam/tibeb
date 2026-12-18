@@ -17,10 +17,10 @@ export function ChartsPage() {
       description="Line, area, bar, composed and donut charts on Recharts, with one look and one set of accessibility rules. Every chart has a title, a legend when it shows two or more series, a tooltip from pointer or keyboard, and a table view."
     >
       <ImportSection
-        code={`import { LineChart, BarChart, AreaChart, ComposedChart, DonutChart, type ChartConfig } from "@tibeb/charts";
+        code={`import { LineChart, BarChart, AreaChart, ComposedChart, DonutChart, type ChartConfig } from "@tibeb-ui/charts";
 
-/* In your CSS, after @tibeb/ui/styles.css: */
-@import "@tibeb/charts/styles.css";`}
+/* In your CSS, after @tibeb-ui/ui/styles.css: */
+@import "@tibeb-ui/charts/styles.css";`}
       />
       <Section
         title="Chart colors"
@@ -61,7 +61,7 @@ export function ChartsPage() {
             {
               name: "StatCard",
               type: "One number",
-              description: "From @tibeb/data-display. A one-bar chart is a stat card.",
+              description: "From @tibeb-ui/data-display. A one-bar chart is a stat card.",
             },
           ]}
         />

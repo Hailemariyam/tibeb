@@ -1,19 +1,19 @@
 @import "tailwindcss";
-@import "@tibeb/themes/tailwind.css";
-@import "@tibeb/ui/styles.css";
-@import "@tibeb/navigation/styles.css";
-@import "@tibeb/feedback/styles.css";
-@import "@tibeb/overlays/styles.css";
-@import "@tibeb/forms/styles.css";
-@import "@tibeb/tables/styles.css";
-@import "@tibeb/charts/styles.css";
-@import "@tibeb/data-display/styles.css";
-@import "@tibeb/editor/styles.css";
-@import "@tibeb/dashboard/styles.css";
-@import "@tibeb/blocks/styles.css";
-@import "@tibeb/layouts/styles.css";
-@import "@tibeb/pages/styles.css";
-@import "@tibeb/template-admin/styles.css";
+@import "@tibeb-ui/themes/tailwind.css";
+@import "@tibeb-ui/ui/styles.css";
+@import "@tibeb-ui/navigation/styles.css";
+@import "@tibeb-ui/feedback/styles.css";
+@import "@tibeb-ui/overlays/styles.css";
+@import "@tibeb-ui/forms/styles.css";
+@import "@tibeb-ui/tables/styles.css";
+@import "@tibeb-ui/charts/styles.css";
+@import "@tibeb-ui/data-display/styles.css";
+@import "@tibeb-ui/editor/styles.css";
+@import "@tibeb-ui/dashboard/styles.css";
+@import "@tibeb-ui/blocks/styles.css";
+@import "@tibeb-ui/layouts/styles.css";
+@import "@tibeb-ui/pages/styles.css";
+@import "@tibeb-ui/template-admin/styles.css";
 
 @layer base {
   html {

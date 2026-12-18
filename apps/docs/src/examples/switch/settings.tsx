@@ -1,4 +1,4 @@
-import { Label, Switch } from "@tibeb/ui";
+import { Label, Switch } from "@tibeb-ui/ui";
 
 const settings = [
   {

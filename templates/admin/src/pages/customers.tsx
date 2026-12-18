@@ -1,6 +1,6 @@
-import { DashboardPage, useDashboard } from "@tibeb/dashboard";
-import { toast } from "@tibeb/feedback";
-import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb/forms";
+import { DashboardPage, useDashboard } from "@tibeb-ui/dashboard";
+import { toast } from "@tibeb-ui/feedback";
+import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
 import {
   Drawer,
   DrawerBody,
@@ -11,14 +11,14 @@ import {
   DrawerHeader,
   DrawerTitle,
   useConfirm,
-} from "@tibeb/overlays";
+} from "@tibeb-ui/overlays";
 import {
   CsvImportDialog,
   DataTable,
   createColumnHelper,
   type CsvImportField,
   type DataTableFacet,
-} from "@tibeb/tables";
+} from "@tibeb-ui/tables";
 import {
   Button,
   Card,
@@ -36,8 +36,8 @@ import {
   SelectTrigger,
   SelectValue,
   Switch,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   BellOff,
   BellRing,

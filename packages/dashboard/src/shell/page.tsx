@@ -7,9 +7,9 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@tibeb/navigation";
-import { Heading } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/navigation";
+import { Heading } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Fragment, useEffect, type ComponentProps, type ReactNode } from "react";
 import { itemHref } from "../config/navigation.js";
 import { useDashboard } from "./context.js";

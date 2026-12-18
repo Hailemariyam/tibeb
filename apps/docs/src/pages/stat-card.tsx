@@ -10,7 +10,7 @@ export function StatCardPage() {
       description="One headline number with its change and recent trend. When the story is a single figure, a stat card says it better than a chart."
     >
       <ImportSection
-        code={`import { DeltaIndicator, relativeChange, StatCard } from "@tibeb/data-display";`}
+        code={`import { DeltaIndicator, relativeChange, StatCard } from "@tibeb-ui/data-display";`}
       />
       <Section
         title="KPI row"

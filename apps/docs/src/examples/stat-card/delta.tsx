@@ -1,4 +1,4 @@
-import { DeltaIndicator, relativeChange } from "@tibeb/data-display";
+import { DeltaIndicator, relativeChange } from "@tibeb-ui/data-display";
 
 const branches = [
   { branch: "Bole", now: 1_284_000, before: 1_102_000 },

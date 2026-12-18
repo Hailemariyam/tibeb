@@ -8,7 +8,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 
 export default function SelectExample() {
   return (

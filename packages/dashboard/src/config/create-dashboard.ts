@@ -1,5 +1,5 @@
-import type { Tone } from "@tibeb/core";
-import { createTheme } from "@tibeb/themes";
+import type { Tone } from "@tibeb-ui/core";
+import { createTheme } from "@tibeb-ui/themes";
 import { isValidElement } from "react";
 import { defaultDashboardLabels, type DashboardLabels } from "./labels.js";
 import { isExternalHref, isSafeHref } from "./paths.js";

@@ -1,4 +1,4 @@
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import type { Collection } from "../data/types.js";
 
 const motif: Record<Collection, string> = {

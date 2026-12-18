@@ -1,4 +1,4 @@
-import type { ResolvedThemeMode, Theme, ThemeColorToken, ThemeShadows } from "@tibeb/core";
+import type { ResolvedThemeMode, Theme, ThemeColorToken, ThemeShadows } from "@tibeb-ui/core";
 import { formatHex } from "./color.js";
 import { toneHoverColor, toneRoles } from "./contrast.js";
 import { paletteTokens, type ThemePaletteName } from "./palettes.js";

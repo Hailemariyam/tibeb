@@ -1,4 +1,4 @@
-import { IconButton, Tooltip, TooltipContent, TooltipTrigger } from "@tibeb/ui";
+import { IconButton, Tooltip, TooltipContent, TooltipTrigger } from "@tibeb-ui/ui";
 import { Copy, Download, Printer, Trash2 } from "lucide-react";
 
 const actions = [

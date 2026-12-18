@@ -1,6 +1,6 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
+import { useControllableState } from "@tibeb-ui/hooks";
 import {
   Command,
   CommandEmpty,
@@ -13,9 +13,9 @@ import {
   PopoverContent,
   PopoverTrigger,
   type PopoverContentProps,
-} from "@tibeb/overlays";
-import { useField } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/overlays";
+import { useField } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Check, ChevronsUpDown } from "lucide-react";
 import { useState, type ReactNode, type Ref } from "react";
 import { PickerTrigger, type PickerTriggerProps } from "../internal/picker-trigger.js";

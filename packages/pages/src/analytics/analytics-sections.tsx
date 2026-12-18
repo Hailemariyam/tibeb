@@ -6,9 +6,9 @@ import {
   StatCard,
   type GoodDirection,
   type StatDelta,
-} from "@tibeb/data-display";
-import { Button, Link, Skeleton } from "@tibeb/ui";
-import { cn, formatNumber, formatPercent } from "@tibeb/utils";
+} from "@tibeb-ui/data-display";
+import { Button, Link, Skeleton } from "@tibeb-ui/ui";
+import { cn, formatNumber, formatPercent } from "@tibeb-ui/utils";
 import { CircleAlert, Info, TrendingDown, TrendingUp } from "lucide-react";
 import { useId, useState, type ComponentProps, type ReactNode } from "react";
 
@@ -26,7 +26,7 @@ export interface AnalyticsSectionProps extends Omit<ComponentProps<"section">, "
 /**
  * A titled panel for a report table, a ranked list or anything else on an analytics page. It is
  * a region named by its heading, and it responds to its own width (`@container/section`).
- * Charts from `@tibeb/charts` bring their own frame, so they sit beside it as they are.
+ * Charts from `@tibeb-ui/charts` bring their own frame, so they sit beside it as they are.
  */
 export function AnalyticsSection({
   title,

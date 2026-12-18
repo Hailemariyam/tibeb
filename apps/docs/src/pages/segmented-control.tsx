@@ -9,7 +9,7 @@ export function SegmentedControlPage() {
       title="Segmented control"
       description="A few mutually exclusive options side by side, such as a period or a view. The choice applies at once."
     >
-      <ImportSection code={`import { SegmentedControl } from "@tibeb/ui";`} />
+      <ImportSection code={`import { SegmentedControl } from "@tibeb-ui/ui";`} />
       <Section
         title="Periods and views"
         description="Short labels such as 7D need an ariaLabel with the full name. Icons sit beside a word; an icon alone needs an ariaLabel."

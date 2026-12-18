@@ -1,6 +1,6 @@
 "use client";
 
-import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerTitle } from "@tibeb/overlays";
+import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerTitle } from "@tibeb-ui/overlays";
 import type { ReactNode } from "react";
 import { BrandLogo } from "./brand.js";
 import { useDashboard } from "./context.js";

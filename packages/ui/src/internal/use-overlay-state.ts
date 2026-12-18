@@ -1,7 +1,7 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { useSound, type SoundName } from "@tibeb/sound";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { useSound, type SoundName } from "@tibeb-ui/sound";
 import { useEffect, useRef } from "react";
 
 export interface OverlayStateOptions {

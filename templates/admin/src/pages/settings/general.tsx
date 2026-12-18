@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb/forms";
-import { useConfirm } from "@tibeb/overlays";
+import { toast } from "@tibeb-ui/feedback";
+import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
+import { useConfirm } from "@tibeb-ui/overlays";
 import {
   Button,
   Dialog,
@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { CirclePause, CirclePlay, Store, TriangleAlert } from "lucide-react";
 import { useId, useState } from "react";
 import { z } from "zod";

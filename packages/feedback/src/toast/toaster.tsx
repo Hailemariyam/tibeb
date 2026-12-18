@@ -1,8 +1,8 @@
 "use client";
 
-import { useSound, type SoundName } from "@tibeb/sound";
-import { Button, Spinner } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useSound, type SoundName } from "@tibeb-ui/sound";
+import { Button, Spinner } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { cva } from "class-variance-authority";
 import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 import { Toast as ToastPrimitive } from "radix-ui";

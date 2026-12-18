@@ -1,6 +1,6 @@
 "use client";
 
-import { Button, type ButtonProps } from "@tibeb/ui";
+import { Button, type ButtonProps } from "@tibeb-ui/ui";
 import { useFormState } from "react-hook-form";
 
 export type FormSubmitProps = Omit<ButtonProps, "type" | "loading" | "asChild">;

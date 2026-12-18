@@ -1,4 +1,4 @@
-import { Button } from "@tibeb/ui";
+import { Button } from "@tibeb-ui/ui";
 import { ArrowRight, Download, Plus } from "lucide-react";
 
 export default function ButtonWithIcons() {

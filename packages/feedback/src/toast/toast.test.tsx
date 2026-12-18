@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { SoundProvider } from "@tibeb/sound";
+import { SoundProvider } from "@tibeb-ui/sound";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { toast, toastStore } from "./toast-store.js";
 import { Toaster } from "./toaster.js";

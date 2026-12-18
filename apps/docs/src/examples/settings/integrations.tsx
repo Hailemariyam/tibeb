@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { IntegrationList, type Integration } from "@tibeb/pages";
+import { toast } from "@tibeb-ui/feedback";
+import { IntegrationList, type Integration } from "@tibeb-ui/pages";
 import {
   BookOpenCheck,
   Calculator,

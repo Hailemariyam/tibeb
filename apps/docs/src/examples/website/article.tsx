@@ -1,5 +1,5 @@
-import { ArticlePage } from "@tibeb/pages";
-import { Link, LinkProvider } from "@tibeb/ui";
+import { ArticlePage } from "@tibeb-ui/pages";
+import { Link, LinkProvider } from "@tibeb-ui/ui";
 import { categories, Cover, posts, PreviewLink } from "./kuraz-content";
 
 export default function ArticleExample() {

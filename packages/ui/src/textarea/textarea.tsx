@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import { cva } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { useFieldControlProps } from "../field/field.js";

@@ -1,4 +1,4 @@
-import { Spinner } from "@tibeb/ui";
+import { Spinner } from "@tibeb-ui/ui";
 
 export default function SpinnerInline() {
   return (

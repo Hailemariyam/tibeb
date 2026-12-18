@@ -4,9 +4,9 @@
  * Maps the --tb-* design tokens to Tailwind utilities. Import it after Tailwind:
  *
  *   @import "tailwindcss";
- *   @import "@tibeb/themes/tailwind.css";
+ *   @import "@tibeb-ui/themes/tailwind.css";
  *
- * Token values come from <ThemeProvider> (runtime) or @tibeb/themes/tokens.css (static).
+ * Token values come from <ThemeProvider> (runtime) or @tibeb-ui/themes/tokens.css (static).
  * Utilities reference the variables, so switching theme or mode needs no rebuild.
  */
 

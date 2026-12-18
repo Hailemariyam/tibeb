@@ -1,8 +1,8 @@
 "use client";
 
-import { useSound } from "@tibeb/sound";
-import { menuItemClasses, popoverSurface, usePortalContainer } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useSound } from "@tibeb-ui/sound";
+import { menuItemClasses, popoverSurface, usePortalContainer } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Check, ChevronRight, Circle } from "lucide-react";
 import { ContextMenu as MenuPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";

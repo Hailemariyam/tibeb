@@ -1,9 +1,9 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { useSound } from "@tibeb/sound";
-import { buttonVariants } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { useSound } from "@tibeb-ui/sound";
+import { buttonVariants } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ChevronLeft, ChevronRight, Ellipsis } from "lucide-react";
 import type { ComponentProps, MouseEvent, ReactNode } from "react";
 import { getPaginationItems } from "./get-pagination-items.js";

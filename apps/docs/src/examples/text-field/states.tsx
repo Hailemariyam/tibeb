@@ -1,4 +1,4 @@
-import { Input, Label } from "@tibeb/ui";
+import { Input, Label } from "@tibeb-ui/ui";
 
 export default function InputStates() {
   return (

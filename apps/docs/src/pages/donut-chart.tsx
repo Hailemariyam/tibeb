@@ -11,7 +11,7 @@ export function DonutChartPage() {
       description="One whole split into a few parts, read at a glance. The legend lists each part's share; the donut prints the total in the middle."
     >
       <ImportSection
-        code={`import { DonutChart, PieChart, type ChartConfig } from "@tibeb/charts";`}
+        code={`import { DonutChart, PieChart, type ChartConfig } from "@tibeb-ui/charts";`}
       />
       <Section
         title="Collections by channel"

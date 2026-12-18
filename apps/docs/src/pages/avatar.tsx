@@ -11,7 +11,7 @@ export function AvatarPage() {
       description="A picture of a person or organization with a fallback for loading and missing images."
     >
       <ImportSection
-        code={`import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, getInitials } from "@tibeb/ui";`}
+        code={`import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, getInitials } from "@tibeb-ui/ui";`}
       />
       <Section
         title="Sizes and fallbacks"

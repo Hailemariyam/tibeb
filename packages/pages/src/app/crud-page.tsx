@@ -1,7 +1,13 @@
 "use client";
 
-import { EmptyState, toast } from "@tibeb/feedback";
-import { Form, FormErrorSummary, FormSubmit, useZodForm, type ZodFormSchema } from "@tibeb/forms";
+import { EmptyState, toast } from "@tibeb-ui/feedback";
+import {
+  Form,
+  FormErrorSummary,
+  FormSubmit,
+  useZodForm,
+  type ZodFormSchema,
+} from "@tibeb-ui/forms";
 import {
   ConfirmDialog,
   Drawer,
@@ -12,7 +18,7 @@ import {
   DrawerFooter,
   DrawerHeader,
   DrawerTitle,
-} from "@tibeb/overlays";
+} from "@tibeb-ui/overlays";
 import {
   DataTable,
   type ColumnDef,
@@ -24,7 +30,7 @@ import {
   type DataTableView,
   type Row,
   type SortingState,
-} from "@tibeb/tables";
+} from "@tibeb-ui/tables";
 import {
   Button,
   DropdownMenu,
@@ -33,7 +39,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   IconButton,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { Ellipsis, Inbox, Pencil, Plus, Trash2 } from "lucide-react";
 import { createContext, use, useMemo, useRef, useState, type ReactNode } from "react";
 import type { DefaultValues, UseFormReturn } from "react-hook-form";
@@ -349,7 +355,7 @@ interface RemovalState<TData> {
  * states from your data. Saving and loading stay in your app: each change is an async callback,
  * and throwing an Error shows its message in the form or the dialog.
  *
- * Confirmations are toasts, so render a `Toaster` from @tibeb/feedback once in your app.
+ * Confirmations are toasts, so render a `Toaster` from @tibeb-ui/feedback once in your app.
  */
 export function CrudPage<TData, TSchema extends ZodFormSchema = ZodFormSchema>({
   title,

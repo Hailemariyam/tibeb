@@ -1,6 +1,6 @@
-import type { ResolvedThemeMode, ThemeColorToken } from "@tibeb/core";
-import { checkThemeContrast, colorTokens, colorVar, useTheme } from "@tibeb/themes";
-import { Badge } from "@tibeb/ui";
+import type { ResolvedThemeMode, ThemeColorToken } from "@tibeb-ui/core";
+import { checkThemeContrast, colorTokens, colorVar, useTheme } from "@tibeb-ui/themes";
+import { Badge } from "@tibeb-ui/ui";
 import { InlineCode } from "../components/code-block.js";
 import { DocPage, Prose, Section } from "../components/doc-page.js";
 import { ScrollRegion } from "../components/scroll-region.js";

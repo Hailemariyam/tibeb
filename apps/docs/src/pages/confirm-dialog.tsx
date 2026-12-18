@@ -11,7 +11,7 @@ export function ConfirmDialogPage() {
       description="Asks the user to confirm before an action, especially one that cannot be undone. Handles async work: a busy button, no dismissing mid-request, and errors shown in place."
     >
       <ImportSection
-        code={`import { ConfirmDialog, ConfirmProvider, useConfirm } from "@tibeb/overlays";`}
+        code={`import { ConfirmDialog, ConfirmProvider, useConfirm } from "@tibeb-ui/overlays";`}
       />
       <Section
         title="Async action"

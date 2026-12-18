@@ -1,10 +1,10 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { Stepper, type StepperStatusLabels } from "@tibeb/navigation";
-import { useSound } from "@tibeb/sound";
-import { Button } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { Stepper, type StepperStatusLabels } from "@tibeb-ui/navigation";
+import { useSound } from "@tibeb-ui/sound";
+import { Button } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useEffect, useId, useRef, type FormEvent, type ReactNode } from "react";
 import {
   FormProvider,

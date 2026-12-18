@@ -1,5 +1,5 @@
-import { VirtualizedList } from "@tibeb/data-display";
-import { Avatar, AvatarFallback } from "@tibeb/ui";
+import { VirtualizedList } from "@tibeb-ui/data-display";
+import { Avatar, AvatarFallback } from "@tibeb-ui/ui";
 import { useCallback, useState } from "react";
 
 interface Customer {

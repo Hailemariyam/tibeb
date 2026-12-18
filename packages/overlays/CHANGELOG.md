@@ -1,4 +1,4 @@
-# @tibeb/overlays
+# @tibeb-ui/overlays
 
 ## 0.2.0
 
@@ -7,58 +7,58 @@
 - 4a562fd: Phase 3, final slice: the Ethiopian calendar, time picker, context menu, data tables, charts,
   kanban board and timeline.
 
-  - `@tibeb/forms`: `Calendar`, `DatePicker` and `DateRangePicker` take `calendar="ethiopic"` for
+  - `@tibeb-ui/forms`: `Calendar`, `DatePicker` and `DateRangePicker` take `calendar="ethiopic"` for
     an Ethiopian calendar grid (Amharic months, Geʽez or Latin digits, Amharic day labels); the
     value is still a `Date`. Month names follow CLDR, matching `formatDate`. New `TimePicker` with
     typed times ("930", "2:15 pm") and the `parseTime`, `formatTime`, `timeToMinutes` and
     `minutesToTime` helpers. `Combobox` takes an `icon`. Adds the `@daypicker/ethiopic` dependency.
-  - `@tibeb/overlays`: `ContextMenu` and its parts, with menu sounds.
-  - New `@tibeb/tables`: `DataTable` on TanStack Table 8 with sorting, global search, facet filters
+  - `@tibeb-ui/overlays`: `ContextMenu` and its parts, with menu sounds.
+  - New `@tibeb-ui/tables`: `DataTable` on TanStack Table 8 with sorting, global search, facet filters
     with counts, pagination, column visibility, row selection and bulk actions; sorting and
     result counts are announced.
-  - New `@tibeb/charts`: `LineChart`, `AreaChart`, `BarChart`, `ComposedChart`, `DonutChart` and
+  - New `@tibeb-ui/charts`: `LineChart`, `AreaChart`, `BarChart`, `ComposedChart`, `DonutChart` and
     `PieChart` on Recharts 3. Colours come from a validated categorical palette
     (`--tb-chart-1` … `--tb-chart-8`, with separate dark steps) and follow each series, not its
     rank. Every chart has a legend for two or more series, a keyboard tooltip, round axis ticks and
-    a table view. Import `@tibeb/charts/styles.css`.
-  - New `@tibeb/data-display`: `KanbanBoard` on dnd-kit with pointer, keyboard and menu moves and
+    a table view. Import `@tibeb-ui/charts/styles.css`.
+  - New `@tibeb-ui/data-display`: `KanbanBoard` on dnd-kit with pointer, keyboard and menu moves and
     screen reader announcements; `Timeline` for activity feeds and progress; `StatCard`.
 
 - 4a562fd: Phase 3, first slice: overlays, forms, stepper and interface sounds.
 
-  - `@tibeb/ui` adds `Field` (with `FieldLabel`, `FieldDescription`, `FieldError`,
+  - `@tibeb-ui/ui` adds `Field` (with `FieldLabel`, `FieldDescription`, `FieldError`,
     `FieldControl`); Input, Textarea, Checkbox, Switch, RadioGroup, Slider and Select pick up its
     wiring. Also `SoundToggle` and `useOverlayState`. Button gains a `sound` prop.
-  - New `@tibeb/overlays`: Popover, Drawer, ConfirmDialog / `useConfirm()`, and a cmdk-based
+  - New `@tibeb-ui/overlays`: Popover, Drawer, ConfirmDialog / `useConfirm()`, and a cmdk-based
     Command palette with `CommandDialog`. Dialogs without a trigger return focus to where it was.
-  - New `@tibeb/forms`: `Form`, `FormField`, `FormErrorSummary`, `FormSubmit`, `useZodForm` and
+  - New `@tibeb-ui/forms`: `Form`, `FormField`, `FormErrorSummary`, `FormSubmit`, `useZodForm` and
     `MultiStepForm`, built on React Hook Form and Zod (peer dependencies).
-  - `@tibeb/navigation` adds Stepper.
-  - `@tibeb/hooks` adds `useKeyboardShortcut` and `formatShortcut`.
-  - `@tibeb/themes` adds `bg-<tone>-hover` (computed per theme so hovering never lowers text
+  - `@tibeb-ui/navigation` adds Stepper.
+  - `@tibeb-ui/hooks` adds `useKeyboardShortcut` and `formatShortcut`.
+  - `@tibeb-ui/themes` adds `bg-<tone>-hover` (computed per theme so hovering never lowers text
     contrast) and `bg-<tone>-soft-hover`, both covered by `checkThemeContrast`. Buttons use them.
-  - New `@tibeb/sound`: opt-in synthesized sounds. Inside a `SoundProvider`, buttons tap,
+  - New `@tibeb-ui/sound`: opt-in synthesized sounds. Inside a `SoundProvider`, buttons tap,
     toggles tick, overlays open and close, toasts chime by tone, confirmations and failed submits
     sound their outcome. Users can mute with `SoundToggle`; the choice persists.
-  - `@tibeb/feedback`: toasts accept a `sound` option.
+  - `@tibeb-ui/feedback`: toasts accept a `sound` option.
 
 - 4a562fd: Phase 3, second slice: date pickers and advanced inputs.
 
-  - `@tibeb/forms` adds `Calendar`, `DatePicker` and `DateRangePicker` (with presets) on React
+  - `@tibeb-ui/forms` adds `Calendar`, `DatePicker` and `DateRangePicker` (with presets) on React
     DayPicker; `Combobox` with server search; `MultiSelect`; `OTPInput` on input-otp; and
     `FileUploader` with type, size and count checks and per-file progress and errors. All join
     `Field` and `FormField`, play interface sounds, and submit with native forms through `name`.
-    `@tibeb/forms` now depends on `@tibeb/overlays`; import its styles too.
+    `@tibeb-ui/forms` now depends on `@tibeb-ui/overlays`; import its styles too.
   - Day buttons are named with the number they show ("December 1, 2026", not "1st"), so speech
     users can say what they see (WCAG 2.5.3).
-  - `@tibeb/overlays`: `Popover` takes `openSound` and `closeSound`, and `CommandItem` takes
+  - `@tibeb-ui/overlays`: `Popover` takes `openSound` and `closeSound`, and `CommandItem` takes
     `sound`; `false` silences them.
-  - `@tibeb/ui`: `useOverlayState` accepts `false` for either sound.
-  - `@tibeb/utils` adds `formatFileSize`.
+  - `@tibeb-ui/ui`: `useOverlayState` accepts `false` for either sound.
+  - `@tibeb-ui/utils` adds `formatFileSize`.
 
 - 4a562fd: Phase 5, the dashboard engine: one configuration becomes a complete application shell.
 
-  - `@tibeb/dashboard` (new):
+  - `@tibeb-ui/dashboard` (new):
     - `createDashboard` validates and resolves a configuration: brand, layout, navigation groups
       and items (icons by component or name, badges, nesting, hidden and external items), header
       tools, appearance (built into a theme), widgets, footer and translatable labels.
@@ -79,14 +79,14 @@
       `WidgetCustomizer` and `useWidgetLayout`, with layouts saved in localStorage or controlled.
     - Navigation helpers: `filterNavigation`, `findActiveTrail`, `flattenNavigation`, `itemHref`,
       `matchHref`, `normalizePath`, `isSafeHref` and `isExternalHref`.
-  - `@tibeb/themes`: `useOptionalTheme` returns the theme context, or null outside a
+  - `@tibeb-ui/themes`: `useOptionalTheme` returns the theme context, or null outside a
     `ThemeProvider`.
-  - `@tibeb/overlays`: `CommandDialog` accepts a `container` for its portal, so a scoped theme
+  - `@tibeb-ui/overlays`: `CommandDialog` accepts a `container` for its portal, so a scoped theme
     reaches the palette.
 
 - 4a562fd: Application pages for managing records, and a card grid for data tables.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `CrudPage`: a list of records with search, filters, sorting, paging, export and an
       optional card grid. Records are created and edited in a drawer form (`form` with a Zod
       schema), and deleted after confirmation, one at a time or in bulk. It has empty, loading
@@ -100,19 +100,19 @@
       `AttachmentList` (upload, open, and remove after confirmation).
     - `AppPage` and `AppPageHeader`: the frame and header (breadcrumbs, title, status,
       actions) for application pages.
-    - The package now depends on `@tibeb/tables`, `@tibeb/overlays` and `@tibeb/data-display`.
+    - The package now depends on `@tibeb-ui/tables`, `@tibeb-ui/overlays` and `@tibeb-ui/data-display`.
       Import their `styles.css` too.
-  - `@tibeb/tables`: DataTable grid view. With `renderCard` it shows a Table/Grid switch
+  - `@tibeb-ui/tables`: DataTable grid view. With `renderCard` it shows a Table/Grid switch
     (`view`, `defaultView`, `onViewChange`), and in grid view a Sort menu and a labelled
     select-all box. Search, filters, selection, paging and export work in both views. The
     table now fills its container's width, and the rows-per-page menu always offers the current
     page size.
-  - `@tibeb/overlays`: `ConfirmDialog` takes `onCloseAutoFocus`, to place focus when the element
+  - `@tibeb-ui/overlays`: `ConfirmDialog` takes `onCloseAutoFocus`, to place focus when the element
     that opened it is gone.
 
 - 4a562fd: Settings pages.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `SettingsPage`: settings in sections, as a list beside the content on wide screens and a
       scrolling row on narrow ones. Sections are routes (`href`) or state (`onSectionChange`).
     - `SettingsForm`: a card that is a form, with a Zod schema, Save and Discard, "Unsaved
@@ -125,16 +125,16 @@
     - `ThemeOptionPicker`, `IntegrationList` (search, categories, connect, settings and
       disconnect), billing blocks (`PlanCard`, `UsageList`, `PaymentMethodCard`,
       `InvoiceHistory`) and `AvatarUpload` (type and size checks, preview, remove).
-  - `@tibeb/overlays`: `ConfirmDialog` takes `confirmText`, text people type before confirming;
+  - `@tibeb-ui/overlays`: `ConfirmDialog` takes `confirmText`, text people type before confirming;
     Enter in the box confirms once it matches.
-  - `@tibeb/ui`: a `Field` in a taller grid row keeps its label and control together at the top.
+  - `@tibeb-ui/ui`: a `Field` in a taller grid row keeps its label and control together at the top.
 
 ### Patch Changes
 
 - 4a562fd: Advanced data tables, a dashboard side panel and themed overlays everywhere, for the new admin
   template (`templates/admin`, Aksum Atelier).
 
-  - `@tibeb/tables`:
+  - `@tibeb-ui/tables`:
     - `DataTable` server mode: `server={{ rowCount, onQueryChange }}` turns paging, sorting,
       search (debounced) and filters into one query; facet options accept server `count`s; a
       server table keeps its rows dimmed under a progress bar while the next page loads.
@@ -149,7 +149,7 @@
     - New `CsvImportDialog`: upload or drop a file, match columns (automatic by heading or alias),
       review problems by line, import the valid rows. Also `parseCsv`, `toCsv`, `csvCell`,
       `downloadFile` and `ColumnManagerDialog`.
-  - `@tibeb/dashboard`:
+  - `@tibeb-ui/dashboard`:
     - `DashboardShell` `aside`, `asideTitle` and `defaultAsideOpen`: a side panel beside the page
       on wide screens (toggled from the header and remembered with `layout.storageKey`) and in a
       drawer on narrow ones. Parts exported for custom layouts: `useDashboardAside`,
@@ -163,10 +163,10 @@
       (a form on a settings page no longer resets when the layout changes).
     - `DashboardPage` lays its sections in one flexible column, so wide content scrolls inside its
       own box instead of widening the page.
-  - `@tibeb/ui`: `PortalContainerProvider` and `usePortalContainer`. Dialog, DropdownMenu,
+  - `@tibeb-ui/ui`: `PortalContainerProvider` and `usePortalContainer`. Dialog, DropdownMenu,
     Select and Tooltip render into the provided container unless given their own `container`.
-  - `@tibeb/overlays`: Popover, Drawer, ContextMenu and AlertDialog follow `PortalContainerProvider`.
-  - `@tibeb/charts`: line series take `dashed: true`, for a comparison such as the previous period
+  - `@tibeb-ui/overlays`: Popover, Drawer, ContextMenu and AlertDialog follow `PortalContainerProvider`.
+  - `@tibeb-ui/charts`: line series take `dashed: true`, for a comparison such as the previous period
     or a target; their legend and tooltip keys are dashed too, so they aren't told apart by color
     alone. `seriesShape` and the `SeriesShape` type are exported for custom legends.
 
@@ -180,8 +180,8 @@
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
-  - @tibeb/ui@0.2.0
-  - @tibeb/hooks@0.2.0
-  - @tibeb/sound@0.2.0
-  - @tibeb/utils@0.2.0
-  - @tibeb/core@0.2.0
+  - @tibeb-ui/ui@0.2.0
+  - @tibeb-ui/hooks@0.2.0
+  - @tibeb-ui/sound@0.2.0
+  - @tibeb-ui/utils@0.2.0
+  - @tibeb-ui/core@0.2.0

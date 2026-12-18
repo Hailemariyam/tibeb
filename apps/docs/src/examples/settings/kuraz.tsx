@@ -1,5 +1,5 @@
-import { SettingsPage, type SettingsSectionLink } from "@tibeb/pages";
-import { Link, LinkProvider } from "@tibeb/ui";
+import { SettingsPage, type SettingsSectionLink } from "@tibeb-ui/pages";
+import { Link, LinkProvider } from "@tibeb-ui/ui";
 import {
   BellRing,
   Building2,

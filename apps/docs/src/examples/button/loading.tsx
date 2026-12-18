@@ -1,4 +1,4 @@
-import { Button } from "@tibeb/ui";
+import { Button } from "@tibeb-ui/ui";
 import { Save } from "lucide-react";
 import { useState } from "react";
 

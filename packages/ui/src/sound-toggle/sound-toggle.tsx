@@ -1,6 +1,6 @@
 "use client";
 
-import { useSound } from "@tibeb/sound";
+import { useSound } from "@tibeb-ui/sound";
 import { Volume2, VolumeOff } from "lucide-react";
 import { IconButton, type IconButtonProps } from "../icon-button/icon-button.js";
 

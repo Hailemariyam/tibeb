@@ -1,5 +1,5 @@
 {
-  "name": "@tibeb/blocks",
+  "name": "@tibeb-ui/blocks",
   "version": "0.2.0",
   "description": "Marketing and website blocks for TIBEB: hero, features, pricing, testimonials, FAQ, calls to action, team, milestones and portfolio.",
   "license": "MIT",
@@ -18,7 +18,7 @@
   ],
   "exports": {
     ".": {
-      "@tibeb/source": "./src/index.ts",
+      "@tibeb-ui/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
@@ -40,9 +40,9 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@tibeb/hooks": "workspace:*",
-    "@tibeb/ui": "workspace:*",
-    "@tibeb/utils": "workspace:*",
+    "@tibeb-ui/hooks": "workspace:*",
+    "@tibeb-ui/ui": "workspace:*",
+    "@tibeb-ui/utils": "workspace:*",
     "lucide-react": "catalog:"
   },
   "peerDependencies": {
@@ -54,10 +54,10 @@
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@testing-library/user-event": "catalog:",
-    "@tibeb/eslint-config": "workspace:*",
-    "@tibeb/themes": "workspace:*",
-    "@tibeb/tsconfig": "workspace:*",
-    "@tibeb/vitest-config": "workspace:*",
+    "@tibeb-ui/eslint-config": "workspace:*",
+    "@tibeb-ui/themes": "workspace:*",
+    "@tibeb-ui/tsconfig": "workspace:*",
+    "@tibeb-ui/vitest-config": "workspace:*",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",

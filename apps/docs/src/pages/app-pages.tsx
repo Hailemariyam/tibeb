@@ -17,8 +17,8 @@ export function CrudDocsPage() {
       description="A page for managing records: search, filters, sorting, paging, a table or card grid, create and edit in a drawer, delete after confirmation, bulk actions and export, with empty, loading and error states."
     >
       <ImportSection
-        code={`import { CrudPage, type CrudFormConfig } from "@tibeb/pages";
-import { createColumnHelper } from "@tibeb/tables";`}
+        code={`import { CrudPage, type CrudFormConfig } from "@tibeb-ui/pages";
+import { createColumnHelper } from "@tibeb-ui/tables";`}
       />
       <Section
         title="Example"
@@ -179,7 +179,7 @@ export function DetailDocsPage() {
   DetailPage,
   DetailPanel,
   RelatedList,
-} from "@tibeb/pages";`}
+} from "@tibeb-ui/pages";`}
       />
       <Section
         title="Example"
@@ -307,7 +307,7 @@ export function AnalyticsDocsPage() {
   BreakdownList,
   createPeriod,
   type AnalyticsPeriod,
-} from "@tibeb/pages";`}
+} from "@tibeb-ui/pages";`}
       />
       <Section
         title="Example"
@@ -369,7 +369,7 @@ const { data, isFetching } = useQuery({
       </Section>
       <Section
         title="Building blocks"
-        description="MetricGrid, BreakdownList and AnalyticsSummary work outside the page, for example on a dashboard. Each responds to its own width. AnalyticsSection is the titled panel they share; put report tables in it. Charts from @tibeb/charts bring their own frame."
+        description="MetricGrid, BreakdownList and AnalyticsSummary work outside the page, for example on a dashboard. Each responds to its own width. AnalyticsSection is the titled panel they share; put report tables in it. Charts from @tibeb-ui/charts bring their own frame."
       >
         <Example name="analytics/blocks" />
       </Section>

@@ -1,9 +1,9 @@
 "use client";
 
-import { toast } from "@tibeb/feedback";
-import { ConfirmDialog } from "@tibeb/overlays";
-import { Badge, Button, Input, SegmentedControl } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { toast } from "@tibeb-ui/feedback";
+import { ConfirmDialog } from "@tibeb-ui/overlays";
+import { Badge, Button, Input, SegmentedControl } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { CircleCheck, Search } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 

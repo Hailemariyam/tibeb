@@ -21,7 +21,7 @@ export function DrawerPage() {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@tibeb/overlays";`}
+} from "@tibeb-ui/overlays";`}
       />
       <Section
         title="Filters"

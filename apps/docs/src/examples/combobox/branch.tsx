@@ -1,5 +1,5 @@
-import { Combobox, type ComboboxOption } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
+import { Combobox, type ComboboxOption } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 const branches: ComboboxOption[] = [

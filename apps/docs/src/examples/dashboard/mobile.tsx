@@ -4,8 +4,8 @@ import {
   DashboardShell,
   DashboardWidget,
   useDashboard,
-} from "@tibeb/dashboard";
-import { Badge } from "@tibeb/ui";
+} from "@tibeb-ui/dashboard";
+import { Badge } from "@tibeb-ui/ui";
 import { CalendarClock, FlaskConical, HeartPulse, Receipt, Users } from "lucide-react";
 import { useState } from "react";
 

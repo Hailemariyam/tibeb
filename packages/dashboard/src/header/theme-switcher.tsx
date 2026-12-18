@@ -1,6 +1,6 @@
 "use client";
 
-import { useOptionalTheme } from "@tibeb/themes";
+import { useOptionalTheme } from "@tibeb-ui/themes";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,8 +8,8 @@ import {
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Monitor, Moon, Palette, Sun } from "lucide-react";
 import { defaultDashboardLabels } from "../config/labels.js";
 import { useOptionalDashboard } from "../shell/context.js";

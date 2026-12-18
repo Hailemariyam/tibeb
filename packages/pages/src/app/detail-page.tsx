@@ -1,9 +1,9 @@
 "use client";
 
-import { Alert, AlertActions, AlertDescription, AlertTitle, toast } from "@tibeb/feedback";
-import { useControllableState, useCopyToClipboard } from "@tibeb/hooks";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb/navigation";
-import { ConfirmDialog } from "@tibeb/overlays";
+import { Alert, AlertActions, AlertDescription, AlertTitle, toast } from "@tibeb-ui/feedback";
+import { useControllableState, useCopyToClipboard } from "@tibeb-ui/hooks";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@tibeb-ui/navigation";
+import { ConfirmDialog } from "@tibeb-ui/overlays";
 import {
   Badge,
   Button,
@@ -14,8 +14,8 @@ import {
   DropdownMenuTrigger,
   IconButton,
   Skeleton,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Check, Copy, Ellipsis, RotateCcw, Trash2 } from "lucide-react";
 import { useId, useRef, useState, type ComponentProps, type ReactNode, type Ref } from "react";
 import { AppPage, AppPageHeader, type PageCrumb } from "./app-page.js";

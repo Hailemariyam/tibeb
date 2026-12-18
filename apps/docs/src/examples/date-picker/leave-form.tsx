@@ -1,4 +1,4 @@
-import { toast } from "@tibeb/feedback";
+import { toast } from "@tibeb-ui/feedback";
 import {
   Combobox,
   DateRangePicker,
@@ -7,8 +7,8 @@ import {
   FormSubmit,
   formatDateRange,
   useZodForm,
-} from "@tibeb/forms";
-import { Textarea } from "@tibeb/ui";
+} from "@tibeb-ui/forms";
+import { Textarea } from "@tibeb-ui/ui";
 import { differenceInCalendarDays, startOfToday } from "date-fns";
 import { z } from "zod";
 

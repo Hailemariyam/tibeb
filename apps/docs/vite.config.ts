@@ -1,5 +1,5 @@
 import tailwindcss from "@tailwindcss/vite";
-import { getThemeScript } from "@tibeb/themes";
+import { getThemeScript } from "@tibeb-ui/themes";
 import react from "@vitejs/plugin-react";
 import { defaultClientConditions, defineConfig, type Plugin } from "vite";
 
@@ -22,7 +22,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss(), tibebThemeScript()],
   resolve: {
     // Use TIBEB package sources directly for instant HMR across the monorepo.
-    conditions: ["@tibeb/source", ...defaultClientConditions],
+    conditions: ["@tibeb-ui/source", ...defaultClientConditions],
   },
   build: {
     // TinyMCE is one 1.9 MB chunk (520 KB gzipped), downloaded only when a rich text editor

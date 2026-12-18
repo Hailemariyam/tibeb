@@ -1,10 +1,15 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { Popover, PopoverContent, PopoverTrigger, type PopoverContentProps } from "@tibeb/overlays";
-import { useSound } from "@tibeb/sound";
-import { IconButton, inputVariants, useField } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+  type PopoverContentProps,
+} from "@tibeb-ui/overlays";
+import { useSound } from "@tibeb-ui/sound";
+import { IconButton, inputVariants, useField } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Check, ChevronDown, Pipette } from "lucide-react";
 import {
   useId,

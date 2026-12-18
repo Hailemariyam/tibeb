@@ -1,5 +1,5 @@
-import { PortfolioSection } from "@tibeb/blocks";
-import { LinkProvider } from "@tibeb/ui";
+import { PortfolioSection } from "@tibeb-ui/blocks";
+import { LinkProvider } from "@tibeb-ui/ui";
 import { Cover, PreviewLink } from "../website/kuraz-content";
 
 export default function PortfolioExample() {

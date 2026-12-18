@@ -10,7 +10,7 @@ export function RatingPage() {
       title="Rating"
       description="Stars for feedback and reviews. Interactive ratings are native radio buttons, so they work from the keyboard and submit with forms; read-only ratings are a single image with the value in words."
     >
-      <ImportSection code={`import { Rating } from "@tibeb/forms";`} />
+      <ImportSection code={`import { Rating } from "@tibeb-ui/forms";`} />
       <Section
         title="Feedback form"
         description="itemLabels gives each star a word, shown with showValue and read with the star. precision={0.5} allows half stars: click the left half of a star. Choose the current value again, or press Delete, to clear it."

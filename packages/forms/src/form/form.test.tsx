@@ -1,7 +1,7 @@
 import { act, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { SoundProvider } from "@tibeb/sound";
-import { Checkbox, Input } from "@tibeb/ui";
+import { SoundProvider } from "@tibeb-ui/sound";
+import { Checkbox, Input } from "@tibeb-ui/ui";
 import { describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { FormErrorSummary, collectFieldErrors, collectRootErrors } from "./form-error-summary.js";

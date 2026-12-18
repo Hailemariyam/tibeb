@@ -5,8 +5,8 @@ import {
   ThemeScope,
   useTheme,
   type ThemePresetName,
-} from "@tibeb/themes";
-import { Badge, Button } from "@tibeb/ui";
+} from "@tibeb-ui/themes";
+import { Badge, Button } from "@tibeb-ui/ui";
 import { Check } from "lucide-react";
 import { useMemo } from "react";
 import { CodeBlock, InlineCode } from "../components/code-block.js";
@@ -75,7 +75,7 @@ export function ThemingPage() {
       >
         <CodeBlock
           label="Theme configuration"
-          code={`import { createTheme } from "@tibeb/themes";
+          code={`import { createTheme } from "@tibeb-ui/themes";
 
 export const myTheme = createTheme({
   preset: "modern-saas",
@@ -137,7 +137,7 @@ export const myTheme = createTheme({
       <Section title="Light, dark and system modes">
         <CodeBlock
           label="Mode switching"
-          code={`import { useTheme } from "@tibeb/themes";
+          code={`import { useTheme } from "@tibeb-ui/themes";
 
 function ModeSwitch() {
   const { mode, resolvedMode, setMode } = useTheme();
@@ -208,7 +208,7 @@ function ReadingModeMenu() {
       <Section title="Scoped themes">
         <CodeBlock
           label="ThemeScope"
-          code={`import { createTheme, ThemeScope } from "@tibeb/themes";
+          code={`import { createTheme, ThemeScope } from "@tibeb-ui/themes";
 
 const kitchenDisplay = createTheme({ preset: "dashboard" });
 

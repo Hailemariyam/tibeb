@@ -1,4 +1,4 @@
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import { Plus } from "lucide-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Section, SectionHeader, type SectionTone } from "../section/section.js";

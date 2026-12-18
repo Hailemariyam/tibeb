@@ -1,5 +1,5 @@
 {
-  "name": "@tibeb/themes",
+  "name": "@tibeb-ui/themes",
   "version": "0.2.0",
   "description": "Design tokens, theme presets, CSS variable generation and theme switching for TIBEB.",
   "license": "MIT",
@@ -18,7 +18,7 @@
   ],
   "exports": {
     ".": {
-      "@tibeb/source": "./src/index.ts",
+      "@tibeb-ui/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
@@ -41,8 +41,8 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
-    "@tibeb/core": "workspace:*",
-    "@tibeb/hooks": "workspace:*"
+    "@tibeb-ui/core": "workspace:*",
+    "@tibeb-ui/hooks": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -53,9 +53,9 @@
     "@testing-library/jest-dom": "catalog:",
     "@testing-library/react": "catalog:",
     "@testing-library/user-event": "catalog:",
-    "@tibeb/eslint-config": "workspace:*",
-    "@tibeb/tsconfig": "workspace:*",
-    "@tibeb/vitest-config": "workspace:*",
+    "@tibeb-ui/eslint-config": "workspace:*",
+    "@tibeb-ui/tsconfig": "workspace:*",
+    "@tibeb-ui/vitest-config": "workspace:*",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",

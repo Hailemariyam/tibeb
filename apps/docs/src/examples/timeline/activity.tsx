@@ -1,5 +1,5 @@
-import { Timeline, TimelineItem } from "@tibeb/data-display";
-import { Avatar, AvatarFallback } from "@tibeb/ui";
+import { Timeline, TimelineItem } from "@tibeb-ui/data-display";
+import { Avatar, AvatarFallback } from "@tibeb-ui/ui";
 import { CheckCircle2, FileText, Send } from "lucide-react";
 import { useState } from "react";
 

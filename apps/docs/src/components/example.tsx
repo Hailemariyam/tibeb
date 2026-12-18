@@ -1,5 +1,5 @@
-import { Skeleton } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Skeleton } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { lazy, Suspense, use, type ComponentType } from "react";
 import { CodeBlock } from "./code-block.js";
 

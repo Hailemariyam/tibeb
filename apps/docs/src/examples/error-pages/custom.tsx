@@ -1,6 +1,6 @@
-import { useCountdown } from "@tibeb/hooks";
-import { ErrorPage } from "@tibeb/pages";
-import { Button } from "@tibeb/ui";
+import { useCountdown } from "@tibeb-ui/hooks";
+import { ErrorPage } from "@tibeb-ui/pages";
+import { Button } from "@tibeb-ui/ui";
 import { RefreshCw } from "lucide-react";
 
 export default function CustomErrorExample() {

@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, Field, FieldError, FieldLabel, Input } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Button, Field, FieldError, FieldLabel, Input } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { CircleCheck } from "lucide-react";
 import {
   useId,

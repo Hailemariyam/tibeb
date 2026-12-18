@@ -4,11 +4,11 @@ import {
   DashboardShell,
   type DashboardCommand,
   type DashboardNotification,
-} from "@tibeb/dashboard";
-import { ConfirmProvider } from "@tibeb/overlays";
-import { ThemeProvider } from "@tibeb/themes";
-import { IconButton } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/dashboard";
+import { ConfirmProvider } from "@tibeb-ui/overlays";
+import { ThemeProvider } from "@tibeb-ui/themes";
+import { IconButton } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   BarChart3,
   Boxes,

@@ -1,4 +1,4 @@
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import type { ComponentProps, ReactNode } from "react";
 
 export interface StatusLayoutProps extends Omit<ComponentProps<"div">, "children"> {
@@ -8,7 +8,7 @@ export interface StatusLayoutProps extends Omit<ComponentProps<"div">, "children
   footer?: ReactNode;
   /** Render header, main and footer landmarks. Turn off inside a page that has them. */
   landmark?: boolean;
-  /** The page: usually one of the `@tibeb/pages` error pages. */
+  /** The page: usually one of the `@tibeb-ui/pages` error pages. */
   children: ReactNode;
 }
 

@@ -1,4 +1,4 @@
-import { Alert, AlertDescription, AlertTitle } from "@tibeb/feedback";
+import { Alert, AlertDescription, AlertTitle } from "@tibeb-ui/feedback";
 
 export default function AlertTones() {
   return (

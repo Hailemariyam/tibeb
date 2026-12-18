@@ -1,7 +1,7 @@
 "use client";
 
-import { Alert, AlertActions, AlertDescription, AlertTitle, toast } from "@tibeb/feedback";
-import { useControllableState, useNow } from "@tibeb/hooks";
+import { Alert, AlertActions, AlertDescription, AlertTitle, toast } from "@tibeb-ui/feedback";
+import { useControllableState, useNow } from "@tibeb-ui/hooks";
 import {
   Button,
   DropdownMenu,
@@ -10,8 +10,8 @@ import {
   DropdownMenuTrigger,
   Skeleton,
   Spinner,
-} from "@tibeb/ui";
-import { formatRelativeTime } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { formatRelativeTime } from "@tibeb-ui/utils";
 import { ChevronDown, Download, RefreshCw, RotateCcw } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { AppPage, AppPageHeader, type PageCrumb } from "../app/app-page.js";

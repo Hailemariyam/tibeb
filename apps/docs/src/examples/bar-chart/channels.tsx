@@ -1,6 +1,6 @@
-import { BarChart, type ChartConfig } from "@tibeb/charts";
-import { Label, Switch } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+import { BarChart, type ChartConfig } from "@tibeb-ui/charts";
+import { Label, Switch } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { useState } from "react";
 
 const quarters = [

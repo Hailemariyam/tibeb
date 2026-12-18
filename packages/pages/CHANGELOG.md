@@ -1,4 +1,4 @@
-# @tibeb/pages
+# @tibeb-ui/pages
 
 ## 0.2.0
 
@@ -6,7 +6,7 @@
 
 - 4a562fd: Analytics pages, a segmented control and change indicators.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `AnalyticsPage`: a report for any period. Preset buttons (7D, 30D, 90D, 12M) and a
       calendar for a custom range, compared with the previous period, the same period last year
       or nothing. Headline figures show their change, worked out from `value` and `previous`
@@ -19,25 +19,25 @@
       `AnalyticsSection` (a titled panel for report tables).
     - Period helpers: `createPeriod`, `comparisonRange`, `lastDays`, `lastMonths`, `eachDay`,
       `daysInRange`, `isoDate`, `formatRange` and `defaultPeriodPresets`.
-  - `@tibeb/ui`: `SegmentedControl`, a row of options side by side built from native radio
+  - `@tibeb-ui/ui`: `SegmentedControl`, a row of options side by side built from native radio
     buttons, with sizes, full width, disabled options and `Field` support.
-  - `@tibeb/data-display`: `DeltaIndicator` shows a change with an arrow and a sign, colored by
+  - `@tibeb-ui/data-display`: `DeltaIndicator` shows a change with an arrow and a sign, colored by
     whether it is good; `relativeChange` works out the fraction from two figures. `StatCard`
     uses it, and its `delta` takes a `format`, such as points.
-  - `@tibeb/tables`: `DataTable` takes `pagination={false}` to show every row of a short report
+  - `@tibeb-ui/tables`: `DataTable` takes `pagination={false}` to show every row of a short report
     table without paging controls.
 
 - 4a562fd: Phase 6 begins: ready-made authentication and error pages, the frames around them, and the
   pieces they are built from.
 
-  - New `@tibeb/layouts`:
+  - New `@tibeb-ui/layouts`:
     - `AuthLayout` in three variants: `split` (form beside a brand panel from 48rem, which can
       sit at either end), `centered` (a card) and `simple`. `AuthQuote` and `AuthHighlights`
       fill the brand panel.
     - `StatusLayout` for standalone error, maintenance and offline pages.
     - Both respond to their own width and can drop their landmarks (`landmark={false}`) when
       embedded.
-  - New `@tibeb/pages`:
+  - New `@tibeb-ui/pages`:
     - The ten authentication pages: `LoginPage`, `RegisterPage`, `ForgotPasswordPage`,
       `ResetPasswordPage`, `OtpVerificationPage`, `TwoFactorPage`, `EmailVerificationPage`,
       `SessionExpiredPage`, `AuthErrorPage` and `AccountRecoveryPage`.
@@ -47,17 +47,17 @@
       to show the message. Every string is in `labels`, with exported defaults.
     - Helpers: `maskEmail`, `maskPhone`, `ResendButton`, `AuthHeader`, `AuthProviderButtons` and
       `AuthFormError`.
-  - `@tibeb/ui`: `LinkProvider` connects every TIBEB link, button-styled ones included, to your
+  - `@tibeb-ui/ui`: `LinkProvider` connects every TIBEB link, button-styled ones included, to your
     router's `linkComponent`; `Link` renders it as a text link or `unstyled`, and
     `useLinkComponent` reads it.
-  - `@tibeb/forms`: `PasswordInput` (show/hide toggle, Caps Lock warning), `PasswordStrength` (a
+  - `@tibeb-ui/forms`: `PasswordInput` (show/hide toggle, Caps Lock warning), `PasswordStrength` (a
     meter with a requirements checklist), `checkPassword` and `defaultPasswordRules`.
-  - `@tibeb/hooks`: `useCountdown` (resend cooldowns), `useNow` (a shared ticking clock) and
+  - `@tibeb-ui/hooks`: `useCountdown` (resend cooldowns), `useNow` (a shared ticking clock) and
     `useOnlineStatus`.
 
 - 4a562fd: Application pages for managing records, and a card grid for data tables.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `CrudPage`: a list of records with search, filters, sorting, paging, export and an
       optional card grid. Records are created and edited in a drawer form (`form` with a Zod
       schema), and deleted after confirmation, one at a time or in bulk. It has empty, loading
@@ -71,14 +71,14 @@
       `AttachmentList` (upload, open, and remove after confirmation).
     - `AppPage` and `AppPageHeader`: the frame and header (breadcrumbs, title, status,
       actions) for application pages.
-    - The package now depends on `@tibeb/tables`, `@tibeb/overlays` and `@tibeb/data-display`.
+    - The package now depends on `@tibeb-ui/tables`, `@tibeb-ui/overlays` and `@tibeb-ui/data-display`.
       Import their `styles.css` too.
-  - `@tibeb/tables`: DataTable grid view. With `renderCard` it shows a Table/Grid switch
+  - `@tibeb-ui/tables`: DataTable grid view. With `renderCard` it shows a Table/Grid switch
     (`view`, `defaultView`, `onViewChange`), and in grid view a Sort menu and a labelled
     select-all box. Search, filters, selection, paging and export work in both views. The
     table now fills its container's width, and the rows-per-page menu always offers the current
     page size.
-  - `@tibeb/overlays`: `ConfirmDialog` takes `onCloseAutoFocus`, to place focus when the element
+  - `@tibeb-ui/overlays`: `ConfirmDialog` takes `onCloseAutoFocus`, to place focus when the element
     that opened it is gone.
 
 - 4a562fd: Profile pages.
@@ -93,7 +93,7 @@
 
 - 4a562fd: Settings pages.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `SettingsPage`: settings in sections, as a list beside the content on wide screens and a
       scrolling row on narrow ones. Sections are routes (`href`) or state (`onSectionChange`).
     - `SettingsForm`: a card that is a form, with a Zod schema, Save and Discard, "Unsaved
@@ -106,14 +106,14 @@
     - `ThemeOptionPicker`, `IntegrationList` (search, categories, connect, settings and
       disconnect), billing blocks (`PlanCard`, `UsageList`, `PaymentMethodCard`,
       `InvoiceHistory`) and `AvatarUpload` (type and size checks, preview, remove).
-  - `@tibeb/overlays`: `ConfirmDialog` takes `confirmText`, text people type before confirming;
+  - `@tibeb-ui/overlays`: `ConfirmDialog` takes `confirmText`, text people type before confirming;
     Enter in the box confirms once it matches.
-  - `@tibeb/ui`: a `Field` in a taller grid row keeps its label and control together at the top.
+  - `@tibeb-ui/ui`: a `Field` in a taller grid row keeps its label and control together at the top.
 
 - 4a562fd: Website pages for company and product sites. Each page takes typed data and async callbacks:
   saving, sending and loading stay in your app.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `ContactPage`: a validated form (topics, company, phone, privacy consent), contact
       channels and office addresses. After sending, focus moves to the confirmation.
     - `BlogPage`: category filter, search and pagination, done on the client or, with
@@ -128,11 +128,11 @@
       button.
     - Shared helpers: `WebsitePage`, `PageIntro`, `TableOfContents` and `formatDate`.
       Date-only strings (`2026-12-01`) are read as local dates.
-  - `@tibeb/blocks`: `TeamSection`, `MilestonesSection` (a timeline) and `PortfolioSection`
+  - `@tibeb-ui/blocks`: `TeamSection`, `MilestonesSection` (a timeline) and `PortfolioSection`
     (filterable case studies).
-  - `@tibeb/ui`: `Prose`, which styles rich text such as articles and policies.
-  - `@tibeb/feedback`: `EmptyState`, for empty lists and searches with no results.
-  - `@tibeb/hooks`: `useScrollSpy`, which reports the section being read.
+  - `@tibeb-ui/ui`: `Prose`, which styles rich text such as articles and policies.
+  - `@tibeb-ui/feedback`: `EmptyState`, for empty lists and searches with no results.
+  - `@tibeb-ui/hooks`: `useScrollSpy`, which reports the section being read.
 
 ### Patch Changes
 
@@ -150,12 +150,12 @@
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
-  - @tibeb/tables@0.2.0
-  - @tibeb/ui@0.2.0
-  - @tibeb/overlays@0.2.0
-  - @tibeb/navigation@0.2.0
-  - @tibeb/feedback@0.2.0
-  - @tibeb/forms@0.2.0
-  - @tibeb/data-display@0.2.0
-  - @tibeb/hooks@0.2.0
-  - @tibeb/utils@0.2.0
+  - @tibeb-ui/tables@0.2.0
+  - @tibeb-ui/ui@0.2.0
+  - @tibeb-ui/overlays@0.2.0
+  - @tibeb-ui/navigation@0.2.0
+  - @tibeb-ui/feedback@0.2.0
+  - @tibeb-ui/forms@0.2.0
+  - @tibeb-ui/data-display@0.2.0
+  - @tibeb-ui/hooks@0.2.0
+  - @tibeb-ui/utils@0.2.0

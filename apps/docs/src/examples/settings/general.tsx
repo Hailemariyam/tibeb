@@ -1,7 +1,7 @@
-import { toast } from "@tibeb/feedback";
-import { FormField } from "@tibeb/forms";
-import { DangerZone, SettingsForm } from "@tibeb/pages";
-import { Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { FormField } from "@tibeb-ui/forms";
+import { DangerZone, SettingsForm } from "@tibeb-ui/pages";
+import { Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@tibeb-ui/ui";
 import { useState } from "react";
 import { z } from "zod";
 import { business as savedBusiness, cities, wait } from "./kuraz-settings";

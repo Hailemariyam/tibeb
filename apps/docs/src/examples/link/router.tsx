@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 
 // Your router's link. It receives href and every anchor prop, and passes them on.
 function RouterLink({ href, onClick, children, ...props }: LinkComponentProps) {

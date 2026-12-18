@@ -1,8 +1,8 @@
 "use client";
 
-import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerTitle } from "@tibeb/overlays";
-import { IconButton } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Drawer, DrawerBody, DrawerContent, DrawerHeader, DrawerTitle } from "@tibeb-ui/overlays";
+import { IconButton } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { PanelRight, X } from "lucide-react";
 import { useCallback, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { useDashboard } from "./context.js";

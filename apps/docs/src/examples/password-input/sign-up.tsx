@@ -1,5 +1,5 @@
-import { PasswordInput, PasswordStrength, checkPassword } from "@tibeb/forms";
-import { Button, Field, FieldDescription, FieldError, FieldLabel } from "@tibeb/ui";
+import { PasswordInput, PasswordStrength, checkPassword } from "@tibeb-ui/forms";
+import { Button, Field, FieldDescription, FieldError, FieldLabel } from "@tibeb-ui/ui";
 import { useState, type FormEvent } from "react";
 
 export default function PasswordSignUp() {

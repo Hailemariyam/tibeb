@@ -55,8 +55,8 @@ export function DirectionPage() {
       >
         <CodeBlock
           label="Right-to-left application"
-          code={`import { ThemeProvider } from "@tibeb/themes";
-import { DirectionProvider } from "@tibeb/ui";
+          code={`import { ThemeProvider } from "@tibeb-ui/themes";
+import { DirectionProvider } from "@tibeb-ui/ui";
 
 export function Root({ locale }: { locale: "en" | "ar" | "am" }) {
   return (
@@ -133,7 +133,7 @@ export function Root({ locale }: { locale: "en" | "ar" | "am" }) {
       >
         <CodeBlock
           label="DirectionScope"
-          code={`import { DirectionScope } from "@tibeb/ui";
+          code={`import { DirectionScope } from "@tibeb-ui/ui";
 
 <DirectionScope dir="rtl" lang="ar" className="rounded-lg border p-4">
   <ReceiptPreview />
@@ -150,7 +150,7 @@ export function Root({ locale }: { locale: "en" | "ar" | "am" }) {
       <Section title="Building direction-aware components">
         <CodeBlock
           label="Direction-aware component"
-          code={`import { useDirection } from "@tibeb/ui";
+          code={`import { useDirection } from "@tibeb-ui/ui";
 import { ChevronRight } from "lucide-react";
 
 function NextLink({ children }: { children: React.ReactNode }) {

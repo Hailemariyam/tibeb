@@ -10,7 +10,7 @@ export function CascadingSelectPage() {
       title="Cascading select"
       description="Choose from a hierarchy such as region, zone and woreda one level at a time, or search every level at once and pick a whole path."
     >
-      <ImportSection code={`import { CascadingSelect } from "@tibeb/forms";`} />
+      <ImportSection code={`import { CascadingSelect } from "@tibeb-ui/forms";`} />
       <Section
         title="Region, zone, woreda"
         description="The list opens at the level of the current choice. Choose an option with an arrow to open its level; Back returns. Typing searches all levels and lists whole paths, matching keywords such as Amharic names too."

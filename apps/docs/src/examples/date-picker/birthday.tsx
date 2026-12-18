@@ -1,5 +1,5 @@
-import { DatePicker } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
+import { DatePicker } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
 import { startOfToday, subYears } from "date-fns";
 
 export default function DatePickerBirthday() {

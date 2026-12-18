@@ -1,7 +1,7 @@
-import type { ThemeMode } from "@tibeb/core";
-import { themePresetNames, themePresets, useTheme } from "@tibeb/themes";
-import { Button, buttonVariants } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import type { ThemeMode } from "@tibeb-ui/core";
+import { themePresetNames, themePresets, useTheme } from "@tibeb-ui/themes";
+import { Button, buttonVariants } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Monitor, Moon, Palette, RotateCcw, Sun } from "lucide-react";
 import { useEffect, useId, useRef, type ChangeEvent } from "react";
 import { useDocsTheme, type DocsThemeSettings } from "../docs-theme.js";

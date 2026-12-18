@@ -1,4 +1,4 @@
-import { Timeline, TimelineItem } from "@tibeb/data-display";
+import { Timeline, TimelineItem } from "@tibeb-ui/data-display";
 import { Truck } from "lucide-react";
 
 export default function TimelineDelivery() {

@@ -1,6 +1,6 @@
 "use client";
 
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
 import { normalizePath } from "../config/paths.js";
 import { useDashboard } from "./context.js";

@@ -1,8 +1,8 @@
-import { DashboardPage, useDashboard } from "@tibeb/dashboard";
-import { toast } from "@tibeb/feedback";
-import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb/forms";
-import { useConfirm } from "@tibeb/overlays";
-import { DataTable, createColumnHelper } from "@tibeb/tables";
+import { DashboardPage, useDashboard } from "@tibeb-ui/dashboard";
+import { toast } from "@tibeb-ui/feedback";
+import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
+import { useConfirm } from "@tibeb-ui/overlays";
+import { DataTable, createColumnHelper } from "@tibeb-ui/tables";
 import {
   Badge,
   Button,
@@ -32,7 +32,7 @@ import {
   SelectTrigger,
   SelectValue,
   Textarea,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import {
   Ban,
   Check,

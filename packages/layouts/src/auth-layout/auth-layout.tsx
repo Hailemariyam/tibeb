@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback, AvatarImage, getInitials } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Avatar, AvatarFallback, AvatarImage, getInitials } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import type { ComponentProps, ReactNode } from "react";
 
 export type AuthLayoutVariant = "split" | "centered" | "simple";
@@ -25,7 +25,7 @@ export interface AuthLayoutProps extends Omit<ComponentProps<"div">, "children">
    * already has them, such as a preview.
    */
   landmark?: boolean;
-  /** The page: usually one of the `@tibeb/pages` authentication pages. */
+  /** The page: usually one of the `@tibeb-ui/pages` authentication pages. */
   children: ReactNode;
 }
 

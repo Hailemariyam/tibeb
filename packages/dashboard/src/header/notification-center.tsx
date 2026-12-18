@@ -1,10 +1,10 @@
 "use client";
 
-import type { Tone } from "@tibeb/core";
-import { Popover, PopoverContent, PopoverTrigger } from "@tibeb/overlays";
-import { useSound } from "@tibeb/sound";
-import { Button } from "@tibeb/ui";
-import { cn, formatDate, formatRelativeTime, toDate } from "@tibeb/utils";
+import type { Tone } from "@tibeb-ui/core";
+import { Popover, PopoverContent, PopoverTrigger } from "@tibeb-ui/overlays";
+import { useSound } from "@tibeb-ui/sound";
+import { Button } from "@tibeb-ui/ui";
+import { cn, formatDate, formatRelativeTime, toDate } from "@tibeb-ui/utils";
 import { Bell, BellOff } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { defaultDashboardLabels } from "../config/labels.js";

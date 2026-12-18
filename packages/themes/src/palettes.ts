@@ -1,4 +1,4 @@
-import type { ResolvedThemeMode, Theme, ThemeModeTokens } from "@tibeb/core";
+import type { ResolvedThemeMode, Theme, ThemeModeTokens } from "@tibeb-ui/core";
 
 /** A palette name: `light`, `dark` or one of the theme's custom modes. */
 export type ThemePaletteName = ResolvedThemeMode | (string & {});

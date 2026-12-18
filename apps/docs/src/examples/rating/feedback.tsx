@@ -1,5 +1,5 @@
-import { Rating } from "@tibeb/forms";
-import { Button, Field, FieldDescription, FieldError, FieldLabel } from "@tibeb/ui";
+import { Rating } from "@tibeb-ui/forms";
+import { Button, Field, FieldDescription, FieldError, FieldLabel } from "@tibeb-ui/ui";
 import { useState, type FormEvent } from "react";
 
 const words = ["Poor", "Fair", "Good", "Very good", "Excellent"];

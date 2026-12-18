@@ -1,4 +1,4 @@
-import { toast } from "@tibeb/feedback";
+import { toast } from "@tibeb-ui/feedback";
 import {
   ActivityFeed,
   ContactPanel,
@@ -6,7 +6,7 @@ import {
   ProfileCompleteness,
   ProfilePage,
   RelatedList,
-} from "@tibeb/pages";
+} from "@tibeb-ui/pages";
 import {
   Avatar,
   AvatarFallback,
@@ -16,7 +16,7 @@ import {
   Link,
   LinkProvider,
   SegmentedControl,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { Link2, MessageSquare, PencilLine, Users } from "lucide-react";
 import { useId, useState } from "react";
 import { PreviewLink } from "../website/kuraz-content";

@@ -1,7 +1,7 @@
 "use client";
 
-import { IconButton } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { IconButton } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Menu } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { DashboardBrandMark } from "./brand.js";

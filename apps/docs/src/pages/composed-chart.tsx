@@ -10,7 +10,7 @@ export function ComposedChartPage() {
       title="Composed chart"
       description="Bars, areas and lines on one shared value axis: amounts with an average, a forecast or a running total."
     >
-      <ImportSection code={`import { ComposedChart, type ChartConfig } from "@tibeb/charts";`} />
+      <ImportSection code={`import { ComposedChart, type ChartConfig } from "@tibeb-ui/charts";`} />
       <Section
         title="Shipments with an average"
         description="Set each series' type in config. Lines draw above bars. Never add a second value axis: put a measure on another scale in its own chart."

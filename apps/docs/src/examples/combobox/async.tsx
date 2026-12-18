@@ -1,5 +1,5 @@
-import { Combobox, type ComboboxOption } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
+import { Combobox, type ComboboxOption } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
 import { useRef, useState } from "react";
 
 // Stands in for a customer search endpoint.

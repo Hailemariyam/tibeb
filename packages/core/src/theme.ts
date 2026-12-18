@@ -1,7 +1,7 @@
 /**
  * Theme interfaces shared by every TIBEB package.
  *
- * `@tibeb/themes` implements these contracts; other packages depend only on the
+ * `@tibeb-ui/themes` implements these contracts; other packages depend only on the
  * types so they never need to know how a theme was produced.
  */
 
@@ -164,7 +164,7 @@ export interface ThemeCustomMode extends ThemeModeTokens {
   base: ResolvedThemeMode;
 }
 
-/** A complete, resolved theme. Produce one with `createTheme` from `@tibeb/themes`. */
+/** A complete, resolved theme. Produce one with `createTheme` from `@tibeb-ui/themes`. */
 export interface Theme {
   /** Stable identifier, used for `data-theme` and storage. */
   name: string;

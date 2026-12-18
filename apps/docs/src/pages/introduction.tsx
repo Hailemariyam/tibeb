@@ -1,4 +1,4 @@
-import { Badge, Button, Card, CardDescription, CardHeader, CardTitle } from "@tibeb/ui";
+import { Badge, Button, Card, CardDescription, CardHeader, CardTitle } from "@tibeb-ui/ui";
 import { ArrowRight, Blocks, Palette, ShieldCheck } from "lucide-react";
 import { InlineCode } from "../components/code-block.js";
 import { DocPage, Prose, Section } from "../components/doc-page.js";
@@ -7,77 +7,77 @@ import { ScrollRegion } from "../components/scroll-region.js";
 
 const packages = [
   {
-    name: "@tibeb/core",
+    name: "@tibeb-ui/core",
     purpose: "Shared types, component contracts and theme interfaces",
     phase: 1,
   },
   {
-    name: "@tibeb/utils",
+    name: "@tibeb-ui/utils",
     purpose: "Class merging, locale-aware formatting, type-safe helpers",
     phase: 1,
   },
   {
-    name: "@tibeb/hooks",
+    name: "@tibeb-ui/hooks",
     purpose: "Controllable state, media queries, disclosure, clipboard",
     phase: 1,
   },
   {
-    name: "@tibeb/themes",
+    name: "@tibeb-ui/themes",
     purpose: "Design tokens, 10 presets, theme engine and contrast audit",
     phase: 1,
   },
   {
-    name: "@tibeb/ui",
+    name: "@tibeb-ui/ui",
     purpose: "Foundational components: actions, form controls, overlays, data display",
     phase: 2,
   },
   {
-    name: "@tibeb/navigation",
+    name: "@tibeb-ui/navigation",
     purpose: "Tabs, breadcrumbs, pagination, stepper and navigation menus",
     phase: 2,
   },
-  { name: "@tibeb/feedback", purpose: "Alerts and toasts", phase: 2 },
+  { name: "@tibeb-ui/feedback", purpose: "Alerts and toasts", phase: 2 },
   {
-    name: "@tibeb/overlays",
+    name: "@tibeb-ui/overlays",
     purpose: "Popover, drawer, confirm dialog, command palette, context menu",
     phase: 3,
   },
   {
-    name: "@tibeb/forms",
+    name: "@tibeb-ui/forms",
     purpose:
       "Validated and multi-step forms, date and time pickers, combobox, cascading select, color picker, rating, file uploads",
     phase: 3,
   },
   {
-    name: "@tibeb/editor",
+    name: "@tibeb-ui/editor",
     purpose: "Rich text editor: self-hosted TinyMCE that follows the theme",
     phase: 3,
   },
   {
-    name: "@tibeb/tables",
+    name: "@tibeb-ui/tables",
     purpose: "Data tables with sorting, search, filters, paging and bulk actions",
     phase: 3,
   },
-  { name: "@tibeb/charts", purpose: "Line, area, bar, composed and donut charts", phase: 3 },
+  { name: "@tibeb-ui/charts", purpose: "Line, area, bar, composed and donut charts", phase: 3 },
   {
-    name: "@tibeb/data-display",
+    name: "@tibeb-ui/data-display",
     purpose: "Tree view, virtualized list, image gallery, kanban board, timeline and stat cards",
     phase: 3,
   },
-  { name: "@tibeb/sound", purpose: "Opt-in interface sounds with a mute preference", phase: 3 },
+  { name: "@tibeb-ui/sound", purpose: "Opt-in interface sounds with a mute preference", phase: 3 },
   {
-    name: "@tibeb/dashboard",
+    name: "@tibeb-ui/dashboard",
     purpose: "App shells from configuration: six layouts, navigation, header tools and widgets",
     phase: 5,
   },
   {
-    name: "@tibeb/layouts · pages · blocks",
+    name: "@tibeb-ui/layouts · pages · blocks",
     purpose:
       "Website, auth and status frames; authentication, error and landing pages; website sections",
     phase: 6,
   },
   { name: "templates/*", purpose: "E-commerce, SaaS, ERP, CRM, restaurant and more", phase: 7 },
-  { name: "@tibeb/cli", purpose: "create-tibeb-app project generator", phase: 9 },
+  { name: "@tibeb-ui/cli", purpose: "create-tibeb-app project generator", phase: 9 },
 ];
 
 const phases = [

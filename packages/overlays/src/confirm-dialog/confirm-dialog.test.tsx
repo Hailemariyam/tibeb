@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { Button } from "@tibeb/ui";
+import { Button } from "@tibeb-ui/ui";
 import { describe, expect, it, vi } from "vitest";
 import { ConfirmDialog, ConfirmProvider, useConfirm } from "./confirm-dialog.js";
 

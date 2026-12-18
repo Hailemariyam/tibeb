@@ -1,8 +1,8 @@
 "use client";
 
-import { useKeyboardShortcut } from "@tibeb/hooks";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useKeyboardShortcut } from "@tibeb-ui/hooks";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { DashboardBrandMark } from "./brand.js";

@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { ForbiddenPage } from "@tibeb/pages";
-import { type LinkComponentProps, LinkProvider } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { ForbiddenPage } from "@tibeb-ui/pages";
+import { type LinkComponentProps, LinkProvider } from "@tibeb-ui/ui";
 
 // In your app this is your router's link. Here it shows where each link goes instead of leaving.
 function PreviewLink({ href, onClick, children, ...props }: LinkComponentProps) {

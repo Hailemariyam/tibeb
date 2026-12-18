@@ -1,4 +1,4 @@
-import { TreeView, type TreeNode } from "@tibeb/data-display";
+import { TreeView, type TreeNode } from "@tibeb-ui/data-display";
 import { useState } from "react";
 
 const permissions: TreeNode[] = [

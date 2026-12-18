@@ -1,5 +1,5 @@
-import { Rating } from "@tibeb/forms";
-import { Badge, Card, CardContent } from "@tibeb/ui";
+import { Rating } from "@tibeb-ui/forms";
+import { Badge, Card, CardContent } from "@tibeb-ui/ui";
 
 const products = [
   { name: "Yirgacheffe, washed", origin: "Gedeo zone", rating: 4.7, reviews: 312 },

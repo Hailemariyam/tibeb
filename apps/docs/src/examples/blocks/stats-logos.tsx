@@ -1,4 +1,4 @@
-import { LogoCloud, StatsSection } from "@tibeb/blocks";
+import { LogoCloud, StatsSection } from "@tibeb-ui/blocks";
 
 export default function StatsAndLogos() {
   return (

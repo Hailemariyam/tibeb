@@ -1,4 +1,4 @@
-import { cn } from "@tibeb/utils";
+import { cn } from "@tibeb-ui/utils";
 import type { ComponentProps, ReactNode } from "react";
 
 export interface EmptyStateProps extends Omit<ComponentProps<"div">, "title"> {

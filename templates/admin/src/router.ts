@@ -1,4 +1,4 @@
-import { useDashboard } from "@tibeb/dashboard";
+import { useDashboard } from "@tibeb-ui/dashboard";
 import { useCallback, useEffect, useState } from "react";
 
 export type Route =

@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
-import { LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+import { LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 import { describe, expect, it, vi } from "vitest";
 import {
   ErrorPage,

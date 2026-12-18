@@ -10,7 +10,7 @@ export function TimePickerPage() {
       title="Time picker"
       description="Choose a time of day from a list at a regular step, or type one. The value is always “HH:mm” in 24-hour form, whatever clock the locale shows."
     >
-      <ImportSection code={`import { TimePicker } from "@tibeb/forms";`} />
+      <ImportSection code={`import { TimePicker } from "@tibeb-ui/forms";`} />
       <Section
         title="Business hours"
         description="Limit the list with minTime and maxTime. Typing filters the list and accepts forms such as “930”, “9.30”, “14:30” or “2:15 pm”; a typed time between steps is offered as its own option."
@@ -81,7 +81,7 @@ export function TimePickerPage() {
       </Section>
       <Section title="Helpers">
         <PropsTable
-          caption="Time helpers exported from @tibeb/forms"
+          caption="Time helpers exported from @tibeb-ui/forms"
           rows={[
             {
               name: "parseTime(input)",

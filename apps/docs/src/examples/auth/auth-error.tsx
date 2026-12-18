@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { AuthErrorPage, type AuthErrorKind, type AuthErrorPageProps } from "@tibeb/pages";
+import { toast } from "@tibeb-ui/feedback";
+import { AuthErrorPage, type AuthErrorKind, type AuthErrorPageProps } from "@tibeb-ui/pages";
 import {
   Label,
   type LinkComponentProps,
@@ -9,7 +9,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { useState } from "react";
 
 // In your app this is your router's link. Here it shows where each link goes instead of leaving.

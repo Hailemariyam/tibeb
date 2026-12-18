@@ -1,4 +1,4 @@
-# @tibeb/tables
+# @tibeb-ui/tables
 
 ## 0.2.0
 
@@ -7,7 +7,7 @@
 - 4a562fd: Advanced data tables, a dashboard side panel and themed overlays everywhere, for the new admin
   template (`templates/admin`, Aksum Atelier).
 
-  - `@tibeb/tables`:
+  - `@tibeb-ui/tables`:
     - `DataTable` server mode: `server={{ rowCount, onQueryChange }}` turns paging, sorting,
       search (debounced) and filters into one query; facet options accept server `count`s; a
       server table keeps its rows dimmed under a progress bar while the next page loads.
@@ -22,7 +22,7 @@
     - New `CsvImportDialog`: upload or drop a file, match columns (automatic by heading or alias),
       review problems by line, import the valid rows. Also `parseCsv`, `toCsv`, `csvCell`,
       `downloadFile` and `ColumnManagerDialog`.
-  - `@tibeb/dashboard`:
+  - `@tibeb-ui/dashboard`:
     - `DashboardShell` `aside`, `asideTitle` and `defaultAsideOpen`: a side panel beside the page
       on wide screens (toggled from the header and remembered with `layout.storageKey`) and in a
       drawer on narrow ones. Parts exported for custom layouts: `useDashboardAside`,
@@ -36,36 +36,36 @@
       (a form on a settings page no longer resets when the layout changes).
     - `DashboardPage` lays its sections in one flexible column, so wide content scrolls inside its
       own box instead of widening the page.
-  - `@tibeb/ui`: `PortalContainerProvider` and `usePortalContainer`. Dialog, DropdownMenu,
+  - `@tibeb-ui/ui`: `PortalContainerProvider` and `usePortalContainer`. Dialog, DropdownMenu,
     Select and Tooltip render into the provided container unless given their own `container`.
-  - `@tibeb/overlays`: Popover, Drawer, ContextMenu and AlertDialog follow `PortalContainerProvider`.
-  - `@tibeb/charts`: line series take `dashed: true`, for a comparison such as the previous period
+  - `@tibeb-ui/overlays`: Popover, Drawer, ContextMenu and AlertDialog follow `PortalContainerProvider`.
+  - `@tibeb-ui/charts`: line series take `dashed: true`, for a comparison such as the previous period
     or a target; their legend and tooltip keys are dashed too, so they aren't told apart by color
     alone. `seriesShape` and the `SeriesShape` type are exported for custom legends.
 
 - 4a562fd: Phase 3, final slice: the Ethiopian calendar, time picker, context menu, data tables, charts,
   kanban board and timeline.
 
-  - `@tibeb/forms`: `Calendar`, `DatePicker` and `DateRangePicker` take `calendar="ethiopic"` for
+  - `@tibeb-ui/forms`: `Calendar`, `DatePicker` and `DateRangePicker` take `calendar="ethiopic"` for
     an Ethiopian calendar grid (Amharic months, Geʽez or Latin digits, Amharic day labels); the
     value is still a `Date`. Month names follow CLDR, matching `formatDate`. New `TimePicker` with
     typed times ("930", "2:15 pm") and the `parseTime`, `formatTime`, `timeToMinutes` and
     `minutesToTime` helpers. `Combobox` takes an `icon`. Adds the `@daypicker/ethiopic` dependency.
-  - `@tibeb/overlays`: `ContextMenu` and its parts, with menu sounds.
-  - New `@tibeb/tables`: `DataTable` on TanStack Table 8 with sorting, global search, facet filters
+  - `@tibeb-ui/overlays`: `ContextMenu` and its parts, with menu sounds.
+  - New `@tibeb-ui/tables`: `DataTable` on TanStack Table 8 with sorting, global search, facet filters
     with counts, pagination, column visibility, row selection and bulk actions; sorting and
     result counts are announced.
-  - New `@tibeb/charts`: `LineChart`, `AreaChart`, `BarChart`, `ComposedChart`, `DonutChart` and
+  - New `@tibeb-ui/charts`: `LineChart`, `AreaChart`, `BarChart`, `ComposedChart`, `DonutChart` and
     `PieChart` on Recharts 3. Colours come from a validated categorical palette
     (`--tb-chart-1` … `--tb-chart-8`, with separate dark steps) and follow each series, not its
     rank. Every chart has a legend for two or more series, a keyboard tooltip, round axis ticks and
-    a table view. Import `@tibeb/charts/styles.css`.
-  - New `@tibeb/data-display`: `KanbanBoard` on dnd-kit with pointer, keyboard and menu moves and
+    a table view. Import `@tibeb-ui/charts/styles.css`.
+  - New `@tibeb-ui/data-display`: `KanbanBoard` on dnd-kit with pointer, keyboard and menu moves and
     screen reader announcements; `Timeline` for activity feeds and progress; `StatCard`.
 
 - 4a562fd: Analytics pages, a segmented control and change indicators.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `AnalyticsPage`: a report for any period. Preset buttons (7D, 30D, 90D, 12M) and a
       calendar for a custom range, compared with the previous period, the same period last year
       or nothing. Headline figures show their change, worked out from `value` and `previous`
@@ -78,17 +78,17 @@
       `AnalyticsSection` (a titled panel for report tables).
     - Period helpers: `createPeriod`, `comparisonRange`, `lastDays`, `lastMonths`, `eachDay`,
       `daysInRange`, `isoDate`, `formatRange` and `defaultPeriodPresets`.
-  - `@tibeb/ui`: `SegmentedControl`, a row of options side by side built from native radio
+  - `@tibeb-ui/ui`: `SegmentedControl`, a row of options side by side built from native radio
     buttons, with sizes, full width, disabled options and `Field` support.
-  - `@tibeb/data-display`: `DeltaIndicator` shows a change with an arrow and a sign, colored by
+  - `@tibeb-ui/data-display`: `DeltaIndicator` shows a change with an arrow and a sign, colored by
     whether it is good; `relativeChange` works out the fraction from two figures. `StatCard`
     uses it, and its `delta` takes a `format`, such as points.
-  - `@tibeb/tables`: `DataTable` takes `pagination={false}` to show every row of a short report
+  - `@tibeb-ui/tables`: `DataTable` takes `pagination={false}` to show every row of a short report
     table without paging controls.
 
 - 4a562fd: Application pages for managing records, and a card grid for data tables.
 
-  - `@tibeb/pages`:
+  - `@tibeb-ui/pages`:
     - `CrudPage`: a list of records with search, filters, sorting, paging, export and an
       optional card grid. Records are created and edited in a drawer form (`form` with a Zod
       schema), and deleted after confirmation, one at a time or in bulk. It has empty, loading
@@ -102,14 +102,14 @@
       `AttachmentList` (upload, open, and remove after confirmation).
     - `AppPage` and `AppPageHeader`: the frame and header (breadcrumbs, title, status,
       actions) for application pages.
-    - The package now depends on `@tibeb/tables`, `@tibeb/overlays` and `@tibeb/data-display`.
+    - The package now depends on `@tibeb-ui/tables`, `@tibeb-ui/overlays` and `@tibeb-ui/data-display`.
       Import their `styles.css` too.
-  - `@tibeb/tables`: DataTable grid view. With `renderCard` it shows a Table/Grid switch
+  - `@tibeb-ui/tables`: DataTable grid view. With `renderCard` it shows a Table/Grid switch
     (`view`, `defaultView`, `onViewChange`), and in grid view a Sort menu and a labelled
     select-all box. Search, filters, selection, paging and export work in both views. The
     table now fills its container's width, and the rows-per-page menu always offers the current
     page size.
-  - `@tibeb/overlays`: `ConfirmDialog` takes `onCloseAutoFocus`, to place focus when the element
+  - `@tibeb-ui/overlays`: `ConfirmDialog` takes `onCloseAutoFocus`, to place focus when the element
     that opened it is gone.
 
 ### Patch Changes
@@ -124,8 +124,8 @@
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
 - Updated dependencies [4a562fd]
-  - @tibeb/ui@0.2.0
-  - @tibeb/hooks@0.2.0
-  - @tibeb/sound@0.2.0
-  - @tibeb/utils@0.2.0
-  - @tibeb/core@0.2.0
+  - @tibeb-ui/ui@0.2.0
+  - @tibeb-ui/hooks@0.2.0
+  - @tibeb-ui/sound@0.2.0
+  - @tibeb-ui/utils@0.2.0
+  - @tibeb-ui/core@0.2.0

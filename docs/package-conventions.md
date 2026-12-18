@@ -9,11 +9,11 @@ Copy the layout of `packages/ui` (React) or `packages/utils` (framework-agnostic
 
 ```text
 packages/<name>/
-  package.json         name @tibeb/<name>, "type": "module", exports with @tibeb/source first
-  tsconfig.json        extends @tibeb/tsconfig/{library,react-library}.json, customConditions
+  package.json         name @tibeb-ui/<name>, "type": "module", exports with @tibeb-ui/source first
+  tsconfig.json        extends @tibeb-ui/tsconfig/{library,react-library}.json, customConditions
   tsconfig.build.json  emits to dist/, clears customConditions, excludes tests
   vitest.config.ts     tibebVitestConfig() (jsdom) or tibebVitestConfig({ environment: "node" })
-  eslint.config.js     `base` or `react` from @tibeb/eslint-config
+  eslint.config.js     `base` or `react` from @tibeb-ui/eslint-config
   styles.css           UI packages only: @source "./src";
   src/index.ts         explicit named exports only, no `export *`
 ```
@@ -29,7 +29,7 @@ Rules:
 ## Adding a component
 
 1. **API**: extend the native element's props (`ComponentProps<"button">`). Use the shared
-   contracts from `@tibeb/core` (`AsChildProps`, `ControllableProps`, `Tone`, `ControlSize`).
+   contracts from `@tibeb-ui/core` (`AsChildProps`, `ControllableProps`, `Tone`, `ControlSize`).
    React 19 passes `ref` as a prop, so no `forwardRef`.
 2. **Styling**: `cva` for variants, `cn` for merging, semantic utilities only (`bg-primary`,
    `text-muted-foreground`, `h-control-md`). Never use raw palette colors such as `bg-blue-600`.

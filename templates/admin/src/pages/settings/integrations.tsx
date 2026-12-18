@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { useConfirm } from "@tibeb/overlays";
+import { toast } from "@tibeb-ui/feedback";
+import { useConfirm } from "@tibeb-ui/overlays";
 import {
   Badge,
   Button,
@@ -11,8 +11,8 @@ import {
   Input,
   Label,
   Switch,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   BookOpenCheck,
   Copy,

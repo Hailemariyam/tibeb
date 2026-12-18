@@ -1,6 +1,6 @@
-import { SoundProvider } from "@tibeb/sound";
-import { Button } from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+import { SoundProvider } from "@tibeb-ui/sound";
+import { Button } from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";

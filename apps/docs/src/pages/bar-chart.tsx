@@ -10,7 +10,7 @@ export function BarChartPage() {
       title="Bar chart"
       description="Compare amounts across categories. Bars are thin, rounded at the data end and grow from one baseline."
     >
-      <ImportSection code={`import { BarChart, type ChartConfig } from "@tibeb/charts";`} />
+      <ImportSection code={`import { BarChart, type ChartConfig } from "@tibeb-ui/charts";`} />
       <Section
         title="Ranked bars"
         description="Horizontal bars suit long names. Rank them, and print each value at the bar's end."

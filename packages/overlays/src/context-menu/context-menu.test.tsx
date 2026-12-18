@@ -1,4 +1,4 @@
-import { SoundProvider } from "@tibeb/sound";
+import { SoundProvider } from "@tibeb-ui/sound";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";

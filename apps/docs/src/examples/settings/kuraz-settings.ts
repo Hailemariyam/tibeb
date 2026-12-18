@@ -9,8 +9,8 @@ import type {
   NotificationPreferences,
   NotificationTopic,
   UsageItem,
-} from "@tibeb/pages";
-import { formatFileSize } from "@tibeb/utils";
+} from "@tibeb-ui/pages";
+import { formatFileSize } from "@tibeb-ui/utils";
 
 export { wait } from "../website/kuraz-content";
 

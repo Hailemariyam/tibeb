@@ -1,11 +1,11 @@
 /*
- * Registers @tibeb/data-display with Tailwind CSS v4 so the utility classes its components use are
- * generated in your stylesheet. Import it after the theme bridge and @tibeb/ui:
+ * Registers @tibeb-ui/data-display with Tailwind CSS v4 so the utility classes its components use are
+ * generated in your stylesheet. Import it after the theme bridge and @tibeb-ui/ui:
  *
  *   @import "tailwindcss";
- *   @import "@tibeb/themes/tailwind.css";
- *   @import "@tibeb/ui/styles.css";
- *   @import "@tibeb/data-display/styles.css";
+ *   @import "@tibeb-ui/themes/tailwind.css";
+ *   @import "@tibeb-ui/ui/styles.css";
+ *   @import "@tibeb-ui/data-display/styles.css";
  */
 @source "./src";
 @source not "./src/**/*.test.tsx";

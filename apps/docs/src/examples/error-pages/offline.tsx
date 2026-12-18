@@ -1,5 +1,5 @@
-import { OfflinePage } from "@tibeb/pages";
-import { Label, Switch } from "@tibeb/ui";
+import { OfflinePage } from "@tibeb-ui/pages";
+import { Label, Switch } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 export default function OfflineExample() {

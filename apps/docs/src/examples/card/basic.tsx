@@ -6,7 +6,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 
 export default function CardBasic() {
   return (

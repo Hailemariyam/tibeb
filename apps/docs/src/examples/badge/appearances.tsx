@@ -1,4 +1,4 @@
-import { Badge } from "@tibeb/ui";
+import { Badge } from "@tibeb-ui/ui";
 
 const appearances = ["solid", "soft", "outline"] as const;
 

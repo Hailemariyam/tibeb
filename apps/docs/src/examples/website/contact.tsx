@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { ContactPage } from "@tibeb/pages";
-import { LinkProvider } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { ContactPage } from "@tibeb-ui/pages";
+import { LinkProvider } from "@tibeb-ui/ui";
 import { Headset, Mail, Newspaper } from "lucide-react";
 import { PreviewLink, wait } from "./kuraz-content";
 

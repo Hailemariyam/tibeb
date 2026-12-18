@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { DetailPage } from "@tibeb/pages";
-import { Label, LinkProvider, RadioGroup, RadioGroupItem } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { DetailPage } from "@tibeb-ui/pages";
+import { Label, LinkProvider, RadioGroup, RadioGroupItem } from "@tibeb-ui/ui";
 import { useId, useState } from "react";
 import { PreviewLink } from "../website/kuraz-content";
 

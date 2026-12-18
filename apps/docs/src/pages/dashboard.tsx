@@ -9,8 +9,8 @@ import {
 import { Example } from "../components/example.js";
 import { PropsTable } from "../components/props-table.js";
 
-const quickStart = `import { createDashboard, DashboardShell, DashboardPage } from "@tibeb/dashboard";
-import { ThemeProvider } from "@tibeb/themes";
+const quickStart = `import { createDashboard, DashboardShell, DashboardPage } from "@tibeb-ui/dashboard";
+import { ThemeProvider } from "@tibeb-ui/themes";
 import { Banknote, ClipboardCheck, LayoutDashboard } from "lucide-react";
 
 export const dashboard = createDashboard({
@@ -49,7 +49,7 @@ export function App({ session }) {
 }`;
 
 const routerLink = `import { Link, Outlet, useLocation } from "react-router";
-import type { DashboardLinkComponent } from "@tibeb/dashboard";
+import type { DashboardLinkComponent } from "@tibeb-ui/dashboard";
 
 // Your router's link, so navigation keeps client-side routing, prefetching and active state.
 const RouterLink: DashboardLinkComponent = ({ href, ...props }) => <Link to={href} {...props} />;
@@ -71,10 +71,10 @@ export function DashboardOverviewPage() {
       description="A complete application shell from one configuration: navigation in any of six layouts, a header with search, notifications, theme and account menus, breadcrumbs, a drawer on small screens and customizable widgets. The same engine runs any number of applications; only the configuration changes."
     >
       <ImportSection
-        code={`import { createDashboard, DashboardShell, DashboardPage, DashboardWidget } from "@tibeb/dashboard";
+        code={`import { createDashboard, DashboardShell, DashboardPage, DashboardWidget } from "@tibeb-ui/dashboard";
 
-/* In your CSS, after @tibeb/ui/styles.css: */
-@import "@tibeb/dashboard/styles.css";`}
+/* In your CSS, after @tibeb-ui/ui/styles.css: */
+@import "@tibeb-ui/dashboard/styles.css";`}
       />
       <Section
         title="A lending back office"

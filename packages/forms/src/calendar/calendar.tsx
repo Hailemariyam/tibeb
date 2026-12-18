@@ -1,8 +1,8 @@
 "use client";
 
-import { useSound } from "@tibeb/sound";
-import { buttonVariants, useDirection } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useSound } from "@tibeb-ui/sound";
+import { buttonVariants, useDirection } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
 import { DayPicker as EthiopicDayPicker } from "@daypicker/ethiopic";
 import { useEffect, useRef } from "react";

@@ -1,5 +1,5 @@
-import { SettingsCard, SettingsRow, ThemeOptionPicker } from "@tibeb/pages";
-import { SegmentedControl } from "@tibeb/ui";
+import { SettingsCard, SettingsRow, ThemeOptionPicker } from "@tibeb-ui/pages";
+import { SegmentedControl } from "@tibeb-ui/ui";
 import { useState } from "react";
 import { brandThemes, business } from "./kuraz-settings";
 

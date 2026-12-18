@@ -12,10 +12,10 @@ import {
   StatsSection,
   TestimonialSection,
   type PricingPlan,
-} from "@tibeb/blocks";
-import { toast } from "@tibeb/feedback";
-import { SiteFooter, SiteHeader, SiteLayout } from "@tibeb/layouts";
-import { Badge, Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb/ui";
+} from "@tibeb-ui/blocks";
+import { toast } from "@tibeb-ui/feedback";
+import { SiteFooter, SiteHeader, SiteLayout } from "@tibeb-ui/layouts";
+import { Badge, Button, Link, LinkProvider, type LinkComponentProps } from "@tibeb-ui/ui";
 import {
   ArrowRight,
   Banknote,

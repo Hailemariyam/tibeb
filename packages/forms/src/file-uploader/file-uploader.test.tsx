@@ -1,5 +1,5 @@
-import { SoundProvider } from "@tibeb/sound";
-import { Field, FieldError, FieldLabel } from "@tibeb/ui";
+import { SoundProvider } from "@tibeb-ui/sound";
+import { Field, FieldError, FieldLabel } from "@tibeb-ui/ui";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";

@@ -1,4 +1,4 @@
-import { Badge, Button, Skeleton, SoundToggle } from "@tibeb/ui";
+import { Badge, Button, Skeleton, SoundToggle } from "@tibeb-ui/ui";
 import { Menu } from "lucide-react";
 import { Suspense, useEffect, useRef, useState } from "react";
 import { DocsSearch } from "./components/docs-search.js";

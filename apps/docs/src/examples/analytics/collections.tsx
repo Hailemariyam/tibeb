@@ -1,5 +1,5 @@
-import { ComposedChart, DonutChart, type ChartConfig } from "@tibeb/charts";
-import { DeltaIndicator } from "@tibeb/data-display";
+import { ComposedChart, DonutChart, type ChartConfig } from "@tibeb-ui/charts";
+import { DeltaIndicator } from "@tibeb-ui/data-display";
 import {
   AnalyticsPage,
   AnalyticsSection,
@@ -8,10 +8,10 @@ import {
   formatRange,
   isoDate,
   type AnalyticsPeriod,
-} from "@tibeb/pages";
-import { createColumnHelper, DataTable, downloadFile, toCsv } from "@tibeb/tables";
+} from "@tibeb-ui/pages";
+import { createColumnHelper, DataTable, downloadFile, toCsv } from "@tibeb-ui/tables";
 import { Banknote, CalendarClock, FileText, Mail, ReceiptText, TriangleAlert } from "lucide-react";
-import { LinkProvider } from "@tibeb/ui";
+import { LinkProvider } from "@tibeb-ui/ui";
 import { useRef, useState } from "react";
 import {
   collectionsReport,

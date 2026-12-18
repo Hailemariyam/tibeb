@@ -39,7 +39,7 @@ export function ColorPickerPage() {
       title="Color picker"
       description="Choose a color with a saturation and brightness area, a hue slider, a hex field and preset swatches. Every control works from the keyboard, and colors are described in words for screen readers."
     >
-      <ImportSection code={`import { ColorPicker, ColorPickerPanel } from "@tibeb/forms";`} />
+      <ImportSection code={`import { ColorPicker, ColorPickerPanel } from "@tibeb-ui/forms";`} />
       <Section
         title="In a field"
         description="ColorPicker shows the color and its hex value and opens the controls in a popover. Offer the brand palette as named swatches so most people never need the area."
@@ -85,7 +85,7 @@ export function ColorPickerPage() {
       </Section>
       <Section title="Helpers">
         <PropsTable
-          caption="Color helpers exported from @tibeb/forms"
+          caption="Color helpers exported from @tibeb-ui/forms"
           rows={[
             {
               name: "normalizeHex(input)",

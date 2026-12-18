@@ -5,7 +5,7 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@tibeb/navigation";
+} from "@tibeb-ui/navigation";
 
 export default function BreadcrumbExample() {
   return (

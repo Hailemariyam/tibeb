@@ -1,9 +1,9 @@
-import { SoundProvider } from "@tibeb/sound";
+import { SoundProvider } from "@tibeb-ui/sound";
 import { render, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { DirectionProvider } from "@tibeb/ui";
+import { DirectionProvider } from "@tibeb-ui/ui";
 import { Calendar, plainDayLabel } from "./calendar.js";
 
 const today = new Date(2026, 2, 15);

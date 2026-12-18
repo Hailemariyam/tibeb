@@ -6,13 +6,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@tibeb/navigation";
+} from "@tibeb-ui/navigation";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { Slash } from "lucide-react";
 
 const hidden = ["Catalog", "Beverages", "Coffee"];

@@ -7,8 +7,8 @@ import {
   type Dashboard,
   type DashboardConfig,
   type DashboardLayoutConfig,
-} from "@tibeb/dashboard";
-import { Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@tibeb/ui";
+} from "@tibeb-ui/dashboard";
+import { Label, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@tibeb-ui/ui";
 import {
   BookOpen,
   CalendarDays,

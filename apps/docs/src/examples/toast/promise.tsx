@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { Button } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { Button } from "@tibeb-ui/ui";
 
 function publishCatalog(): Promise<number> {
   return new Promise((resolve) => setTimeout(() => resolve(128), 1800));

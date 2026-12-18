@@ -1,5 +1,5 @@
-import { Progress } from "@tibeb/ui";
-import { formatPercent } from "@tibeb/utils";
+import { Progress } from "@tibeb-ui/ui";
+import { formatPercent } from "@tibeb-ui/utils";
 
 const uploads = [
   { name: "inventory-december.csv", value: 100, tone: "success" as const, status: "Complete" },

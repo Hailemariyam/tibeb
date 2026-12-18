@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { ConfirmDialog } from "@tibeb/overlays";
+import { toast } from "@tibeb-ui/feedback";
+import { ConfirmDialog } from "@tibeb-ui/overlays";
 import {
   Button,
   Card,
@@ -10,7 +10,7 @@ import {
   Field,
   FieldLabel,
   Switch,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { CheckCircle2, Trash2, TriangleAlert } from "lucide-react";
 
 export default function SoundInContext() {

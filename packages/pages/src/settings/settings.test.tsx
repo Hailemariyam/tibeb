@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { FormField } from "@tibeb/forms";
-import { Input } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { FormField } from "@tibeb-ui/forms";
+import { Input } from "@tibeb-ui/ui";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";

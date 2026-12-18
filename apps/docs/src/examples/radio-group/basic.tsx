@@ -1,5 +1,5 @@
-import { formatCurrency } from "@tibeb/utils";
-import { Label, RadioGroup, RadioGroupItem } from "@tibeb/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
+import { Label, RadioGroup, RadioGroupItem } from "@tibeb-ui/ui";
 
 const options = [
   { value: "standard", title: "Standard", detail: "3–5 business days", price: 0 },

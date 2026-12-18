@@ -2,7 +2,7 @@ import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
 /**
- * Spacing keys added by `@tibeb/themes/tailwind.css` (for example `h-control-md`, `p-card`).
+ * Spacing keys added by `@tibeb-ui/themes/tailwind.css` (for example `h-control-md`, `p-card`).
  * Registering them lets `cn` resolve conflicts such as `h-control-md` vs `h-12` correctly.
  */
 const TIBEB_SPACING = [

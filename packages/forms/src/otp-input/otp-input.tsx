@@ -1,8 +1,8 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { useFieldControlProps } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { useFieldControlProps } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { cva } from "class-variance-authority";
 import {
   OTPInput as OTPInputPrimitive,

@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { ConfirmDialog } from "@tibeb/overlays";
-import { Button, Field, FieldLabel, Switch } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { ConfirmDialog } from "@tibeb-ui/overlays";
+import { Button, Field, FieldLabel, Switch } from "@tibeb-ui/ui";
 import { Trash2 } from "lucide-react";
 import { useState } from "react";
 

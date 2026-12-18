@@ -1,11 +1,11 @@
 /*
- * Registers @tibeb/editor with Tailwind CSS v4 so the utility classes its components use are
- * generated in your stylesheet. It builds on @tibeb/ui, so import both after the theme bridge:
+ * Registers @tibeb-ui/editor with Tailwind CSS v4 so the utility classes its components use are
+ * generated in your stylesheet. It builds on @tibeb-ui/ui, so import both after the theme bridge:
  *
  *   @import "tailwindcss";
- *   @import "@tibeb/themes/tailwind.css";
- *   @import "@tibeb/ui/styles.css";
- *   @import "@tibeb/editor/styles.css";
+ *   @import "@tibeb-ui/themes/tailwind.css";
+ *   @import "@tibeb-ui/ui/styles.css";
+ *   @import "@tibeb-ui/editor/styles.css";
  *
  * TinyMCE brings its own skin (light and dark), loaded with the editor; no CSS import is needed.
  */

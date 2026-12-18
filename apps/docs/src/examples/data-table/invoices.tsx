@@ -1,4 +1,4 @@
-import { createColumnHelper, DataTable } from "@tibeb/tables";
+import { createColumnHelper, DataTable } from "@tibeb-ui/tables";
 import {
   Badge,
   Button,
@@ -7,8 +7,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   IconButton,
-} from "@tibeb/ui";
-import { formatCurrency, formatDate } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { formatCurrency, formatDate } from "@tibeb-ui/utils";
 import { CheckCheck, MoreHorizontal, Plus, Send } from "lucide-react";
 import { useState } from "react";
 

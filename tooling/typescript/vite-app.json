@@ -8,7 +8,7 @@
     "moduleResolution": "Bundler",
     "jsx": "react-jsx",
     "noEmit": true,
-    "customConditions": ["@tibeb/source"],
+    "customConditions": ["@tibeb-ui/source"],
     "types": ["vite/client"]
   }
 }

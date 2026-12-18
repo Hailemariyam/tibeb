@@ -11,7 +11,7 @@ export function FormPage() {
       description="Accessible forms with React Hook Form and Zod. The schema is the single source of truth for types and validation; TIBEB connects labels, hints and errors for you."
     >
       <ImportSection
-        code={`import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb/forms";
+        code={`import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
 import { z } from "zod";`}
       />
       <Section
@@ -46,7 +46,7 @@ const form = useZodForm(schema, { defaultValues: { tin: "" } });
       </Section>
       <Section
         title="Field without a form library"
-        description="Field is in @tibeb/ui and works with any state. TIBEB controls inside it pick up the id, description, error and required state."
+        description="Field is in @tibeb-ui/ui and works with any state. TIBEB controls inside it pick up the id, description, error and required state."
       >
         <Example name="form/field" />
       </Section>
@@ -105,7 +105,7 @@ const form = useZodForm(schema, { defaultValues: { tin: "" } });
           ]}
         />
         <PropsTable
-          caption="Field props (@tibeb/ui)"
+          caption="Field props (@tibeb-ui/ui)"
           rows={[
             {
               name: "error",

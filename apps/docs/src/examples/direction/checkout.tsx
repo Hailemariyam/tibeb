@@ -5,8 +5,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@tibeb/navigation";
-import type { Direction } from "@tibeb/core";
+} from "@tibeb-ui/navigation";
+import type { Direction } from "@tibeb-ui/core";
 import {
   Button,
   DirectionScope,
@@ -18,7 +18,7 @@ import {
   RadioGroup,
   RadioGroupItem,
   Slider,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { ArrowRight, MapPin } from "lucide-react";
 import { useId, useState } from "react";
 

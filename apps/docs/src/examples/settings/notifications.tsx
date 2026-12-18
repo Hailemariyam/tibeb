@@ -1,5 +1,5 @@
-import { NotificationMatrix, SettingsCard, SettingsRow } from "@tibeb/pages";
-import { Switch } from "@tibeb/ui";
+import { NotificationMatrix, SettingsCard, SettingsRow } from "@tibeb-ui/pages";
+import { Switch } from "@tibeb-ui/ui";
 import { useState } from "react";
 import { channels, notificationDefaults, topics, wait } from "./kuraz-settings";
 

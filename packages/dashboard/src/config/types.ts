@@ -1,5 +1,5 @@
-import type { Density, RadiusPreset, Theme, ThemeColors, ThemeMode, Tone } from "@tibeb/core";
-import type { ThemePresetName } from "@tibeb/themes";
+import type { Density, RadiusPreset, Theme, ThemeColors, ThemeMode, Tone } from "@tibeb-ui/core";
+import type { ThemePresetName } from "@tibeb-ui/themes";
 import type { ComponentType, ReactElement } from "react";
 import type { AccessRules } from "./access.js";
 import type { DashboardLabels } from "./labels.js";

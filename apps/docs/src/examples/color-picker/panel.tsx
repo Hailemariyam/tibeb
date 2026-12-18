@@ -1,4 +1,4 @@
-import { ColorPickerPanel } from "@tibeb/forms";
+import { ColorPickerPanel } from "@tibeb-ui/forms";
 import { useState } from "react";
 
 export default function ColorPickerInline() {

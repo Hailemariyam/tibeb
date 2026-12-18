@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { PasswordChangeForm, SessionList, TwoFactorCard } from "@tibeb/pages";
+import { toast } from "@tibeb-ui/feedback";
+import { PasswordChangeForm, SessionList, TwoFactorCard } from "@tibeb-ui/pages";
 import { useState } from "react";
 import { sessions as signedIn, TODAY, wait } from "./kuraz-settings";
 

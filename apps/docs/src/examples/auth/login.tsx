@@ -1,7 +1,7 @@
-import { toast } from "@tibeb/feedback";
-import { AuthHighlights, AuthLayout, AuthQuote } from "@tibeb/layouts";
-import { LoginPage } from "@tibeb/pages";
-import { Link, type LinkComponentProps, LinkProvider } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { AuthHighlights, AuthLayout, AuthQuote } from "@tibeb-ui/layouts";
+import { LoginPage } from "@tibeb-ui/pages";
+import { Link, type LinkComponentProps, LinkProvider } from "@tibeb-ui/ui";
 import { BadgePercent, Fingerprint, KeyRound, Store, Truck } from "lucide-react";
 
 function wait(ms: number) {

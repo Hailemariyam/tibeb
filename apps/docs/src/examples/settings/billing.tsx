@@ -1,7 +1,7 @@
-import { toast } from "@tibeb/feedback";
-import { ConfirmDialog } from "@tibeb/overlays";
-import { InvoiceHistory, PaymentMethodCard, PlanCard, UsageList } from "@tibeb/pages";
-import { Button, Link, LinkProvider } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { ConfirmDialog } from "@tibeb-ui/overlays";
+import { InvoiceHistory, PaymentMethodCard, PlanCard, UsageList } from "@tibeb-ui/pages";
+import { Button, Link, LinkProvider } from "@tibeb-ui/ui";
 import { useState } from "react";
 import { PreviewLink } from "../website/kuraz-content";
 import { invoices, plan as currentPlan, usage, wait } from "./kuraz-settings";

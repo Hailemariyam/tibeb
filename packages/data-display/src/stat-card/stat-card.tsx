@@ -1,5 +1,5 @@
-import { Skeleton } from "@tibeb/ui";
-import { cn, formatPercent } from "@tibeb/utils";
+import { Skeleton } from "@tibeb-ui/ui";
+import { cn, formatPercent } from "@tibeb-ui/utils";
 import { Minus, TrendingDown, TrendingUp } from "lucide-react";
 import { useId, type ComponentProps, type ReactNode } from "react";
 

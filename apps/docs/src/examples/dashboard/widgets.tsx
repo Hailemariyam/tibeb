@@ -1,4 +1,4 @@
-import { BarChart, LineChart } from "@tibeb/charts";
+import { BarChart, LineChart } from "@tibeb-ui/charts";
 import {
   DashboardWidget,
   useWidgetLayout,
@@ -6,9 +6,9 @@ import {
   WidgetGrid,
   type DashboardWidgetDefinition,
   type WidgetConfig,
-} from "@tibeb/dashboard";
-import { StatCard } from "@tibeb/data-display";
-import { formatCurrency } from "@tibeb/utils";
+} from "@tibeb-ui/dashboard";
+import { StatCard } from "@tibeb-ui/data-display";
+import { formatCurrency } from "@tibeb-ui/utils";
 
 const widgets: WidgetConfig[] = [
   { id: "portfolio", title: "Outstanding portfolio", size: "sm" },

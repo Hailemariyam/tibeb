@@ -1,9 +1,9 @@
 "use client";
 
-import { Alert, AlertDescription } from "@tibeb/feedback";
-import { Form, FormField, FormSubmit, PasswordInput, useZodForm } from "@tibeb/forms";
-import { Checkbox, Input, Link } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Alert, AlertDescription } from "@tibeb-ui/feedback";
+import { Form, FormField, FormSubmit, PasswordInput, useZodForm } from "@tibeb-ui/forms";
+import { Checkbox, Input, Link } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useId, useState, type ReactNode } from "react";
 import { z } from "zod";
 import {

@@ -1,9 +1,9 @@
 "use client";
 
-import { Timeline, TimelineItem, type TimelineTone } from "@tibeb/data-display";
-import { Alert, AlertDescription, toast } from "@tibeb/feedback";
-import { FileUploader, type FileUploaderHandle, type FileUploaderLabels } from "@tibeb/forms";
-import { ConfirmDialog } from "@tibeb/overlays";
+import { Timeline, TimelineItem, type TimelineTone } from "@tibeb-ui/data-display";
+import { Alert, AlertDescription, toast } from "@tibeb-ui/feedback";
+import { FileUploader, type FileUploaderHandle, type FileUploaderLabels } from "@tibeb-ui/forms";
+import { ConfirmDialog } from "@tibeb-ui/overlays";
 import {
   Avatar,
   AvatarFallback,
@@ -12,8 +12,8 @@ import {
   getInitials,
   IconButton,
   Link,
-} from "@tibeb/ui";
-import { cn, formatFileSize } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn, formatFileSize } from "@tibeb-ui/utils";
 import {
   File as FileIcon,
   FileArchive,

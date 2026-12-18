@@ -1,5 +1,5 @@
-import { toast } from "@tibeb/feedback";
-import { createColumnHelper, DataTable, downloadFile, toCsv } from "@tibeb/tables";
+import { toast } from "@tibeb-ui/feedback";
+import { createColumnHelper, DataTable, downloadFile, toCsv } from "@tibeb-ui/tables";
 import {
   Badge,
   Button,
@@ -15,8 +15,8 @@ import {
   Progress,
   RadioGroup,
   RadioGroupItem,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Check, Crown, Download, Gem, Smartphone, Sparkles, WalletCards } from "lucide-react";
 import { useId, useState } from "react";
 import { date, LOCALE, money, percent } from "../../lib/format.js";

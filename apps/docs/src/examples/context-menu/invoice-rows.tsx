@@ -1,4 +1,4 @@
-import { useSound } from "@tibeb/sound";
+import { useSound } from "@tibeb-ui/sound";
 import {
   ContextMenu,
   ContextMenuCheckboxItem,
@@ -11,7 +11,7 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from "@tibeb/overlays";
+} from "@tibeb-ui/overlays";
 import {
   Badge,
   DropdownMenu,
@@ -19,8 +19,8 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   IconButton,
-} from "@tibeb/ui";
-import { formatCurrency } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { formatCurrency } from "@tibeb-ui/utils";
 import { Copy, ExternalLink, MoreHorizontal, Trash2 } from "lucide-react";
 import { useState } from "react";
 

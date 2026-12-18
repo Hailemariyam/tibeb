@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { CrudPage } from "@tibeb/pages";
-import { Button, LinkProvider } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { CrudPage } from "@tibeb-ui/pages";
+import { Button, LinkProvider } from "@tibeb-ui/ui";
 import { Archive, ArchiveRestore, Send } from "lucide-react";
 import { useState } from "react";
 import { PreviewLink, wait } from "../website/kuraz-content";

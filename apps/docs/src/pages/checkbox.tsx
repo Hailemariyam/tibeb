@@ -10,7 +10,7 @@ export function CheckboxPage() {
       title="Checkbox"
       description="Selects any number of options, with an indeterminate state for partly selected groups."
     >
-      <ImportSection code={`import { Checkbox } from "@tibeb/ui";`} />
+      <ImportSection code={`import { Checkbox } from "@tibeb-ui/ui";`} />
       <Section
         title="Group with select all"
         description='The parent checkbox shows checked="indeterminate" while only some reports are selected.'

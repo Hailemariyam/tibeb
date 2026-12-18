@@ -1,8 +1,8 @@
 "use client";
 
-import type { Orientation } from "@tibeb/core";
-import { useSound } from "@tibeb/sound";
-import { cn } from "@tibeb/utils";
+import type { Orientation } from "@tibeb-ui/core";
+import { useSound } from "@tibeb-ui/sound";
+import { cn } from "@tibeb-ui/utils";
 import { Tabs as TabsPrimitive } from "radix-ui";
 import { createContext, use, type ComponentProps } from "react";
 

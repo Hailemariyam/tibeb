@@ -19,41 +19,41 @@ editor, data tables, charts, tree views, virtualized lists, image galleries, a k
 timelines and interface sounds are available. One `createTheme` call sets colors, type scale,
 weights, radius, border width, elevation, density and custom modes such as sepia; every
 component works right to left; and the docs include a theme builder with a live contrast
-audit. `@tibeb/dashboard` turns one configuration into a complete application shell: six
+audit. `@tibeb-ui/dashboard` turns one configuration into a complete application shell: six
 layouts, role-aware navigation, breadcrumbs, search, notifications, account menus, a side
 panel and customizable widgets. `templates/admin` is a complete admin application built from
 these packages: analytics, server-side order tables with export and CSV import, fulfillment,
 products, customers, team and settings, with a live layout and theme customizer.
-`@tibeb/pages` adds ready-made authentication, error, website (contact, blog and article,
+`@tibeb-ui/pages` adds ready-made authentication, error, website (contact, blog and article,
 careers and job posting, legal) and application pages (CRUD lists with a create and edit
 drawer, record detail with tabs, activity and files, analytics for any period with comparison
 and export, settings in sections with security, notifications, integrations and billing,
 and profiles) that connect to any backend and router
-through typed callbacks, framed by `@tibeb/layouts`. `@tibeb/blocks` provides the sections of a website or
+through typed callbacks, framed by `@tibeb-ui/layouts`. `@tibeb-ui/blocks` provides the sections of a website or
 landing page, from the hero to pricing, team, portfolio and the closing call to action.
 
-| Package               | Purpose                                                                                  | Status    |
-| --------------------- | ---------------------------------------------------------------------------------------- | --------- |
-| `@tibeb/core`         | Shared types, component contracts, theme interfaces                                      | Available |
-| `@tibeb/utils`        | `cn`, locale-aware formatting (incl. Ethiopian calendar), guards                         | Available |
-| `@tibeb/hooks`        | Controllable state, media queries, disclosure, clipboard, scroll spy                     | Available |
-| `@tibeb/themes`       | Tokens, 10 presets, `createTheme`, `ThemeProvider`, contrast audit                       | Available |
-| `@tibeb/ui`           | Actions, form controls, overlays, data display (24 components)                           | Available |
-| `@tibeb/navigation`   | Tabs, breadcrumbs, pagination, stepper, navigation (mega) menu                           | Available |
-| `@tibeb/feedback`     | Alerts, toasts with a `toast()` API, empty states                                        | Available |
-| `@tibeb/overlays`     | Popover, drawer, confirm dialog, command palette, context menu                           | Available |
-| `@tibeb/forms`        | RHF + Zod forms, pickers, combobox, cascading select, color, rating, OTP                 | Available |
-| `@tibeb/editor`       | Rich text editor: self-hosted, themed TinyMCE that joins Field and forms                 | Available |
-| `@tibeb/tables`       | Data tables: server mode, facets, export, CSV import, card grid view                     | Available |
-| `@tibeb/charts`       | Line, area, bar, composed and donut charts with table views                              | Available |
-| `@tibeb/data-display` | Tree view, virtualized list, image gallery, kanban, timeline, stat card                  | Available |
-| `@tibeb/sound`        | Synthesized interface sounds with a user mute preference (opt-in)                        | Available |
-| `@tibeb/dashboard`    | App shells from configuration: layouts, navigation, header, widgets                      | Available |
-| `@tibeb/layouts`      | Page frames outside the app shell: website, auth (split, centered), status               | Available |
-| `@tibeb/pages`        | Ready pages on typed callbacks: auth, error, website, CRUD, analytics, settings, profile | Available |
-| `@tibeb/blocks`       | Website sections: hero, features, pricing, team, portfolio, FAQ, CTA                     | Available |
-| `templates/admin`     | Aksum Atelier admin template (`pnpm --filter @tibeb/template-admin dev`)                 | Available |
-| `apps/docs`           | Documentation and live component gallery                                                 | Available |
+| Package                  | Purpose                                                                                  | Status    |
+| ------------------------ | ---------------------------------------------------------------------------------------- | --------- |
+| `@tibeb-ui/core`         | Shared types, component contracts, theme interfaces                                      | Available |
+| `@tibeb-ui/utils`        | `cn`, locale-aware formatting (incl. Ethiopian calendar), guards                         | Available |
+| `@tibeb-ui/hooks`        | Controllable state, media queries, disclosure, clipboard, scroll spy                     | Available |
+| `@tibeb-ui/themes`       | Tokens, 10 presets, `createTheme`, `ThemeProvider`, contrast audit                       | Available |
+| `@tibeb-ui/ui`           | Actions, form controls, overlays, data display (24 components)                           | Available |
+| `@tibeb-ui/navigation`   | Tabs, breadcrumbs, pagination, stepper, navigation (mega) menu                           | Available |
+| `@tibeb-ui/feedback`     | Alerts, toasts with a `toast()` API, empty states                                        | Available |
+| `@tibeb-ui/overlays`     | Popover, drawer, confirm dialog, command palette, context menu                           | Available |
+| `@tibeb-ui/forms`        | RHF + Zod forms, pickers, combobox, cascading select, color, rating, OTP                 | Available |
+| `@tibeb-ui/editor`       | Rich text editor: self-hosted, themed TinyMCE that joins Field and forms                 | Available |
+| `@tibeb-ui/tables`       | Data tables: server mode, facets, export, CSV import, card grid view                     | Available |
+| `@tibeb-ui/charts`       | Line, area, bar, composed and donut charts with table views                              | Available |
+| `@tibeb-ui/data-display` | Tree view, virtualized list, image gallery, kanban, timeline, stat card                  | Available |
+| `@tibeb-ui/sound`        | Synthesized interface sounds with a user mute preference (opt-in)                        | Available |
+| `@tibeb-ui/dashboard`    | App shells from configuration: layouts, navigation, header, widgets                      | Available |
+| `@tibeb-ui/layouts`      | Page frames outside the app shell: website, auth (split, centered), status               | Available |
+| `@tibeb-ui/pages`        | Ready pages on typed callbacks: auth, error, website, CRUD, analytics, settings, profile | Available |
+| `@tibeb-ui/blocks`       | Website sections: hero, features, pricing, team, portfolio, FAQ, CTA                     | Available |
+| `templates/admin`        | Aksum Atelier admin template (`pnpm --filter @tibeb-ui/template-admin dev`)              | Available |
+| `apps/docs`              | Documentation and live component gallery                                                 | Available |
 
 See [docs/roadmap.md](docs/roadmap.md) for the full plan.
 
@@ -79,27 +79,27 @@ pnpm check       # lint, typecheck, test, build, verify packages, check formatti
 
 ## Using TIBEB in an app
 
-Install the packages you need. Every package is published to npm under the `@tibeb` scope
+Install the packages you need. Every package is published to npm under the `@tibeb-ui` scope
 and needs React 19 and Tailwind CSS v4.
 
 ```sh
-pnpm add @tibeb/themes @tibeb/ui
+pnpm add @tibeb-ui/themes @tibeb-ui/ui
 ```
 
 ```css
 /* styles.css */
 @import "tailwindcss";
-@import "@tibeb/themes/tailwind.css";
-@import "@tibeb/ui/styles.css";
-@import "@tibeb/navigation/styles.css"; /* if used */
-@import "@tibeb/feedback/styles.css"; /* if used */
-@import "@tibeb/overlays/styles.css"; /* if used */
-@import "@tibeb/forms/styles.css"; /* if used; needs navigation and overlays too */
+@import "@tibeb-ui/themes/tailwind.css";
+@import "@tibeb-ui/ui/styles.css";
+@import "@tibeb-ui/navigation/styles.css"; /* if used */
+@import "@tibeb-ui/feedback/styles.css"; /* if used */
+@import "@tibeb-ui/overlays/styles.css"; /* if used */
+@import "@tibeb-ui/forms/styles.css"; /* if used; needs navigation and overlays too */
 ```
 
 ```tsx
-import { createTheme, ThemeProvider } from "@tibeb/themes";
-import { Button } from "@tibeb/ui";
+import { createTheme, ThemeProvider } from "@tibeb-ui/themes";
+import { Button } from "@tibeb-ui/ui";
 
 const theme = createTheme({
   preset: "modern-saas",
@@ -157,5 +157,5 @@ docs/              Architecture decisions, conventions, roadmap
 
 ## License
 
-[MIT](LICENSE). `@tibeb/editor` builds on TinyMCE, which is licensed separately: pass
+[MIT](LICENSE). `@tibeb-ui/editor` builds on TinyMCE, which is licensed separately: pass
 `licenseKey="gpl"` to use it under the GNU GPL v2 or later, or a commercial key from Tiny.

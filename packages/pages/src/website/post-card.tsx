@@ -1,5 +1,5 @@
-import { Avatar, AvatarFallback, AvatarImage, getInitials, Link } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Avatar, AvatarFallback, AvatarImage, getInitials, Link } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useId, type ReactNode } from "react";
 import { formatDate, toDateTime, type DateInput } from "./shared.js";
 

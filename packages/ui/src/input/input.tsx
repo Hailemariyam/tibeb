@@ -1,7 +1,7 @@
 "use client";
 
-import type { ControlSize } from "@tibeb/core";
-import { cn } from "@tibeb/utils";
+import type { ControlSize } from "@tibeb-ui/core";
+import { cn } from "@tibeb-ui/utils";
 import { cva } from "class-variance-authority";
 import type { ComponentProps } from "react";
 import { useFieldControlProps } from "../field/field.js";

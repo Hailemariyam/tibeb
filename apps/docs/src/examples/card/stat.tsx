@@ -6,8 +6,8 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@tibeb/ui";
-import { formatCurrency, formatPercent } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { formatCurrency, formatPercent } from "@tibeb-ui/utils";
 import { TrendingUp } from "lucide-react";
 
 const revenue = { current: 1_284_500, previous: 1_141_800 };

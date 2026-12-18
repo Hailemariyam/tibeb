@@ -1,5 +1,5 @@
-import { createTheme, ThemeScope, type ThemePaletteName } from "@tibeb/themes";
-import { Badge, Button } from "@tibeb/ui";
+import { createTheme, ThemeScope, type ThemePaletteName } from "@tibeb-ui/themes";
+import { Badge, Button } from "@tibeb-ui/ui";
 import { BookOpen, Bookmark } from "lucide-react";
 import { useState } from "react";
 

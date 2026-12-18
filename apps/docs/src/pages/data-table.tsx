@@ -11,7 +11,7 @@ export function DataTablePage() {
       description="A table of records people sort, search, filter, page through, rearrange, export and act on in bulk, from rows in memory or pages loaded from your API. Columns are plain TanStack Table column definitions."
     >
       <ImportSection
-        code={`import { DataTable, CsvImportDialog, createColumnHelper } from "@tibeb/tables";`}
+        code={`import { DataTable, CsvImportDialog, createColumnHelper } from "@tibeb-ui/tables";`}
       />
       <Section
         title="Search, filters and bulk actions"

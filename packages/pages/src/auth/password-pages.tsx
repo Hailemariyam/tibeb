@@ -11,9 +11,9 @@ import {
   useZodForm,
   type PasswordRule,
   type PasswordStrengthLabels,
-} from "@tibeb/forms";
-import { Button, Checkbox, Input, Link } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/forms";
+import { Button, Checkbox, Input, Link } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { ArrowLeft, CircleCheck, KeyRound, MailCheck } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { useWatch } from "react-hook-form";

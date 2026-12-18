@@ -6,9 +6,9 @@ component packages. Start from it, connect your API, and keep every screen.
 ```bash
 # From the repository root
 pnpm install
-pnpm --filter @tibeb/template-admin dev      # http://localhost:5173
-pnpm --filter @tibeb/template-admin test
-pnpm --filter @tibeb/template-admin build    # static files in dist/
+pnpm --filter @tibeb-ui/template-admin dev      # http://localhost:5173
+pnpm --filter @tibeb-ui/template-admin test
+pnpm --filter @tibeb-ui/template-admin build    # static files in dist/
 ```
 
 ## Screens
@@ -46,14 +46,14 @@ device.
 `AdminApp` also renders inside another page, as in the TIBEB docs:
 
 ```tsx
-import { AdminApp } from "@tibeb/template-admin";
+import { AdminApp } from "@tibeb-ui/template-admin";
 
 <AdminApp embedded className="h-[48rem]" />;
 ```
 
 Embedded, the theme applies to the admin only (its menus and dialogs included), the current page
 stays in memory instead of the URL, settings are not stored and keyboard shortcuts stay with the
-host page. Import `@tibeb/template-admin/styles.css` in the host's Tailwind stylesheet.
+host page. Import `@tibeb-ui/template-admin/styles.css` in the host's Tailwind stylesheet.
 
 ## Security
 

@@ -10,7 +10,7 @@ export function AreaChartPage() {
       title="Area chart"
       description="One trend with a light wash under the line, or stacked series whose top edge is the total."
     >
-      <ImportSection code={`import { AreaChart, type ChartConfig } from "@tibeb/charts";`} />
+      <ImportSection code={`import { AreaChart, type ChartConfig } from "@tibeb-ui/charts";`} />
       <Section
         title="Single series"
         description="The title names the series, so there is no legend. valueDomain lets the axis start above zero."

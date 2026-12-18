@@ -1,4 +1,4 @@
-import { Card, CardDescription, CardHeader, CardTitle } from "@tibeb/ui";
+import { Card, CardDescription, CardHeader, CardTitle } from "@tibeb-ui/ui";
 
 const variants = [
   { variant: "elevated", description: "Border and shadow. The default." },

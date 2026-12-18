@@ -1,4 +1,4 @@
-import type { SoundName } from "@tibeb/sound";
+import type { SoundName } from "@tibeb-ui/sound";
 
 import type { ReactNode } from "react";
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { toast } from "@tibeb/feedback";
+import { toast } from "@tibeb-ui/feedback";
 import {
   checkPassword,
   defaultPasswordRules,
@@ -9,10 +9,10 @@ import {
   PasswordStrength,
   type PasswordRule,
   type PasswordStrengthLabels,
-} from "@tibeb/forms";
-import { ConfirmDialog } from "@tibeb/overlays";
-import { Badge, Button } from "@tibeb/ui";
-import { formatRelativeTime } from "@tibeb/utils";
+} from "@tibeb-ui/forms";
+import { ConfirmDialog } from "@tibeb-ui/overlays";
+import { Badge, Button } from "@tibeb-ui/ui";
+import { formatRelativeTime } from "@tibeb-ui/utils";
 import { Laptop, ShieldCheck, ShieldOff, Smartphone, Tablet } from "lucide-react";
 import { useRef, useState, type ReactNode } from "react";
 import { useWatch } from "react-hook-form";

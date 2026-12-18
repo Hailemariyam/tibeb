@@ -1,8 +1,8 @@
 "use client";
 
-import { useSound } from "@tibeb/sound";
-import type { ControlSize } from "@tibeb/core";
-import { cn } from "@tibeb/utils";
+import { useSound } from "@tibeb-ui/sound";
+import type { ControlSize } from "@tibeb-ui/core";
+import { cn } from "@tibeb-ui/utils";
 import { cva } from "class-variance-authority";
 import { Check, ChevronDown, ChevronUp } from "lucide-react";
 import { Select as SelectPrimitive } from "radix-ui";

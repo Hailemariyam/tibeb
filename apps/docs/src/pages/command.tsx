@@ -21,7 +21,7 @@ export function CommandPage() {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@tibeb/overlays";`}
+} from "@tibeb-ui/overlays";`}
       />
       <Section
         title="Palette"

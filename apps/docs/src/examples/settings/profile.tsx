@@ -1,6 +1,6 @@
-import { FormField } from "@tibeb/forms";
-import { AvatarUpload, SettingsCard, SettingsForm } from "@tibeb/pages";
-import { Input } from "@tibeb/ui";
+import { FormField } from "@tibeb-ui/forms";
+import { AvatarUpload, SettingsCard, SettingsForm } from "@tibeb-ui/pages";
+import { Input } from "@tibeb-ui/ui";
 import { useEffect, useState } from "react";
 import { z } from "zod";
 import { profile as savedProfile, wait } from "./kuraz-settings";

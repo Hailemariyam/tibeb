@@ -1,4 +1,4 @@
-import { SoundProvider } from "@tibeb/sound";
+import { SoundProvider } from "@tibeb-ui/sound";
 import { render, screen, waitFor, within } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";

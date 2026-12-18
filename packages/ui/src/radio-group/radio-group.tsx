@@ -1,8 +1,8 @@
 "use client";
 
-import { useSound } from "@tibeb/sound";
-import type { Orientation } from "@tibeb/core";
-import { cn } from "@tibeb/utils";
+import { useSound } from "@tibeb-ui/sound";
+import type { Orientation } from "@tibeb-ui/core";
+import { cn } from "@tibeb-ui/utils";
 import { RadioGroup as RadioGroupPrimitive } from "radix-ui";
 import type { ComponentProps } from "react";
 import { useField, useFieldControlProps } from "../field/field.js";

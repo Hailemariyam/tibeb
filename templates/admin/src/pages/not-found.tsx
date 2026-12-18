@@ -1,4 +1,4 @@
-import { DashboardLink, DashboardPage } from "@tibeb/dashboard";
+import { DashboardLink, DashboardPage } from "@tibeb-ui/dashboard";
 import { Compass } from "lucide-react";
 
 export function NotFoundPage() {

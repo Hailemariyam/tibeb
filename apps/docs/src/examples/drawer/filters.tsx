@@ -8,7 +8,7 @@ import {
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@tibeb/overlays";
+} from "@tibeb-ui/overlays";
 import {
   Badge,
   Button,
@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
   Slider,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { SlidersHorizontal } from "lucide-react";
 import { useState, type FormEvent } from "react";
 

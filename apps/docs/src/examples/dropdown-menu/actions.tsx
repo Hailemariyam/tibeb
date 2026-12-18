@@ -10,7 +10,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
   IconButton,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { Copy, Download, Mail, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 

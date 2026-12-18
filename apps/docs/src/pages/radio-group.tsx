@@ -9,7 +9,7 @@ export function RadioGroupPage() {
       title="Radio group"
       description="Chooses exactly one option from a short list that is visible all at once."
     >
-      <ImportSection code={`import { RadioGroup, RadioGroupItem } from "@tibeb/ui";`} />
+      <ImportSection code={`import { RadioGroup, RadioGroupItem } from "@tibeb-ui/ui";`} />
       <Section title="With descriptions">
         <Example name="radio-group/basic" />
       </Section>

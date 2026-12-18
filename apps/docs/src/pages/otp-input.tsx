@@ -11,7 +11,7 @@ export function OTPInputPage() {
       description="A one-time code field with one box per character, for sign-in and payment confirmation codes."
     >
       <ImportSection
-        code={`import { OTPInput, REGEXP_ONLY_DIGITS_AND_CHARS } from "@tibeb/forms";`}
+        code={`import { OTPInput, REGEXP_ONLY_DIGITS_AND_CHARS } from "@tibeb-ui/forms";`}
       />
       <Section
         title="Confirming a payment"

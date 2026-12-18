@@ -11,7 +11,7 @@ export function FileUploaderPage() {
       description="Attach files by dragging them in or browsing. Files are checked against type, size and count, rejected files are explained, and upload progress shows per file."
     >
       <ImportSection
-        code={`import { FileUploader, getFileKey, type FileRejection } from "@tibeb/forms";`}
+        code={`import { FileUploader, getFileKey, type FileRejection } from "@tibeb-ui/forms";`}
       />
       <Section
         title="Uploading with progress"

@@ -1,5 +1,5 @@
-import { Button, SoundToggle } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Button, SoundToggle } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { navigation } from "../nav.js";

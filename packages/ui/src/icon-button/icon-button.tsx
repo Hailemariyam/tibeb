@@ -1,4 +1,4 @@
-import type { ControlSize } from "@tibeb/core";
+import type { ControlSize } from "@tibeb-ui/core";
 import type { ReactNode } from "react";
 import { Button, type ButtonProps } from "../button/button.js";
 

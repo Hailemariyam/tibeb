@@ -10,7 +10,7 @@ export function MultiStepFormPage() {
       title="Multi-step form"
       description="Splits a long form into steps. Each step is validated before moving on, values persist across steps, and the last step submits everything."
     >
-      <ImportSection code={`import { MultiStepForm, useZodForm } from "@tibeb/forms";`} />
+      <ImportSection code={`import { MultiStepForm, useZodForm } from "@tibeb-ui/forms";`} />
       <Section
         title="Merchant onboarding"
         description="Try continuing with empty fields, choosing Telebirr with a bank account number, or going back through the stepper."

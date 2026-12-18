@@ -1,13 +1,13 @@
 /*
- * Registers @tibeb/dashboard with Tailwind CSS v4 so the utility classes its components use are
+ * Registers @tibeb-ui/dashboard with Tailwind CSS v4 so the utility classes its components use are
  * generated in your stylesheet. Import it after the theme bridge and the packages it builds on:
  *
  *   @import "tailwindcss";
- *   @import "@tibeb/themes/tailwind.css";
- *   @import "@tibeb/ui/styles.css";
- *   @import "@tibeb/navigation/styles.css";
- *   @import "@tibeb/overlays/styles.css";
- *   @import "@tibeb/dashboard/styles.css";
+ *   @import "@tibeb-ui/themes/tailwind.css";
+ *   @import "@tibeb-ui/ui/styles.css";
+ *   @import "@tibeb-ui/navigation/styles.css";
+ *   @import "@tibeb-ui/overlays/styles.css";
+ *   @import "@tibeb-ui/dashboard/styles.css";
  */
 @source "./src";
 @source not "./src/**/*.test.tsx";

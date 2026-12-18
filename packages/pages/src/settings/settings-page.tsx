@@ -1,7 +1,7 @@
 "use client";
 
-import { Link } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Link } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { useId, type ReactNode } from "react";
 import { AppPage, AppPageHeader, type PageCrumb } from "../app/app-page.js";
 

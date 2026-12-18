@@ -10,7 +10,7 @@ import {
   DialogTrigger,
   Input,
   Label,
-} from "@tibeb/ui";
+} from "@tibeb-ui/ui";
 import { useState, type FormEvent } from "react";
 
 export default function DialogForm() {

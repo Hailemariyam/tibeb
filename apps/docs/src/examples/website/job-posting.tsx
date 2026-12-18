@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { JobPostingPage } from "@tibeb/pages";
-import { LinkProvider } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { JobPostingPage } from "@tibeb-ui/pages";
+import { LinkProvider } from "@tibeb-ui/ui";
 import { jobs, PreviewLink, wait } from "./kuraz-content";
 
 export default function JobPostingExample() {

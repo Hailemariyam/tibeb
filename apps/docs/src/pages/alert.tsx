@@ -11,7 +11,7 @@ export function AlertPage() {
       description="A prominent message about the page or a task, in five tones, with optional actions and dismissal."
     >
       <ImportSection
-        code={`import { Alert, AlertActions, AlertDescription, AlertTitle } from "@tibeb/feedback";`}
+        code={`import { Alert, AlertActions, AlertDescription, AlertTitle } from "@tibeb-ui/feedback";`}
       />
       <Section
         title="Tones"

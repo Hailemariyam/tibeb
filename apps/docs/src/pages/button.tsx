@@ -11,7 +11,7 @@ export function ButtonPage() {
       description="Triggers an action. Supports nine variants, density-aware sizes, icons, a focus-preserving loading state and rendering as a link."
     >
       <Section title="Import">
-        <CodeBlock label="Import" code={`import { Button } from "@tibeb/ui";`} />
+        <CodeBlock label="Import" code={`import { Button } from "@tibeb-ui/ui";`} />
       </Section>
 
       <Section title="Variants" description="Use one primary button per view for the main action.">

@@ -1,9 +1,9 @@
 "use client";
 
-import { toast } from "@tibeb/feedback";
-import { acceptsFile } from "@tibeb/forms";
-import { Avatar, AvatarFallback, AvatarImage, Button, getInitials, Spinner } from "@tibeb/ui";
-import { cn, formatFileSize } from "@tibeb/utils";
+import { toast } from "@tibeb-ui/feedback";
+import { acceptsFile } from "@tibeb-ui/forms";
+import { Avatar, AvatarFallback, AvatarImage, Button, getInitials, Spinner } from "@tibeb-ui/ui";
+import { cn, formatFileSize } from "@tibeb-ui/utils";
 import { Upload } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ChangeEvent } from "react";
 import { flushSync } from "react-dom";

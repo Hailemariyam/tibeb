@@ -11,7 +11,7 @@ export function TooltipPage() {
       description="A short text hint shown when its trigger is hovered or focused."
     >
       <ImportSection
-        code={`import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@tibeb/ui";`}
+        code={`import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@tibeb-ui/ui";`}
       />
       <Section title="Examples">
         <Example name="tooltip/basic" />

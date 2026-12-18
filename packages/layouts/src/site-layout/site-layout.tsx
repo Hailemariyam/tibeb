@@ -1,7 +1,7 @@
 "use client";
 
-import { IconButton, Link } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { IconButton, Link } from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import { Menu, X } from "lucide-react";
 import {
   useId,

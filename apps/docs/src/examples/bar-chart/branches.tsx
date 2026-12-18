@@ -1,4 +1,4 @@
-import { BarChart } from "@tibeb/charts";
+import { BarChart } from "@tibeb-ui/charts";
 
 // Ranked, so the reader compares lengths against one baseline.
 const branches = [

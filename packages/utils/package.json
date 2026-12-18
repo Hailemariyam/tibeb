@@ -1,5 +1,5 @@
 {
-  "name": "@tibeb/utils",
+  "name": "@tibeb-ui/utils",
   "version": "0.2.0",
   "description": "Framework-agnostic helpers for TIBEB: class merging, locale-aware formatting and type-safe utilities.",
   "license": "MIT",
@@ -16,7 +16,7 @@
   "sideEffects": false,
   "exports": {
     ".": {
-      "@tibeb/source": "./src/index.ts",
+      "@tibeb-ui/source": "./src/index.ts",
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
@@ -40,9 +40,9 @@
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {
-    "@tibeb/eslint-config": "workspace:*",
-    "@tibeb/tsconfig": "workspace:*",
-    "@tibeb/vitest-config": "workspace:*",
+    "@tibeb-ui/eslint-config": "workspace:*",
+    "@tibeb-ui/tsconfig": "workspace:*",
+    "@tibeb-ui/vitest-config": "workspace:*",
     "eslint": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

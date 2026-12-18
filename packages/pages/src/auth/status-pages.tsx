@@ -1,9 +1,17 @@
 "use client";
 
-import { Form, FormField, FormSubmit, PasswordInput, useZodForm } from "@tibeb/forms";
-import { useCopyToClipboard, useNow } from "@tibeb/hooks";
-import { Avatar, AvatarFallback, AvatarImage, Button, getInitials, Link, Spinner } from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+import { Form, FormField, FormSubmit, PasswordInput, useZodForm } from "@tibeb-ui/forms";
+import { useCopyToClipboard, useNow } from "@tibeb-ui/hooks";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+  Button,
+  getInitials,
+  Link,
+  Spinner,
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   Check,
   CircleAlert,

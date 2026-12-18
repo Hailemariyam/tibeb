@@ -27,14 +27,14 @@ Every package exports a custom condition first:
 ```json
 "exports": {
   ".": {
-    "@tibeb/source": "./src/index.ts",
+    "@tibeb-ui/source": "./src/index.ts",
     "types": "./dist/index.d.ts",
     "import": "./dist/index.js"
   }
 }
 ```
 
-- **Inside the monorepo** (Vite dev server, Vitest, `tsc --noEmit`), the `@tibeb/source`
+- **Inside the monorepo** (Vite dev server, Vitest, `tsc --noEmit`), the `@tibeb-ui/source`
   condition resolves packages to their TypeScript sources. Editing a package hot-reloads the docs,
   and tests and type checks never need a prior build.
 - **Builds** (`tsconfig.build.json`) clear `customConditions`, so `tsc` resolves sibling packages
@@ -45,18 +45,18 @@ Source files import siblings with `.js` extensions (NodeNext resolution), so the
 in Node, Vite and Next.js without a bundler rewriting specifiers.
 
 Turborepo's `transit` task makes `lint`, `typecheck` and `test` cache keys depend on the
-sources of upstream packages, so a change in `@tibeb/utils` invalidates `@tibeb/ui`'s test cache.
+sources of upstream packages, so a change in `@tibeb-ui/utils` invalidates `@tibeb-ui/ui`'s test cache.
 
 ## CSS distribution
 
 TIBEB does not ship a precompiled stylesheet. Instead:
 
-1. `@tibeb/themes/tailwind.css` maps `--tb-*` variables to Tailwind theme keys
+1. `@tibeb-ui/themes/tailwind.css` maps `--tb-*` variables to Tailwind theme keys
    (`bg-primary`, `h-control-md`, `p-card`, `rounded-lg`, `shadow-sm`, …).
 2. Each UI package ships `styles.css` containing `@source "./src"`, which tells the consumer's
    Tailwind build to scan that package. Consumers add one `@import` per UI package.
 3. Token values come from `ThemeProvider` at runtime, or from the generated
-   `@tibeb/themes/tokens.css` for CSS-only usage.
+   `@tibeb-ui/themes/tokens.css` for CSS-only usage.
 
 Components only use semantic utilities, so switching theme, mode, radius or density changes CSS
 variables and nothing else.
@@ -107,7 +107,7 @@ variables and nothing else.
   widgets. They are presentation only: the server must authorize every request.
 - Every overlay inside the shell (menus, selects, dialogs, popovers, tooltips, the command
   palette, the drawers) portals into the shell's root through `PortalContainerProvider` from
-  `@tibeb/ui`, so a `scopeTheme` reaches them, including those inside application pages. Widget layouts reconcile with the configuration, so widgets added
+  `@tibeb-ui/ui`, so a `scopeTheme` reaches them, including those inside application pages. Widget layouts reconcile with the configuration, so widgets added
   later appear for people with saved layouts.
 
 ## Admin template
@@ -127,14 +127,14 @@ variables and nothing else.
 
 ## Pages and layouts
 
-- `@tibeb/pages` holds complete pages; `@tibeb/layouts` holds the frames around them. A page
+- `@tibeb-ui/pages` holds complete pages; `@tibeb-ui/layouts` holds the frames around them. A page
   never assumes its frame, so a login page works in `AuthLayout`, a dialog or an app's own
   shell.
 - Pages are backend-free. Each action is an async callback with a typed payload: resolving
   moves the page on, throwing an `Error` shows its message (in the form's submit error or a
   status line). Pages never store tokens, call an API or read the URL; one-time code and
   lockout timing come from the app (`resendCooldown`, `unlockAt`).
-- Navigation goes through `LinkProvider` in `@tibeb/ui`: its `linkComponent` receives `href`
+- Navigation goes through `LinkProvider` in `@tibeb-ui/ui`: its `linkComponent` receives `href`
   and every anchor prop. `Link` renders it (or a plain anchor without a provider), and
   button-styled links use `<Button asChild><Link unstyled>`, so a client router handles every
   link. Pages, blocks and layouts share this one provider; the dashboard shell keeps its own
@@ -143,7 +143,7 @@ variables and nothing else.
 - Layouts use container queries (`@container/auth`, `@container/status`), so they fit a docs
   example or a split view as well as a full window. Page and layout roots are `w-full`,
   because an element with inline-size containment has no intrinsic width of its own.
-- `@tibeb/blocks` holds full-width website sections. Each is a `Section`: a `section` named by
+- `@tibeb-ui/blocks` holds full-width website sections. Each is a `Section`: a `section` named by
   its heading (so a region landmark), with a `tone` band and a `@container/section`, so blocks
   respond to their own width. Blocks take content and data, never fetch; actions are links
   (through `LinkProvider`) or callbacks such as `onSubscribe` and a plan's `onSelect`.
@@ -200,7 +200,7 @@ variables and nothing else.
 - Focus: components use `outline` with the `ring` token, which also works in forced-colors mode.
 - Motion: transitions are removed and spinners slow down under `prefers-reduced-motion`.
 - Direction: components use logical properties (`ps-`, `me-`, `start-`) and flip directional
-  icons with `rtl:rotate-180`. `DirectionProvider` (in `@tibeb/ui`) sets `<html dir>` and gives
+  icons with `rtl:rotate-180`. `DirectionProvider` (in `@tibeb-ui/ui`) sets `<html dir>` and gives
   Radix components the direction for arrow keys; custom keyboard handlers read
   `getComputedStyle(element).direction`. Every docs page is scanned right to left in e2e.
 

@@ -10,7 +10,7 @@ import {
   type AnalyticsPeriod,
   type BreakdownItem,
   type DateRange,
-} from "@tibeb/pages";
+} from "@tibeb-ui/pages";
 
 /** The docs pin "today", so screenshots and tests see the same numbers. */
 export const TODAY = new Date(2026, 11, 16);

@@ -10,7 +10,7 @@ export function IconButtonPage() {
       title="Icon button"
       description="A square button with only an icon. Its label is required, so it always has an accessible name."
     >
-      <ImportSection code={`import { IconButton } from "@tibeb/ui";`} />
+      <ImportSection code={`import { IconButton } from "@tibeb-ui/ui";`} />
       <Section
         title="With tooltips"
         description="Show the label in a tooltip so sighted pointer users can discover what each icon does."

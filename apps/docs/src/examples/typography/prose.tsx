@@ -1,4 +1,4 @@
-import { Link, LinkProvider, Prose } from "@tibeb/ui";
+import { Link, LinkProvider, Prose } from "@tibeb-ui/ui";
 import { PreviewLink } from "../website/kuraz-content";
 
 // Content from a CMS or Markdown: Prose styles elements it didn't render.

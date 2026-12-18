@@ -2,7 +2,7 @@
 // Verifies built packages the way a consumer would see them. Run after `pnpm build`.
 //
 //  1. Every `exports` target (except the internal source condition) exists on disk.
-//  2. The `@tibeb/source` condition is listed first and points at a real file.
+//  2. The `@tibeb-ui/source` condition is listed first and points at a real file.
 //  3. Every built entry point imports under plain Node ESM resolution, which catches
 //     missing `.js` extensions and broken dependency declarations.
 //  4. Every source module that starts with "use client" keeps the directive in dist,
@@ -15,7 +15,7 @@ import { pathToFileURL } from "node:url";
 
 const root = new URL("..", import.meta.url).pathname;
 const packagesDir = join(root, "packages");
-const SOURCE_CONDITION = "@tibeb/source";
+const SOURCE_CONDITION = "@tibeb-ui/source";
 
 const failures = [];
 const fail = (pkg, message) => failures.push(`${pkg}: ${message}`);

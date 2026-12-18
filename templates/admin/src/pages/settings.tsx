@@ -1,5 +1,5 @@
-import { DashboardLink, DashboardPage } from "@tibeb/dashboard";
-import { cn } from "@tibeb/utils";
+import { DashboardLink, DashboardPage } from "@tibeb-ui/dashboard";
+import { cn } from "@tibeb-ui/utils";
 import {
   BellRing,
   Blocks,

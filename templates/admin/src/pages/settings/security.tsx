@@ -1,7 +1,7 @@
-import { toast } from "@tibeb/feedback";
-import { Form, FormField, FormSubmit, OTPInput, useZodForm } from "@tibeb/forms";
-import { useConfirm } from "@tibeb/overlays";
-import { downloadFile } from "@tibeb/tables";
+import { toast } from "@tibeb-ui/feedback";
+import { Form, FormField, FormSubmit, OTPInput, useZodForm } from "@tibeb-ui/forms";
+import { useConfirm } from "@tibeb-ui/overlays";
+import { downloadFile } from "@tibeb-ui/tables";
 import {
   Badge,
   Button,
@@ -21,8 +21,8 @@ import {
   Progress,
   Switch,
   type ProgressTone,
-} from "@tibeb/ui";
-import { cn } from "@tibeb/utils";
+} from "@tibeb-ui/ui";
+import { cn } from "@tibeb-ui/utils";
 import {
   CircleCheck,
   Circle,

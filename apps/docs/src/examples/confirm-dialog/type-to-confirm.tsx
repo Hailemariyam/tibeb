@@ -1,6 +1,6 @@
-import { toast } from "@tibeb/feedback";
-import { ConfirmDialog } from "@tibeb/overlays";
-import { Button } from "@tibeb/ui";
+import { toast } from "@tibeb-ui/feedback";
+import { ConfirmDialog } from "@tibeb-ui/overlays";
+import { Button } from "@tibeb-ui/ui";
 
 function wait(ms: number) {
   return new Promise<void>((resolve) => setTimeout(resolve, ms));

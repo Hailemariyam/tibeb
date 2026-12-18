@@ -1,5 +1,5 @@
-import { AreaChart, type ChartConfig } from "@tibeb/charts";
-import { formatCurrency } from "@tibeb/utils";
+import { AreaChart, type ChartConfig } from "@tibeb-ui/charts";
+import { formatCurrency } from "@tibeb-ui/utils";
 
 const months = [
   { month: "Jul", sme: 182, agriculture: 96, housing: 64, personal: 41 },

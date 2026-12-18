@@ -1,7 +1,7 @@
 "use client";
 
-import { Button, useDirection } from "@tibeb/ui";
-import { cn, formatNumber } from "@tibeb/utils";
+import { Button, useDirection } from "@tibeb-ui/ui";
+import { cn, formatNumber } from "@tibeb-ui/utils";
 import { BarChart3, Table2 } from "lucide-react";
 import { useId, useState, type ReactNode } from "react";
 import type { ResolvedSeries } from "./config.js";

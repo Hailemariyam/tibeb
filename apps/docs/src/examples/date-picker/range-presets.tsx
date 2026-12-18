@@ -1,5 +1,5 @@
-import { DateRangePicker, type DateRangeValue } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
+import { DateRangePicker, type DateRangeValue } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
 import {
   differenceInCalendarDays,
   endOfMonth,

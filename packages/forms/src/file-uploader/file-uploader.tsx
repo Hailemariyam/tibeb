@@ -1,9 +1,9 @@
 "use client";
 
-import { useControllableState } from "@tibeb/hooks";
-import { useSound } from "@tibeb/sound";
-import { Button, IconButton, Progress, useField, useFieldControlProps } from "@tibeb/ui";
-import { cn, formatFileSize, formatPercent } from "@tibeb/utils";
+import { useControllableState } from "@tibeb-ui/hooks";
+import { useSound } from "@tibeb-ui/sound";
+import { Button, IconButton, Progress, useField, useFieldControlProps } from "@tibeb-ui/ui";
+import { cn, formatFileSize, formatPercent } from "@tibeb-ui/utils";
 import {
   CircleCheck,
   File as FileIcon,

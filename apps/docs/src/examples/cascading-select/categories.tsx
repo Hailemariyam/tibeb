@@ -1,5 +1,5 @@
-import { CascadingSelect, type CascadeOption } from "@tibeb/forms";
-import { Field, FieldDescription, FieldLabel } from "@tibeb/ui";
+import { CascadingSelect, type CascadeOption } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldLabel } from "@tibeb-ui/ui";
 import { useState } from "react";
 
 const categories: CascadeOption[] = [
