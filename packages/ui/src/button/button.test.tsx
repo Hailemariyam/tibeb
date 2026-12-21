@@ -38,11 +38,11 @@ describe("Button", () => {
     );
     const button = screen.getByRole("button");
     expect(button).toHaveClass("bg-destructive", "h-control-lg", "px-10");
-    expect(button).not.toHaveClass("px-5");
+    expect(button).not.toHaveClass("px-6");
   });
 
   it("exposes variant classes for other elements", () => {
-    expect(buttonVariants({ variant: "outline", size: "sm" })).toContain("border-input");
+    expect(buttonVariants({ variant: "outline", size: "sm" })).toContain("border-border");
   });
 
   it("does not fire onClick when disabled", async () => {
@@ -121,7 +121,7 @@ describe("Button", () => {
     );
     const link = screen.getByRole("link", { name: "Read the docs" });
     expect(link).toHaveAttribute("href", "/docs");
-    expect(link).toHaveClass("border-input");
+    expect(link).toHaveClass("border-border");
     expect(link).toContainElement(screen.getByTestId("icon"));
   });
 

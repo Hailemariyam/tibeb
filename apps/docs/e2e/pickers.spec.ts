@@ -126,8 +126,12 @@ test("OTP input reports a wrong code, then confirms the payment", async ({ page 
   await expect(input).toHaveAttribute("aria-invalid", "true");
   await expect(input).toHaveAccessibleDescription(/That code is not right/);
 
-  await input.fill("");
+  // Clear the code as a person would. `fill("")` races input-otp, which moves the selection to
+  // the last box when the field regains focus, and then deletes only one digit.
   await input.click();
+  await page.keyboard.press("ControlOrMeta+a");
+  await page.keyboard.press("Backspace");
+  await expect(input).toHaveValue("");
   await page.keyboard.type("246810");
   await expect(page.getByText("ETB 2,450.00 paid to Selam Coffee")).toBeVisible();
   await expect(input).toBeDisabled();

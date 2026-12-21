@@ -1,5 +1,5 @@
-import { CodeBlock, InlineCode } from "../components/code-block.js";
-import { DocPage, Section } from "../components/doc-page.js";
+import { InlineCode } from "../components/code-block.js";
+import { DocPage, ImportSection, Section } from "../components/doc-page.js";
 import { Example } from "../components/example.js";
 import { PropsTable } from "../components/props-table.js";
 
@@ -10,10 +10,8 @@ export function CardPage() {
       title="Card"
       description="Groups related content and actions. Built from composable parts whose padding follows the theme density."
     >
-      <Section title="Import">
-        <CodeBlock
-          label="Import"
-          code={`import {
+      <ImportSection
+        code={`import {
   Card,
   CardAction,
   CardContent,
@@ -22,8 +20,7 @@ export function CardPage() {
   CardHeader,
   CardTitle,
 } from "@tibeb-ui/ui";`}
-        />
-      </Section>
+      />
       <Section title="Basic card">
         <Example name="card/basic" />
       </Section>

@@ -23,7 +23,7 @@ const packages = [
   },
   {
     name: "@tibeb-ui/themes",
-    purpose: "Design tokens, 10 presets, theme engine and contrast audit",
+    purpose: "Design tokens, 11 presets, theme engine and contrast audit",
     phase: 1,
   },
   {

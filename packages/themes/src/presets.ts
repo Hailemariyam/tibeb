@@ -8,6 +8,7 @@ import type {
 import { MONO_FALLBACK, SERIF_FALLBACK, fontStack } from "./fonts.js";
 
 export const themePresetNames = [
+  "neutral",
   "modern-saas",
   "enterprise",
   "minimal",
@@ -62,6 +63,75 @@ function typography(
     ...rest,
   };
 }
+
+const neutral: ThemePreset = {
+  name: "neutral",
+  label: "Neutral",
+  description:
+    "The default. Near-black on white, quiet grays and one blue accent. Content leads; the interface recedes.",
+  light: {
+    colors: {
+      background: "#FFFFFF",
+      foreground: "#0A0A0A",
+      surface: "#FFFFFF",
+      surfaceForeground: "#0A0A0A",
+      primary: "#171717",
+      primaryForeground: "#FAFAFA",
+      secondary: "#525252",
+      secondaryForeground: "#FFFFFF",
+      accent: "#2563EB",
+      accentForeground: "#FFFFFF",
+      muted: "#F5F5F5",
+      mutedForeground: "#666666",
+      border: "#E5E5E5",
+      input: "#8C8C8C",
+      ring: "#171717",
+      success: "#15803D",
+      successForeground: "#FFFFFF",
+      warning: "#B45309",
+      warningForeground: "#FFFFFF",
+      destructive: "#DC2626",
+      destructiveForeground: "#FFFFFF",
+      info: "#0369A1",
+      infoForeground: "#FFFFFF",
+    },
+  },
+  dark: {
+    colors: {
+      background: "#0A0A0A",
+      foreground: "#FAFAFA",
+      surface: "#171717",
+      surfaceForeground: "#FAFAFA",
+      primary: "#E5E5E5",
+      primaryForeground: "#171717",
+      secondary: "#A3A3A3",
+      secondaryForeground: "#0A0A0A",
+      accent: "#60A5FA",
+      accentForeground: "#0A0A0A",
+      muted: "#262626",
+      mutedForeground: "#A3A3A3",
+      border: "#2A2A2A",
+      input: "#6E6E6E",
+      ring: "#D4D4D4",
+      success: "#4ADE80",
+      successForeground: "#0A0A0A",
+      warning: "#FBBF24",
+      warningForeground: "#0A0A0A",
+      destructive: "#F87171",
+      destructiveForeground: "#0A0A0A",
+      info: "#38BDF8",
+      infoForeground: "#0A0A0A",
+    },
+  },
+  typography: typography("Geist", {
+    headingWeight: 600,
+    headingLetterSpacing: "-0.025em",
+    monoFontFamily: fontStack("Geist Mono", MONO_FALLBACK),
+  }),
+  radius: "medium",
+  density: "comfortable",
+  elevation: "soft",
+};
 
 const modernSaas: ThemePreset = {
   name: "modern-saas",
@@ -718,6 +788,7 @@ const customBrand: ThemePreset = {
 };
 
 export const themePresets: Readonly<Record<ThemePresetName, ThemePreset>> = {
+  neutral,
   "modern-saas": modernSaas,
   enterprise,
   minimal,

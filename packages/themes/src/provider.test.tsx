@@ -49,7 +49,7 @@ describe("ThemeProvider", () => {
     const style = container.querySelector("style[data-tibeb-theme]");
     expect(style?.textContent).toContain("--tb-primary");
     expect(document.documentElement).toHaveClass("dark");
-    expect(document.documentElement.dataset.theme).toBe("modern-saas");
+    expect(document.documentElement.dataset.theme).toBe("neutral");
     expect(screen.getByLabelText("resolved")).toHaveTextContent("dark");
   });
 

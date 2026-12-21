@@ -9,7 +9,7 @@ export const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"
 export type Dir = "ltr" | "rtl";
 
 /** Applies a color mode, docs theme and text direction before any page script runs. */
-export async function applyTheme(page: Page, mode: Mode, preset = "modern-saas", dir: Dir = "ltr") {
+export async function applyTheme(page: Page, mode: Mode, preset = "neutral", dir: Dir = "ltr") {
   await page.addInitScript(
     ([storedMode, storedPreset, storedDir]) => {
       window.localStorage.setItem("tibeb-docs-mode", storedMode);
@@ -29,7 +29,8 @@ export async function applyTheme(page: Page, mode: Mode, preset = "modern-saas",
 
 /** Every documentation route, read from the sidebar so new pages are covered automatically. */
 export async function readRoutes(page: Page): Promise<string[]> {
-  await page.goto("./");
+  // The home page has no sidebar, so read it from the first docs page.
+  await page.goto("./#/introduction");
   // A CSS locator also finds the sidebar when it is hidden on small screens.
   const links = page.locator('nav[aria-label="Documentation"] a[href^="#/"]');
   const hrefs = await links.evaluateAll((elements) =>

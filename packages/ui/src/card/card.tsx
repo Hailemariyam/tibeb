@@ -48,7 +48,7 @@ export function CardTitle({ as: Comp = "h3", className, ...props }: CardTitlePro
     <Comp
       data-slot="card-title"
       className={cn(
-        "font-heading text-lg leading-snug [font-weight:var(--tb-heading-weight)] tracking-[var(--tb-heading-tracking)]",
+        "font-heading text-base leading-snug [font-weight:var(--tb-heading-weight)] tracking-[var(--tb-heading-tracking)]",
         className,
       )}
       {...props}

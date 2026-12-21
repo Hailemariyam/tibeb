@@ -1,5 +1,4 @@
-import { CodeBlock } from "../components/code-block.js";
-import { DocPage, Section } from "../components/doc-page.js";
+import { DocPage, ImportSection, Section } from "../components/doc-page.js";
 import { Example } from "../components/example.js";
 import { PropsTable } from "../components/props-table.js";
 
@@ -10,9 +9,7 @@ export function BadgePage() {
       title="Badge"
       description="A compact label for status, category or count. Eight tones in solid, soft and outline appearances."
     >
-      <Section title="Import">
-        <CodeBlock label="Import" code={`import { Badge } from "@tibeb-ui/ui";`} />
-      </Section>
+      <ImportSection code={`import { Badge } from "@tibeb-ui/ui";`} />
       <Section title="Tones">
         <Example name="badge/tones" />
       </Section>

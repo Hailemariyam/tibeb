@@ -31,9 +31,18 @@ for (const mode of modes) {
   }
 }
 
+test("the home page passes WCAG 2.2 AA checks in both modes", async ({ page }) => {
+  for (const mode of modes) {
+    await applyTheme(page, mode);
+    await openRoute(page, "#/");
+    expect.soft(await scan(page), `home (${mode})`).toEqual([]);
+  }
+});
+
 // The unit-level contrast audit measures token pairs; this checks the rendered result for every
 // preset on the pages that use the most tone combinations.
 const presets = [
+  "neutral",
   "modern-saas",
   "enterprise",
   "minimal",

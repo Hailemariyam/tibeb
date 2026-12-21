@@ -99,7 +99,7 @@ test("the theme builder previews, audits, exports and applies a brand", async ({
   await expect(page.getByRole("region", { name: "Theme configuration" })).toContainText(
     'primary: "#0A7D4F"',
   );
-  expect(await rootVariable(page, "--tb-primary")).toBe("#2563EB");
+  expect(await rootVariable(page, "--tb-primary")).toBe("#171717");
 
   // Type and border tokens.
   await page.getByRole("combobox", { name: "Base text size" }).click();
@@ -125,7 +125,7 @@ test("the theme builder previews, audits, exports and applies a brand", async ({
     page.getByText("Brand colors and type from the theme builder are applied."),
   ).toBeVisible();
   await page.getByRole("button", { name: "Reset to defaults" }).click();
-  expect(await rootVariable(page, "--tb-primary")).toBe("#2563EB");
+  expect(await rootVariable(page, "--tb-primary")).toBe("#171717");
 });
 
 test("the theme builder warns before applying colors that fail contrast", async ({ page }) => {

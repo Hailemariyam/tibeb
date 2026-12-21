@@ -24,17 +24,19 @@ export function DocsSearch({ currentPath }: { currentPath: string }) {
   return (
     <>
       <Button
-        variant="outline"
+        variant="secondary"
         size="sm"
         aria-keyshortcuts={isApplePlatform() ? "Meta+K" : "Control+K"}
-        className="w-9 justify-start px-0 text-muted-foreground max-sm:justify-center sm:w-56 sm:px-3"
+        className="w-9 justify-start bg-muted px-0 font-normal text-muted-foreground shadow-none hover:bg-muted hover:text-foreground max-sm:justify-center sm:w-44 sm:px-3 xl:w-64"
         onClick={() => setOpen(true)}
       >
         <Search aria-hidden="true" />
-        <span className="max-sm:sr-only">Search docs</span>
+        <span className="max-sm:sr-only">
+          Search<span className="hidden xl:inline"> documentation</span>…
+        </span>
         <kbd
           aria-hidden="true"
-          className="ms-auto hidden rounded border bg-muted px-1.5 font-sans text-xs sm:inline"
+          className="ms-auto hidden h-5 items-center rounded border bg-background px-1.5 font-sans text-[0.6875rem] font-medium sm:inline-flex"
         >
           {shortcut}
         </kbd>

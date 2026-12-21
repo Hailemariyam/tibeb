@@ -99,6 +99,7 @@ const HeadingTextPage = page(() => import("./pages/heading-text.js"), "HeadingTe
 const IconButtonPage = page(() => import("./pages/icon-button.js"), "IconButtonPage");
 const InstallationPage = page(() => import("./pages/installation.js"), "InstallationPage");
 const IntroductionPage = page(() => import("./pages/introduction.js"), "IntroductionPage");
+export const HomePage = page(() => import("./pages/home.js"), "HomePage");
 const LayoutPage = page(() => import("./pages/layout.js"), "LayoutPage");
 const MultiStepFormPage = page(() => import("./pages/multi-step-form.js"), "MultiStepFormPage");
 const MultiSelectPage = page(() => import("./pages/multi-select.js"), "MultiSelectPage");
@@ -143,7 +144,7 @@ export const navigation: NavGroup[] = [
   {
     title: "Getting started",
     items: [
-      { title: "Introduction", path: "/", component: IntroductionPage },
+      { title: "Introduction", path: "/introduction", component: IntroductionPage },
       { title: "Installation", path: "/getting-started/installation", component: InstallationPage },
       { title: "Theming", path: "/getting-started/theming", component: ThemingPage },
       {
@@ -341,4 +342,13 @@ export const routes: NavItem[] = navigation.flatMap((group) => group.items);
 
 export function findRoute(path: string): NavItem | undefined {
   return routes.find((route) => route.path === path);
+}
+
+/** The pages before and after `path` in sidebar order, for previous/next links. */
+export function adjacentPages(path: string): { previous?: NavItem; next?: NavItem } {
+  const index = routes.findIndex((route) => route.path === path);
+  if (index === -1) return {};
+  const previous = routes[index - 1];
+  const next = routes[index + 1];
+  return { ...(previous ? { previous } : {}), ...(next ? { next } : {}) };
 }

@@ -26,7 +26,7 @@ test("docs search opens with Ctrl+K and moves focus to the chosen page", async (
 
 test("docs search items can be chosen with the mouse", async ({ page }) => {
   await openRoute(page, "#/components/button");
-  await page.getByRole("button", { name: "Search docs" }).click();
+  await page.getByRole("button", { name: /^Search/ }).click();
   await page.getByRole("combobox", { name: "Search documentation" }).fill("stepper");
   await page.getByRole("option", { name: "Stepper" }).click();
   await expect(page).toHaveURL(/#\/components\/stepper$/);
@@ -35,7 +35,7 @@ test("docs search items can be chosen with the mouse", async ({ page }) => {
 
 test("docs search returns focus to the opener when dismissed", async ({ page }) => {
   await openRoute(page, "#/components/button");
-  const opener = page.getByRole("button", { name: "Search docs" });
+  const opener = page.getByRole("button", { name: /^Search/ });
   await opener.click();
   await expect(page.getByRole("dialog", { name: "Search documentation" })).toBeVisible();
   await page.keyboard.press("Escape");

@@ -1,5 +1,5 @@
-import { CodeBlock, InlineCode } from "../components/code-block.js";
-import { DocPage, Section } from "../components/doc-page.js";
+import { InlineCode } from "../components/code-block.js";
+import { DocPage, ImportSection, Section } from "../components/doc-page.js";
 import { Example } from "../components/example.js";
 import { PropsTable } from "../components/props-table.js";
 
@@ -10,9 +10,7 @@ export function ButtonPage() {
       title="Button"
       description="Triggers an action. Supports nine variants, density-aware sizes, icons, a focus-preserving loading state and rendering as a link."
     >
-      <Section title="Import">
-        <CodeBlock label="Import" code={`import { Button } from "@tibeb-ui/ui";`} />
-      </Section>
+      <ImportSection code={`import { Button } from "@tibeb-ui/ui";`} />
 
       <Section title="Variants" description="Use one primary button per view for the main action.">
         <Example name="button/variants" />

@@ -1,5 +1,5 @@
-import { CodeBlock, InlineCode } from "../components/code-block.js";
-import { DocPage, Section } from "../components/doc-page.js";
+import { InlineCode } from "../components/code-block.js";
+import { DocPage, ImportSection, Section } from "../components/doc-page.js";
 import { Example } from "../components/example.js";
 import { PropsTable } from "../components/props-table.js";
 
@@ -10,9 +10,7 @@ export function SpinnerPage() {
       title="Spinner"
       description="An indeterminate loading indicator that inherits the current text color."
     >
-      <Section title="Import">
-        <CodeBlock label="Import" code={`import { Spinner } from "@tibeb-ui/ui";`} />
-      </Section>
+      <ImportSection code={`import { Spinner } from "@tibeb-ui/ui";`} />
       <Section title="Sizes">
         <Example name="spinner/sizes" />
       </Section>

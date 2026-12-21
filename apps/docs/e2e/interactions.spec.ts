@@ -105,7 +105,7 @@ test("tabs move with arrow keys", async ({ page }) => {
 test("pagination links keep the docs route", async ({ page }) => {
   await openRoute(page, "#/components/pagination");
   // Starts on page 6 with no siblings: 1 … 6 … 12.
-  await page.getByRole("link", { name: "Next" }).click();
+  await page.getByRole("link", { name: "Next", exact: true }).click();
   await expect(page).toHaveURL(/#\/components\/pagination\?page=7$/);
   await expect(page.locator("#page-title")).toHaveText("Pagination");
   await expect(page.getByRole("link", { name: "Page 7" })).toHaveAttribute("aria-current", "page");

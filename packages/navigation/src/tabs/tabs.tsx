@@ -61,8 +61,8 @@ const listStyles: Record<TabsVariant, Record<Orientation, string>> = {
   },
   segmented: {
     horizontal:
-      "inline-flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-muted p-1",
-    vertical: "flex w-fit flex-col items-stretch gap-1 rounded-lg bg-muted p-1",
+      "inline-flex w-fit max-w-full items-center gap-1 overflow-x-auto rounded-lg bg-muted p-[3px]",
+    vertical: "flex w-fit flex-col items-stretch gap-1 rounded-lg bg-muted p-[3px]",
   },
 };
 
@@ -87,9 +87,9 @@ const triggerStyles: Record<TabsVariant, Record<Orientation, string>> = {
   },
   segmented: {
     horizontal:
-      "rounded-md px-3 py-1.5 data-[state=active]:bg-surface data-[state=active]:text-surface-foreground data-[state=active]:shadow-xs",
+      "rounded-md px-3 py-1.5 data-[state=active]:bg-surface data-[state=active]:text-surface-foreground data-[state=active]:shadow-sm",
     vertical:
-      "justify-start rounded-md px-3 py-1.5 data-[state=active]:bg-surface data-[state=active]:text-surface-foreground data-[state=active]:shadow-xs",
+      "justify-start rounded-md px-3 py-1.5 data-[state=active]:bg-surface data-[state=active]:text-surface-foreground data-[state=active]:shadow-sm",
   },
 };
 
