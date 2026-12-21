@@ -37,7 +37,7 @@ landing page, from the hero to pricing, team, portfolio and the closing call to 
 | `@tibeb-ui/core`         | Shared types, component contracts, theme interfaces                                      | Available |
 | `@tibeb-ui/utils`        | `cn`, locale-aware formatting (incl. Ethiopian calendar), guards                         | Available |
 | `@tibeb-ui/hooks`        | Controllable state, media queries, disclosure, clipboard, scroll spy                     | Available |
-| `@tibeb-ui/themes`       | Tokens, 10 presets, `createTheme`, `ThemeProvider`, contrast audit                       | Available |
+| `@tibeb-ui/themes`       | Tokens, 11 presets, `createTheme`, `ThemeProvider`, contrast audit                       | Available |
 | `@tibeb-ui/ui`           | Actions, form controls, overlays, data display (24 components)                           | Available |
 | `@tibeb-ui/navigation`   | Tabs, breadcrumbs, pagination, stepper, navigation (mega) menu                           | Available |
 | `@tibeb-ui/feedback`     | Alerts, toasts with a `toast()` API, empty states                                        | Available |
@@ -102,7 +102,7 @@ import { createTheme, ThemeProvider } from "@tibeb-ui/themes";
 import { Button } from "@tibeb-ui/ui";
 
 const theme = createTheme({
-  preset: "modern-saas",
+  preset: "neutral",
   appearance: { radius: "medium", density: "comfortable" },
   colors: { primary: "#2563EB" },
 });

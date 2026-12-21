@@ -49,7 +49,7 @@ export interface DocsThemeSettings {
 }
 
 export const DEFAULT_SETTINGS: DocsThemeSettings = {
-  preset: "modern-saas",
+  preset: "neutral",
   radius: "preset",
   density: "preset",
   elevation: "preset",

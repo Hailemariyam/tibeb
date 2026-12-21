@@ -22,7 +22,7 @@ export interface CreateThemeOptions {
   name?: string;
   /** Display name. Defaults to the preset label. */
   label?: string;
-  /** The preset to start from. Defaults to `modern-saas`. */
+  /** The preset to start from. Defaults to `neutral`. */
   preset?: ThemePresetName;
   appearance?: {
     /** The starting mode when the user has no stored preference. Defaults to `system`. */
@@ -195,14 +195,14 @@ function resolveTypography(
  *
  * @example
  * const theme = createTheme({
- *   preset: "modern-saas",
+ *   preset: "neutral",
  *   appearance: { mode: "light", radius: "medium", density: "comfortable" },
  *   colors: { primary: "#2563EB" },
  *   typography: { fontFamily: "Inter" },
  * });
  */
 export function createTheme(options: CreateThemeOptions = {}): Theme {
-  const presetName = options.preset ?? "modern-saas";
+  const presetName = options.preset ?? "neutral";
   if (!isThemePresetName(presetName)) {
     throw new Error(`[tibeb] Unknown theme preset "${String(presetName)}".`);
   }

@@ -6,9 +6,9 @@ import { themePresets } from "./presets.js";
 describe("createTheme", () => {
   it("defaults to the Modern SaaS preset in system mode", () => {
     const theme = createTheme();
-    expect(theme.name).toBe("modern-saas");
+    expect(theme.name).toBe("neutral");
     expect(theme.defaultMode).toBe("system");
-    expect(theme.light.colors).toEqual(themePresets["modern-saas"].light.colors);
+    expect(theme.light.colors).toEqual(themePresets.neutral.light.colors);
     expect(theme.shape).toEqual({ radius: "0.5rem", radiusName: "medium", borderWidth: "1px" });
     expect(theme.typography).toMatchObject({ fontSize: "1rem", fontWeight: 400 });
     expect(theme.customModes).toEqual({});
@@ -59,7 +59,7 @@ describe("createTheme", () => {
       colors: { primary: "#7C3AED", warning: "#FBBF24", background: "#FFFFF0" },
     });
     const dark = theme.dark.colors;
-    expect(dark.background).toBe(themePresets["modern-saas"].dark.colors.background);
+    expect(dark.background).toBe(themePresets.neutral.dark.colors.background);
     // Violet-600 is too dark for links on the dark page, so it is lightened just enough.
     expect(contrastRatio("#7C3AED", dark.background)).toBeLessThan(4.5);
     expect(dark.primary).not.toBe("#7C3AED");

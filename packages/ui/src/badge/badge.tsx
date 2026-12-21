@@ -6,7 +6,7 @@ import type { ComponentProps } from "react";
 
 export const badgeVariants = cva(
   [
-    "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-md border font-medium whitespace-nowrap",
+    "inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-full border font-medium whitespace-nowrap",
     "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
   ],
@@ -28,9 +28,9 @@ export const badgeVariants = cva(
         outline: "bg-transparent",
       },
       size: {
-        sm: "h-5 px-1.5 text-xs",
-        md: "h-6 px-2 text-xs",
-        lg: "h-7 px-2.5 text-sm",
+        sm: "h-5 px-2 text-xs",
+        md: "h-6 px-2.5 text-xs",
+        lg: "h-7 px-3 text-sm",
       },
     },
     // Classes are spelled out in full so Tailwind can detect them.

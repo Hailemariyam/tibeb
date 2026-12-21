@@ -10,9 +10,12 @@ import { Spinner } from "../spinner/spinner.js";
 
 export const buttonVariants = cva(
   [
-    "relative inline-flex shrink-0 items-center justify-center gap-2 rounded-md font-medium whitespace-nowrap select-none",
-    "transition-[color,background-color,border-color,box-shadow,opacity] duration-150 motion-reduce:transition-none",
+    "group/button relative inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap select-none",
+    "transition-[color,background-color,border-color,box-shadow,opacity,translate] duration-150 motion-reduce:transition-none",
+    // A crisp offset ring in the theme ring color, which every preset checks for 3:1 contrast.
     "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    // A one-pixel press, except on buttons that open a menu (the menu would jump).
+    "active:not-aria-[haspopup]:not-disabled:translate-y-px motion-reduce:active:translate-y-0",
     "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
     "data-loading:cursor-wait",
     "[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
@@ -21,12 +24,14 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-primary text-primary-foreground shadow-xs hover:bg-primary-hover",
-        secondary: "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary-hover",
+        /** A quiet fill for the second action next to a primary one. */
+        secondary:
+          "bg-secondary-soft text-secondary-emphasis hover:bg-secondary-soft-hover aria-expanded:bg-secondary-soft-hover",
         accent: "bg-accent text-accent-foreground shadow-xs hover:bg-accent-hover",
         outline:
-          "border border-input bg-surface text-surface-foreground shadow-xs backdrop-surface hover:bg-muted hover:text-foreground",
-        soft: "bg-primary-soft text-primary-emphasis hover:bg-primary-soft-hover",
-        ghost: "text-foreground hover:bg-muted",
+          "border-border bg-surface text-surface-foreground shadow-xs backdrop-surface hover:bg-muted hover:text-foreground aria-expanded:bg-muted",
+        soft: "bg-primary-soft text-primary-emphasis hover:bg-primary-soft-hover aria-expanded:bg-primary-soft-hover",
+        ghost: "text-foreground hover:bg-muted aria-expanded:bg-muted",
         /**
          * For actions on a primary-colored panel. The hover adds a shadow instead of a fill,
          * so the pair keeps the contrast the theme guarantees.
@@ -38,9 +43,11 @@ export const buttonVariants = cva(
           "bg-destructive text-destructive-foreground shadow-xs hover:bg-destructive-hover",
       },
       size: {
-        sm: "h-control-sm gap-1.5 px-3 text-sm",
-        md: "h-control-md px-4 text-sm",
-        lg: "h-control-lg px-5 text-base",
+        xs: "h-6 gap-1 rounded-md px-2 text-xs [&_svg:not([class*='size-'])]:size-3",
+        sm: "h-control-sm gap-1.5 px-3 has-[>svg:first-child]:ps-2.5 has-[>svg:last-child]:pe-2.5",
+        md: "h-control-md px-4 has-[>svg:first-child]:ps-3 has-[>svg:last-child]:pe-3",
+        lg: "h-control-lg px-6 has-[>svg:first-child]:ps-4 has-[>svg:last-child]:pe-4",
+        "icon-xs": "size-6 rounded-md [&_svg:not([class*='size-'])]:size-3",
         "icon-sm": "size-control-sm",
         icon: "size-control-md",
         "icon-lg": "size-control-lg",
@@ -126,6 +133,8 @@ export function Button({
     return (
       <Slot.Root
         data-slot="button"
+        data-variant={variant ?? "primary"}
+        data-size={size ?? "md"}
         data-disabled={disabled ? "" : undefined}
         data-loading={loading ? "" : undefined}
         aria-disabled={blocked || undefined}
@@ -146,6 +155,8 @@ export function Button({
   return (
     <button
       data-slot="button"
+      data-variant={variant ?? "primary"}
+      data-size={size ?? "md"}
       data-loading={loading ? "" : undefined}
       type={type ?? "button"}
       disabled={disabled}

@@ -201,6 +201,15 @@ catalogs:
     '@eslint/js':
       specifier: 10.0.1
       version: 10.0.1
+    '@fontsource-variable/geist':
+      specifier: 5.3.1
+      version: 5.3.1
+    '@fontsource-variable/geist-mono':
+      specifier: 5.3.1
+      version: 5.3.1
+    '@fontsource-variable/noto-sans-ethiopic':
+      specifier: 5.3.1
+      version: 5.3.1
     '@hookform/resolvers':
       specifier: 7.0.15
       version: 7.0.15
@@ -294,6 +303,9 @@ catalogs:
     recharts:
       specifier: 3.11.3
       version: 3.11.3
+    sugar-high:
+      specifier: 2.8.0
+      version: 2.8.0
     tailwind-merge:
       specifier: ^3.7.3
       version: 3.7.3
@@ -338,6 +350,15 @@ importers:
 
   apps/docs:
     dependencies:
+      '@fontsource-variable/geist':
+        specifier: 'catalog:'
+        version: 5.3.1
+      '@fontsource-variable/geist-mono':
+        specifier: 'catalog:'
+        version: 5.3.1
+      '@fontsource-variable/noto-sans-ethiopic':
+        specifier: 'catalog:'
+        version: 5.3.1
       '@tibeb-ui/blocks':
         specifier: workspace:*
         version: link:../../packages/blocks
@@ -413,6 +434,9 @@ importers:
       react-hook-form:
         specifier: 'catalog:'
         version: 7.93.0(@types/react@19.3.3)(react@19.3.1)
+      sugar-high:
+        specifier: 'catalog:'
+        version: 2.8.0
       zod:
         specifier: 'catalog:'
         version: 4.6.7
@@ -2073,6 +2097,15 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource-variable/geist-mono@5.3.1':
+    resolution: {integrity: sha512-v56FPkAweNYp/9XlfU2pTs+8nDAKDuP8VGyXty/95BDJjEuGftAY7sWQ58C7iQF2MXM4rL2zGlpzPDIEGJWebw==}
+
+  '@fontsource-variable/geist@5.3.1':
+    resolution: {integrity: sha512-s87HOQJ5W0CjbcUleorSPFCZHs/P8i/a3Pl/OWU6U0LAKJAY01HuwVe2JRshu0agZCQnuf8SYDZDp0RuBWN38w==}
+
+  '@fontsource-variable/noto-sans-ethiopic@5.3.1':
+    resolution: {integrity: sha512-vlxnVn4RtPldTGetlFqTTJ5B/hC+OHRlBt6KdH2ANk1J/XjlNWf8XeKJNfOkvrtDmYeDHGtZAiHjPzwviRxRPA==}
 
   '@hookform/resolvers@7.0.15':
     resolution: {integrity: sha512-/GR1f7nIk/rF7mkM59zd2PxzvEG7CENAINuOXhlOYW4WLQK1QYtgjsqFNgxaYD3vIbw2CEyoKPUjSawqxUmq6g==}
@@ -4232,6 +4265,9 @@ packages:
     resolution: {integrity: sha512-laJTa3Jb+VQpaC6DseHhF7dXVqHTfJPCRDaEbid/drOhgitgYku/letMUqOXFoWV0zIIUbjpdH2t+tYj4bQMRQ==}
     engines: {node: '>=8'}
 
+  sugar-high@2.8.0:
+    resolution: {integrity: sha512-tiuB19ISlqfAO0JiggnCuWhOC+IrB6Mh6bSTXY+BXQ42hGU8ArqSp+vNkC+lH0VrhyoW4c6dSJShbE94LOHoSg==}
+
   tailwind-merge@3.7.3:
     resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
@@ -4825,6 +4861,12 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource-variable/geist-mono@5.3.1': {}
+
+  '@fontsource-variable/geist@5.3.1': {}
+
+  '@fontsource-variable/noto-sans-ethiopic@5.3.1': {}
 
   '@hookform/resolvers@7.0.15(@standard-schema/spec@1.1.0)(react-hook-form@7.93.0(@types/react@19.3.3)(react@19.3.1))(zod@4.6.7)':
     dependencies:
@@ -6844,6 +6886,8 @@ snapshots:
   strip-indent@3.0.0:
     dependencies:
       min-indent: 1.0.1
+
+  sugar-high@2.8.0: {}
 
   tailwind-merge@3.7.3: {}
 

@@ -6,8 +6,9 @@ import { colorTokens } from "./css.js";
 import { themePresetNames, themePresets } from "./presets.js";
 
 describe("theme presets", () => {
-  it("ships the ten presets named in the product specification", () => {
-    expect(themePresetNames).toHaveLength(10);
+  it("ships the neutral default and the ten presets named in the product specification", () => {
+    expect(themePresetNames).toHaveLength(11);
+    expect(themePresetNames[0]).toBe("neutral");
     for (const name of themePresetNames) {
       expect(themePresets[name].name).toBe(name);
     }

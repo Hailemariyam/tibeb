@@ -13,13 +13,13 @@ export function NavLinks({
   onNavigate?: () => void;
 }) {
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {navigation.map((group) => (
-        <div key={group.title} className="space-y-2">
-          <h2 className="px-3 font-sans text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+        <div key={group.title} className="space-y-1">
+          <h2 className="px-2 py-1 font-sans text-xs font-medium text-muted-foreground">
             {group.title}
           </h2>
-          <ul className="space-y-0.5">
+          <ul className="space-y-px">
             {group.items.map((item) => {
               const active = item.path === currentPath;
               return (
@@ -29,10 +29,9 @@ export function NavLinks({
                     aria-current={active ? "page" : undefined}
                     onClick={onNavigate}
                     className={cn(
-                      "block rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
-                      "outline-none focus-visible:outline-2 focus-visible:outline-ring",
-                      active &&
-                        "bg-primary-soft font-medium text-primary-emphasis hover:bg-primary-soft hover:text-primary-emphasis",
+                      "flex h-8 items-center rounded-md px-2 text-sm text-foreground/75 transition-colors hover:bg-muted hover:text-foreground",
+                      "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                      active && "bg-muted font-medium text-foreground",
                     )}
                   >
                     {item.title}

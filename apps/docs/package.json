@@ -14,6 +14,9 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/geist-mono": "catalog:",
+    "@fontsource-variable/noto-sans-ethiopic": "catalog:",
     "@tibeb-ui/blocks": "workspace:*",
     "@tibeb-ui/charts": "workspace:*",
     "@tibeb-ui/core": "workspace:*",
@@ -39,6 +42,7 @@
     "react-day-picker": "catalog:",
     "react-dom": "catalog:",
     "react-hook-form": "catalog:",
+    "sugar-high": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

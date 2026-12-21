@@ -13,6 +13,9 @@ catalog:
   "@dnd-kit/sortable": 10.0.0
   "@dnd-kit/utilities": 3.2.2
   "@eslint/js": 10.0.1
+  "@fontsource-variable/geist": 5.3.1
+  "@fontsource-variable/geist-mono": 5.3.1
+  "@fontsource-variable/noto-sans-ethiopic": 5.3.1
   "@hookform/resolvers": 7.0.15
   "@playwright/test": 1.66.0
   "@tailwindcss/vite": 4.3.5
@@ -44,6 +47,7 @@ catalog:
   react-dom: 19.3.1
   react-hook-form: 7.93.0
   recharts: 3.11.3
+  sugar-high: 2.8.0
   tailwind-merge: ^3.7.3
   tailwindcss: 4.3.5
   tinymce: 8.11.1

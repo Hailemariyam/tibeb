@@ -80,7 +80,7 @@ variables and nothing else.
   `color-mix` in `tailwind.css`. Emphasis mixes the tone toward the foreground, so it keeps AA
   contrast on the tint in both modes. The mix ratios are mirrored in `src/contrast.ts`.
 - `checkThemeContrast` audits every token pairing the components rely on. The preset test suite
-  runs it for all ten presets in both modes; a preset that misses WCAG 2.2 AA fails CI.
+  runs it for all eleven presets in both modes; a preset that misses WCAG 2.2 AA fails CI.
 
 ## Dashboard engine
 

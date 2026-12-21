@@ -69,7 +69,7 @@ pnpm add -D tailwindcss @tailwindcss/vite`}
 import { Button } from "@tibeb-ui/ui";
 import "./styles.css";
 
-const theme = createTheme({ preset: "modern-saas" });
+const theme = createTheme({ preset: "neutral" });
 
 export function App() {
   return (

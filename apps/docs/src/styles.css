@@ -1,3 +1,7 @@
+/* Self-hosted fonts: Geist for the neutral preset, Noto Sans Ethiopic for Amharic and Tigrinya. */
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+@import "@fontsource-variable/noto-sans-ethiopic";
 @import "tailwindcss";
 @import "@tibeb-ui/themes/tailwind.css";
 @import "@tibeb-ui/ui/styles.css";
@@ -19,4 +23,37 @@
   html {
     scroll-padding-top: calc(var(--tb-header-height) + 1.5rem);
   }
+}
+
+/* Code surfaces: a step off the page background, in every preset and mode. */
+@theme inline {
+  --color-code: color-mix(in oklab, var(--tb-muted) 60%, var(--tb-background));
+}
+
+/*
+ * Syntax colors for sugar-high, based on GitHub's palette. Each passes 4.5:1 on the code
+ * background in light and dark mode.
+ */
+:root {
+  --sh-keyword: #cf222e;
+  --sh-string: #0a3069;
+  --sh-property: #0550ae;
+  --sh-entity: #6639ba;
+  --sh-class: #953800;
+  --sh-identifier: #1f2328;
+  --sh-jsxliterals: #1f2328;
+  --sh-sign: #57606a;
+  --sh-comment: #59636e;
+}
+
+.dark {
+  --sh-keyword: #ff7b72;
+  --sh-string: #a5d6ff;
+  --sh-property: #79c0ff;
+  --sh-entity: #d2a8ff;
+  --sh-class: #ffa657;
+  --sh-identifier: #e6edf3;
+  --sh-jsxliterals: #e6edf3;
+  --sh-sign: #9198a1;
+  --sh-comment: #8b949e;
 }

@@ -4,11 +4,13 @@
  * border when `aria-invalid`, dimmed when disabled.
  */
 export const controlSurface = [
-  "w-full min-w-0 rounded-md border border-input bg-surface text-surface-foreground shadow-xs backdrop-surface",
-  "transition-[border-color,outline-color] duration-150 motion-reduce:transition-none",
-  "outline-none focus-visible:outline-2 focus-visible:-outline-offset-1 focus-visible:outline-ring",
-  "aria-invalid:border-destructive aria-invalid:focus-visible:outline-destructive",
-  "disabled:cursor-not-allowed disabled:opacity-50",
+  "w-full min-w-0 rounded-lg border border-input bg-surface text-surface-foreground shadow-xs backdrop-surface",
+  "transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
+  // Focus turns the border to the ring color (checked for 3:1 contrast) and adds a soft halo.
+  // `outline-hidden` keeps a real outline for Windows High Contrast, where shadows are dropped.
+  "outline-hidden focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/20",
+  "aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 aria-invalid:focus-visible:border-destructive",
+  "disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-50",
 ];
 
 /**

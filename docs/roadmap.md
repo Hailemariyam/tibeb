@@ -228,6 +228,38 @@ mode and at phone width.
       the difference from the viewer, stats, tabs, side column, loading and error states),
       `ProfileAbout`, `ContactPanel` and `ProfileCompleteness`; `RelatedList` items take `media`
 
+## Design refresh (v0.3, started 2026-12-20)
+
+Bring TIBEB to the polish of shadcn/ui and past it: the same calm visual language and docs
+anatomy, while keeping TIBEB's guarantees (measured contrast, Ethiopic and RTL, versioned npm
+packages) and its larger catalog. shadcn/ui is MIT licensed; styles are adapted, not copied
+wholesale.
+
+Stage 1, done:
+
+- [x] `neutral` preset as the new default (Geist, near-black primary, quiet grays), passing the
+      contrast audit in both modes; font stacks accept fontsource `"<Family> Variable"` names
+- [x] Core components refined: Button (rounded-lg, press, `xs`/`icon-xs`, `data-variant`,
+      `data-size`, quiet `secondary`), field focus halo with a ring-colored border, invalid
+      halo, pill badges, menus and popovers, segmented tabs
+- [x] Docs anatomy: header navigation, compact sidebar, "On this page" with scroll tracking,
+      title with previous/next, Installation (pnpm/npm/yarn/bun tabs and the stylesheet chain)
+      and Usage sections, previews with collapsible code, syntax highlighting, self-hosted fonts
+- [x] Home page with a showcase of real components and the reasons to choose TIBEB
+
+Next stages:
+
+- [ ] Components shadcn has and TIBEB lacks: Accordion, Collapsible, Hover Card, Menubar,
+      Resizable, Scroll Area, Carousel, Toggle, Toggle Group, Kbd, Button Group, Input Group,
+      Item, Table, Sheet, Native Select, Sidebar, Code Block
+- [ ] Refine the rest of the catalog in the same language: forms extras, data display, tables,
+      charts (chart config and tooltip parity), dashboard, pages, blocks
+- [ ] Components index page, Blocks gallery with a resizable preview and copy command, Charts
+      gallery, Colors page with click-to-copy
+- [ ] Docs for agents: Markdown for every page, `llms.txt`, Copy page, Open in Claude/ChatGPT
+- [ ] A shadcn-compatible registry (`npx shadcn add`) alongside the npm packages
+- [ ] AI and chat components (message, prompt input, reasoning, tool call)
+
 ## Deferred from earlier phases
 
 - Storybook: the custom docs site covers current needs. Revisit with the Phase 8 playground.
