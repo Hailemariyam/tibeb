@@ -162,7 +162,7 @@ export function VirtualizedList<T>({
         tabIndex={0}
         className={cn(
           "overflow-auto overscroll-contain rounded-md border bg-surface text-surface-foreground",
-          "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring",
         )}
         style={{ height }}
       >

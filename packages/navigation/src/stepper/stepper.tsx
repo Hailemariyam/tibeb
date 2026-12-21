@@ -125,7 +125,7 @@ export function Stepper({
           const itemClasses = cn(
             "flex items-start gap-3 rounded-md text-start",
             selectable &&
-              "cursor-pointer outline-offset-2 outline-ring focus-visible:outline-2 [&:hover_[data-slot=stepper-title]]:underline",
+              "cursor-pointer outline-offset-2 outline-ring focus-visible:outline-2 focus-visible:outline-solid [&:hover_[data-slot=stepper-title]]:underline",
           );
 
           return (

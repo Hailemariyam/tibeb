@@ -58,7 +58,7 @@ export function DashboardMain({
       data-slot="dashboard-main"
       className={cn(
         "flex min-h-0 flex-1 flex-col overflow-y-auto outline-none",
-        "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        "focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring",
         className,
       )}
       {...props}
@@ -99,7 +99,7 @@ export function DashboardFooter({ className, ...props }: ComponentProps<"footer"
               <DashboardLink
                 href={link.href}
                 external={link.external}
-                className="inline-flex items-center gap-1 rounded-sm underline-offset-4 hover:text-foreground hover:underline outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                className="inline-flex items-center gap-1 rounded-sm underline-offset-4 hover:text-foreground hover:underline outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
               >
                 {link.label}
               </DashboardLink>

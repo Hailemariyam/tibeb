@@ -56,7 +56,7 @@ export function App() {
           </Button>
           <a
             href={href("/")}
-            className="me-2 flex items-center gap-2 rounded-md outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+            className="me-2 flex items-center gap-2 rounded-md outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-ring"
           >
             <span
               aria-hidden="true"
@@ -150,7 +150,7 @@ const MAIN_LINKS = [
     path: "/introduction",
     match: ["/introduction", "/getting-started", "/foundations"],
   },
-  { title: "Components", path: "/components/button", match: ["/components"] },
+  { title: "Components", path: "/components", match: ["/components"] },
   { title: "Blocks", path: "/blocks/marketing", match: ["/blocks"] },
   { title: "Charts", path: "/charts", match: ["/charts"] },
   { title: "Pages", path: "/pages/layouts", match: ["/pages", "/dashboard"] },
@@ -169,7 +169,7 @@ function MainNav({ path }: { path: string }) {
           key={link.title}
           href={href(link.path)}
           aria-current={current === link ? "page" : undefined}
-          className="rounded-md px-2.5 py-1.5 text-sm font-medium text-foreground/70 transition-colors outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:text-foreground"
+          className="rounded-md px-2.5 py-1.5 text-sm font-medium text-foreground/70 transition-colors outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring aria-[current=page]:text-foreground"
         >
           {link.title}
         </a>

@@ -26,7 +26,11 @@ interface ParsedShortcut {
 /** True on Apple platforms, where "mod" means ⌘ instead of Ctrl. */
 export function isApplePlatform(): boolean {
   if (typeof navigator === "undefined") return false;
-  return /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+  // User-Agent Client Hints first ("macOS"), then the older (deprecated) platform string.
+  const { userAgentData } = navigator as Navigator & { userAgentData?: { platform?: string } };
+  return /Mac|iPhone|iPad|iPod/i.test(
+    userAgentData?.platform || navigator.platform || navigator.userAgent,
+  );
 }
 
 function parse(shortcut: string): ParsedShortcut {
@@ -112,20 +116,45 @@ export function useKeyboardShortcut(
   }, [key, enabled, allowInEditable, preventDefault]);
 }
 
+/** One key of a shortcut, ready to display: what to show and how to say it. */
+export interface ShortcutKey {
+  /** What a keycap shows: "⌘", "Ctrl", "K". */
+  label: string;
+  /** The key spelled out for screen readers: "Command", "Control", "K". */
+  name: string;
+}
+
+/**
+ * The keys of a shortcut in platform order, for drawing one keycap per key: "mod+shift+p" →
+ * ⇧ ⌘ P on Apple platforms and Ctrl Shift P elsewhere. Each key carries a spelled-out `name`,
+ * because screen readers read symbols such as "⌘" inconsistently.
+ */
+export function shortcutKeys(shortcut: string, apple = isApplePlatform()): ShortcutKey[] {
+  const { key, mod, ctrl, meta, alt, shift } = parse(shortcut);
+  const label = key === "space" ? "Space" : key.length === 1 ? key.toUpperCase() : capitalize(key);
+  const keys: Array<ShortcutKey | false> = apple
+    ? [
+        ctrl && { label: "⌃", name: "Control" },
+        alt && { label: "⌥", name: "Option" },
+        shift && { label: "⇧", name: "Shift" },
+        (mod || meta) && { label: "⌘", name: "Command" },
+      ]
+    : [
+        (mod || ctrl) && { label: "Ctrl", name: "Control" },
+        meta && { label: "Win", name: "Windows" },
+        alt && { label: "Alt", name: "Alt" },
+        shift && { label: "Shift", name: "Shift" },
+      ];
+  return [...keys.filter((item) => item !== false), { label, name: label }];
+}
+
 /**
  * A shortcut written for display: "mod+k" → "⌘K" on Apple platforms and "Ctrl+K" elsewhere.
  */
 export function formatShortcut(shortcut: string, apple = isApplePlatform()): string {
-  const { key, mod, ctrl, meta, alt, shift } = parse(shortcut);
-  const label = key === "space" ? "Space" : key.length === 1 ? key.toUpperCase() : capitalize(key);
-  if (apple) {
-    return [ctrl && "⌃", alt && "⌥", shift && "⇧", (mod || meta) && "⌘", label]
-      .filter(Boolean)
-      .join("");
-  }
-  return [(mod || ctrl) && "Ctrl", meta && "Win", alt && "Alt", shift && "Shift", label]
-    .filter(Boolean)
-    .join("+");
+  return shortcutKeys(shortcut, apple)
+    .map((item) => item.label)
+    .join(apple ? "" : "+");
 }
 
 function capitalize(value: string): string {

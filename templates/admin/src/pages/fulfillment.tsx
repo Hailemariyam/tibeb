@@ -73,7 +73,7 @@ function OrderCard({ order, column, vip }: { order: Order; column: Stage; vip: b
       <div className="flex items-center justify-between gap-2">
         <DashboardLink
           href={`/orders/${order.id}`}
-          className="rounded-sm font-medium tabular-nums underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="rounded-sm font-medium tabular-nums underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {order.id}
         </DashboardLink>
@@ -319,7 +319,7 @@ export function FulfillmentPage() {
               return more > 0 ? (
                 <DashboardLink
                   href={`/orders?status=${stage}`}
-                  className="block rounded-md px-2 py-1.5 text-center text-xs font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                  className="block rounded-md px-2 py-1.5 text-center text-xs font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
                 >
                   {count(more)} more {column.title.toLowerCase()}
                 </DashboardLink>

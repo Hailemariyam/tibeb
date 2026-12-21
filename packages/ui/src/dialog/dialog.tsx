@@ -98,7 +98,7 @@ export function DialogContent({
               className={cn(
                 "absolute end-3 top-3 grid size-8 place-items-center rounded-md text-muted-foreground",
                 "transition-colors duration-150 hover:bg-muted hover:text-foreground motion-reduce:transition-none",
-                "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
               )}
             >
               <X aria-hidden="true" className="size-4" />

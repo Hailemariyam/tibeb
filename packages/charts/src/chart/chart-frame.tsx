@@ -196,7 +196,7 @@ function ChartDataTable({ titleId, table }: { titleId: string; table: ChartTable
         // Focusable so keyboard users can scroll a wide or long table.
         // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
         tabIndex={0}
-        className="max-h-96 overflow-auto rounded-md border outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="max-h-96 overflow-auto rounded-md border outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         <table aria-labelledby={titleId} className="w-full border-collapse text-sm">
           <thead className="sticky top-0 bg-muted">

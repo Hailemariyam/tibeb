@@ -19,7 +19,9 @@ export {
   formatShortcut,
   isApplePlatform,
   matchesShortcut,
+  shortcutKeys,
   useKeyboardShortcut,
+  type ShortcutKey,
   type UseKeyboardShortcutOptions,
 } from "./use-keyboard-shortcut.js";
 export {

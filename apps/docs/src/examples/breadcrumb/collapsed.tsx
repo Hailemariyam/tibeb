@@ -29,7 +29,7 @@ export default function BreadcrumbCollapsed() {
         </BreadcrumbSeparator>
         <BreadcrumbItem>
           <DropdownMenu>
-            <DropdownMenuTrigger className="rounded-md outline-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring">
+            <DropdownMenuTrigger className="rounded-md outline-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring">
               <BreadcrumbEllipsis label="Show 3 more pages" />
             </DropdownMenuTrigger>
             <DropdownMenuContent>

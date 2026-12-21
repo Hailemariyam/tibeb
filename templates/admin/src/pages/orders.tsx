@@ -102,7 +102,7 @@ function OrderIdCell({ order }: { order: Order }) {
     <div className="grid whitespace-nowrap">
       <DashboardLink
         href={`/orders/${order.id}`}
-        className="w-fit rounded-sm font-medium tabular-nums underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="w-fit rounded-sm font-medium tabular-nums underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         {order.id}
       </DashboardLink>

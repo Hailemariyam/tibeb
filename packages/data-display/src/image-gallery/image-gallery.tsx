@@ -198,7 +198,7 @@ export function ImageGallery({
               aria-haspopup="dialog"
               className={cn(
                 "group relative block w-full overflow-hidden rounded-md border bg-muted",
-                "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
               )}
               style={{ aspectRatio }}
               onClick={() => show(position, false)}
@@ -321,7 +321,7 @@ export function ImageGallery({
                     className={cn(
                       "block h-14 overflow-hidden rounded-sm border-2 border-transparent opacity-70 transition-opacity hover:opacity-100 motion-reduce:transition-none",
                       "aria-[current=true]:border-primary aria-[current=true]:opacity-100",
-                      "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                      "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
                     )}
                     style={{ aspectRatio }}
                     onClick={() => go(position)}

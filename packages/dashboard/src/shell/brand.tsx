@@ -47,7 +47,7 @@ export function DashboardBrandMark({ compact = false, className }: DashboardBran
       data-slot="dashboard-brand"
       className={cn(
         "flex min-w-0 items-center gap-2.5 rounded-md text-sm font-semibold text-foreground",
-        "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         className,
       )}
     >

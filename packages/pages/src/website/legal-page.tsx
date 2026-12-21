@@ -140,7 +140,7 @@ export function LegalPage({
                           unstyled
                           href={document.href}
                           aria-current={current ? "page" : undefined}
-                          className="block rounded-md px-3 py-1.5 text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+                          className="block rounded-md px-3 py-1.5 text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:font-medium aria-[current=page]:text-foreground"
                         >
                           {document.label}
                         </Link>

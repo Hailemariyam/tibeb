@@ -19,7 +19,7 @@ export function ScrollRegion({ label, className, ...props }: ScrollRegionProps) 
       // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
       tabIndex={0}
       className={cn(
-        "overflow-auto rounded-xl border outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "overflow-auto rounded-xl border outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         className,
       )}
       {...props}

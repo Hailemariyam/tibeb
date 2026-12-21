@@ -190,7 +190,7 @@ function ToastItem({ toast, closeLabel }: { toast: ToastRecord; closeLabel: stri
         className={cn(
           "absolute end-2 top-2 grid size-7 place-items-center rounded-md text-muted-foreground",
           "transition-colors duration-150 hover:bg-muted hover:text-foreground motion-reduce:transition-none",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ring",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-0 focus-visible:outline-ring",
         )}
       >
         <X aria-hidden="true" className="size-4" />

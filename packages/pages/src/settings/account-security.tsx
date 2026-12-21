@@ -399,7 +399,7 @@ export function SessionList({
         ref={list}
         tabIndex={-1}
         aria-label={labels.title}
-        className="grid divide-y rounded-lg border outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+        className="grid divide-y rounded-lg border outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
       >
         {sessions.map((session) => {
           const Icon = deviceIcons[session.kind ?? "desktop"];

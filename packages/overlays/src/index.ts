@@ -66,6 +66,13 @@ export {
   type DrawerProps,
 } from "./drawer/drawer.js";
 export {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+  type HoverCardContentProps,
+  type HoverCardProps,
+} from "./hover-card/hover-card.js";
+export {
   Popover,
   PopoverAnchor,
   PopoverClose,

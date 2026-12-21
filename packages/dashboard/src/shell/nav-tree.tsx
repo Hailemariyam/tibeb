@@ -14,7 +14,7 @@ import { DashboardLink } from "./link.js";
 export type NavTreeVariant = "expanded" | "mini";
 
 const focusRing =
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 /** Shared look of a navigation row: links, disclosure buttons and flyout triggers. */
 export const navItemClasses = cn(

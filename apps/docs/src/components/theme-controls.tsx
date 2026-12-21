@@ -44,7 +44,7 @@ interface SelectFieldProps<T extends string> {
 }
 
 const selectClasses =
-  "h-control-md w-full rounded-md border border-input bg-surface px-3 text-sm text-surface-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
+  "h-control-md w-full rounded-md border border-input bg-surface px-3 text-sm text-surface-foreground outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring";
 
 function SelectField<T extends string>({ label, value, options, onChange }: SelectFieldProps<T>) {
   const id = useId();

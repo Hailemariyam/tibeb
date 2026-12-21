@@ -89,7 +89,7 @@ export const navigationMenuTriggerStyle = cva([
   "inline-flex h-control-md w-max items-center justify-center gap-1 rounded-md px-3 text-sm font-medium text-foreground",
   "transition-colors duration-150 motion-reduce:transition-none",
   "hover:bg-muted data-[state=open]:bg-muted data-active:text-primary-emphasis",
-  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
   "disabled:pointer-events-none disabled:opacity-50",
 ]);
 
@@ -175,7 +175,7 @@ export function NavigationMenuLink({ className, ...props }: NavigationMenuLinkPr
       className={cn(
         "flex flex-col gap-1 rounded-sm p-2 text-sm text-foreground",
         "transition-colors duration-150 motion-reduce:transition-none hover:bg-muted",
-        "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+        "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring",
         "data-active:bg-primary-soft data-active:text-primary-emphasis",
         "[&_svg:not([class*='size-'])]:size-4 [&_svg]:text-muted-foreground",
         className,

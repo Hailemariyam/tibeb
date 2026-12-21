@@ -176,3 +176,32 @@ test("custom modes recolor a scope and pass WCAG 2.2 AA", async ({ page }) => {
     });
   }
 });
+
+test("keyboard focus draws a visible outline on buttons, links and triggers", async ({ page }) => {
+  await applyTheme(page, "light");
+  // Tailwind v4's outline-none sets --tw-outline-style: none, which outline-2 then reads. Each
+  // focus ring therefore also needs outline-solid, or it silently draws nothing.
+  for (const [route, role, name] of [
+    ["#/components/button", "button", "Primary"],
+    ["#/components/link", "link", /./],
+    ["#/components/dropdown-menu", "button", /./],
+    ["#/components/accordion", "button", "What does delivery cost?"],
+    ["#/components/menubar", "menuitem", "File"],
+  ] as const) {
+    await test.step(route, async () => {
+      await openRoute(page, route);
+      const target = page.locator("#main figure").getByRole(role, { name }).first();
+      await target.focus();
+      // Focus from the keyboard, so :focus-visible applies as it would for a person.
+      await page.keyboard.press("Shift+Tab");
+      await page.keyboard.press("Tab");
+      await expect(target).toBeFocused();
+      const outline = await target.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return { style: style.outlineStyle, width: Number.parseFloat(style.outlineWidth) };
+      });
+      expect(outline.style, `${route} outline style`).not.toBe("none");
+      expect(outline.width, `${route} outline width`).toBeGreaterThanOrEqual(2);
+    });
+  }
+});

@@ -79,7 +79,7 @@ export function NotificationSettings() {
           // Scrollable regions must be focusable for keyboard users.
           // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
           tabIndex={0}
-          className="-mx-2 overflow-x-auto px-2 outline-none focus-visible:outline-2 focus-visible:outline-ring"
+          className="-mx-2 overflow-x-auto px-2 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
         >
           <table className="w-full min-w-[32rem] text-sm">
             <caption id={`${quietId}-caption`} className="sr-only">

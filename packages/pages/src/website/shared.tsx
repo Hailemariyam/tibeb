@@ -169,7 +169,7 @@ export function TableOfContents({
               aria-current={current === item.id ? "location" : undefined}
               onClick={(event) => jump(event, item.id)}
               className={cn(
-                "-ms-px block border-s-2 border-transparent py-1.5 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring aria-[current=location]:border-primary aria-[current=location]:font-medium aria-[current=location]:text-foreground",
+                "-ms-px block border-s-2 border-transparent py-1.5 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring aria-[current=location]:border-primary aria-[current=location]:font-medium aria-[current=location]:text-foreground",
                 item.level === 3 ? "ps-7" : "ps-4",
               )}
             >

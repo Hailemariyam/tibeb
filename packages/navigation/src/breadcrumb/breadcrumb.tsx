@@ -48,7 +48,7 @@ export function BreadcrumbLink({ className, asChild = false, ...props }: Breadcr
       data-slot="breadcrumb-link"
       className={cn(
         "rounded-sm underline-offset-4 transition-colors duration-150 hover:text-foreground hover:underline motion-reduce:transition-none",
-        "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         className,
       )}
       {...props}

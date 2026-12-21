@@ -92,7 +92,7 @@ export function WorkspaceSwitcher({
       aria-label={compact ? `${labels.workspace}: ${current.name}` : undefined}
       className={cn(
         "flex items-center gap-2.5 rounded-md text-start hover:bg-muted",
-        "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         compact ? "size-10 justify-center" : "h-12 w-full px-2",
         className,
       )}

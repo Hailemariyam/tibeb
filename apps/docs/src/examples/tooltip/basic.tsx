@@ -18,7 +18,7 @@ export default function TooltipExample() {
             <button
               type="button"
               aria-label="About net revenue"
-              className="grid size-6 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+              className="grid size-6 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
             >
               <Info aria-hidden="true" className="size-4" />
             </button>

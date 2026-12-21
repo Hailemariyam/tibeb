@@ -50,7 +50,7 @@ export function CodeBlock({
         role="region"
         aria-label={label}
         className={cn(
-          "max-h-[28rem] overflow-auto py-4 ps-4 pe-14 font-mono text-[13px] leading-6 text-foreground outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+          "max-h-[28rem] overflow-auto py-4 ps-4 pe-14 font-mono text-[13px] leading-6 text-foreground outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring",
           preClassName,
         )}
       >

@@ -28,18 +28,18 @@ const packages = [
   },
   {
     name: "@tibeb-ui/ui",
-    purpose: "Foundational components: actions, form controls, overlays, data display",
+    purpose: "Foundational components: actions, form controls, overlays, layout, data display",
     phase: 2,
   },
   {
     name: "@tibeb-ui/navigation",
-    purpose: "Tabs, breadcrumbs, pagination, stepper and navigation menus",
+    purpose: "Tabs, breadcrumbs, pagination, stepper, navigation menus and menubar",
     phase: 2,
   },
   { name: "@tibeb-ui/feedback", purpose: "Alerts and toasts", phase: 2 },
   {
     name: "@tibeb-ui/overlays",
-    purpose: "Popover, drawer, confirm dialog, command palette, context menu",
+    purpose: "Popover, hover card, drawer, confirm dialog, command palette, context menu",
     phase: 3,
   },
   {

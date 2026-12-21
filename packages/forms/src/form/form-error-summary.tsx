@@ -94,7 +94,7 @@ export function FormErrorSummary({
       data-slot="form-error-summary"
       aria-labelledby={titleId}
       className={cn(
-        "grid gap-2 rounded-lg border border-destructive bg-destructive-soft p-4 text-sm text-destructive-emphasis outline-offset-2 outline-ring focus-visible:outline-2",
+        "grid gap-2 rounded-lg border border-destructive bg-destructive-soft p-4 text-sm text-destructive-emphasis outline-offset-2 outline-ring focus-visible:outline-2 focus-visible:outline-solid",
         className,
       )}
       {...props}

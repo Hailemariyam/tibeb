@@ -1112,7 +1112,7 @@ export function DataTable<TData>({
               // Focus can land here after the focused card is removed, e.g. on delete.
               tabIndex={-1}
               className={cn(
-                "grid gap-4 rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+                "grid gap-4 rounded-xl outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-4 focus-visible:outline-ring",
                 "@xl/data-table-grid:grid-cols-2 @4xl/data-table-grid:grid-cols-3",
                 "transition-opacity motion-reduce:transition-none",
                 showRowsDimmed && "opacity-60",
@@ -1156,7 +1156,7 @@ export function DataTable<TData>({
             tabIndex={0}
             style={maxHeight ? { maxHeight } : undefined}
             className={cn(
-              "relative rounded-lg border bg-surface text-surface-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              "relative rounded-lg border bg-surface text-surface-foreground outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
               maxHeight ? "overflow-auto" : "overflow-x-auto",
             )}
           >
@@ -1219,7 +1219,7 @@ export function DataTable<TData>({
                               type="button"
                               className={cn(
                                 "-mx-2 inline-flex h-8 items-center gap-1.5 rounded-md px-2 hover:bg-muted hover:text-foreground",
-                                "outline-none focus-visible:outline-2 focus-visible:outline-ring",
+                                "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring",
                                 meta?.align === "end" && "flex-row-reverse",
                                 sorted && "text-foreground",
                               )}

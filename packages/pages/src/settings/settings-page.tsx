@@ -40,7 +40,7 @@ export interface SettingsPageProps {
 const itemClasses = (active: boolean) =>
   cn(
     "group flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start text-sm whitespace-nowrap transition-colors outline-none",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
     active
       ? "bg-primary-soft font-medium text-primary-emphasis"
       : "text-muted-foreground hover:bg-muted hover:text-foreground",

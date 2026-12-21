@@ -436,7 +436,7 @@ export function AuthErrorPage({
       </div>
       {details.length > 0 ? (
         <details className="group rounded-lg border bg-muted/40 text-sm">
-          <summary className="cursor-pointer rounded-lg px-3 py-2 font-medium outline-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
+          <summary className="cursor-pointer rounded-lg px-3 py-2 font-medium outline-none select-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring">
             {labels.details}
           </summary>
           <div className="grid gap-2 border-t px-3 py-3">

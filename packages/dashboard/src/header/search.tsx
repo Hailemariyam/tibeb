@@ -93,7 +93,7 @@ export function DashboardSearch({
         className={cn(
           "flex h-control-md items-center gap-2 rounded-md text-sm text-muted-foreground",
           "transition-colors duration-150 hover:bg-muted hover:text-foreground motion-reduce:transition-none",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
           "w-control-md justify-center",
           wide.button,
           className,

@@ -178,7 +178,7 @@ export function DashboardAsidePanel({ state, title, landmark, children }: AsideP
       <div
         // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
         tabIndex={0}
-        className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto p-4 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+        className="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto p-4 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring"
       >
         {children}
       </div>
