@@ -1,3 +1,4 @@
+import { ChartCard, ChartGrid } from "../components/chart-gallery.js";
 import { InlineCode } from "../components/code-block.js";
 import {
   AccessibilityNotes,
@@ -13,9 +14,92 @@ export function ChartsPage() {
   return (
     <DocPage
       eyebrow="Charts"
-      title="Charts overview"
-      description="Line, area, bar, composed and donut charts on Recharts, with one look and one set of accessibility rules. Every chart has a title, a legend when it shows two or more series, a tooltip from pointer or keyboard, and a table view."
+      title="Charts"
+      description="A gallery of area, bar, line, donut and composed charts on Recharts, with one look and one set of accessibility rules. Every chart has a title, a legend when it shows two or more series, a tooltip from pointer or keyboard, and a table view. Copy any chart's code into your app."
     >
+      <Prose>
+        <p>
+          Each card is a live chart: hover or focus the plot to read values, switch to the table
+          view, and use the controls in the header where a chart has them. View code shows the
+          source, Copy code copies it, and the link under each chart opens its page with every prop.
+        </p>
+      </Prose>
+      <Section
+        title="Area charts"
+        description="One trend, or parts of a total over time. Stack series so the top edge is the total, and use a step curve for values that change in jumps."
+      >
+        <ChartGrid>
+          <ChartCard
+            name="charts/area-interactive"
+            page="/charts/area"
+            pageLabel="Area chart"
+            wide
+          />
+          <ChartCard name="area-chart/customers" page="/charts/area" pageLabel="Area chart" />
+          <ChartCard name="charts/area-step" page="/charts/area" pageLabel="Area chart" />
+          <ChartCard name="area-chart/portfolio" page="/charts/area" pageLabel="Area chart" wide />
+        </ChartGrid>
+      </Section>
+      <Section
+        title="Bar charts"
+        description="Compare amounts. Rank the bars, turn them sideways for long names, label values when there is one series, and stack to show a total."
+      >
+        <ChartGrid>
+          <ChartCard name="charts/bar-interactive" page="/charts/bar" pageLabel="Bar chart" wide />
+          <ChartCard name="bar-chart/branches" page="/charts/bar" pageLabel="Bar chart" />
+          <ChartCard name="charts/bar-regions" page="/charts/bar" pageLabel="Bar chart" />
+        </ChartGrid>
+      </Section>
+      <Section
+        title="Line charts"
+        description="Trends over time. Dash a comparison such as last year, mark every point when values hold between changes, and let readers choose the series."
+      >
+        <ChartGrid>
+          <ChartCard
+            name="charts/line-interactive"
+            page="/charts/line"
+            pageLabel="Line chart"
+            wide
+          />
+          <ChartCard name="charts/line-comparison" page="/charts/line" pageLabel="Line chart" />
+          <ChartCard name="charts/line-step" page="/charts/line" pageLabel="Line chart" />
+          <ChartCard name="line-chart/revenue" page="/charts/line" pageLabel="Line chart" wide />
+        </ChartGrid>
+      </Section>
+      <Section
+        title="Donut and pie charts"
+        description="One whole in a few parts, six at most. The legend lists each share; fold the long tail into Other."
+      >
+        <ChartGrid>
+          <ChartCard name="charts/donut-interactive" page="/charts/donut" pageLabel="Donut chart" />
+          <ChartCard name="charts/donut-exports" page="/charts/donut" pageLabel="Donut chart" />
+          <ChartCard name="charts/pie-regions" page="/charts/donut" pageLabel="Pie chart" />
+          <ChartCard name="charts/donut-budget" page="/charts/donut" pageLabel="Donut chart" />
+        </ChartGrid>
+      </Section>
+      <Section
+        title="Composed charts"
+        description="Bars, lines and areas on one shared value axis: actuals against a plan, an average or a capacity."
+      >
+        <ChartGrid>
+          <ChartCard
+            name="composed-chart/sales"
+            page="/charts/composed"
+            pageLabel="Composed chart"
+            wide
+          />
+          <ChartCard
+            name="charts/composed-target"
+            page="/charts/composed"
+            pageLabel="Composed chart"
+          />
+          <ChartCard
+            name="charts/composed-capacity"
+            page="/charts/composed"
+            pageLabel="Composed chart"
+          />
+        </ChartGrid>
+      </Section>
       <ImportSection
         code={`import { LineChart, BarChart, AreaChart, ComposedChart, DonutChart, type ChartConfig } from "@tibeb-ui/charts";
 

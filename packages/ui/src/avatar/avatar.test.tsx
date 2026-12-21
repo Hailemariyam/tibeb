@@ -33,7 +33,7 @@ describe("Avatar", () => {
 
 describe("getInitials", () => {
   it.each([
-    ["Abebe Bikila", "AB"],
+    ["Abebe Kassa", "AK"],
     ["  tigist  ", "T"],
     ["Mary Jane van der Berg", "MB"],
     ["ሰላም ተስፋዬ", "ሰተ"],

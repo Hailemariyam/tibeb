@@ -17,6 +17,7 @@
     "@fontsource-variable/geist": "catalog:",
     "@fontsource-variable/geist-mono": "catalog:",
     "@fontsource-variable/noto-sans-ethiopic": "catalog:",
+    "@tibeb-ui/ai": "workspace:*",
     "@tibeb-ui/blocks": "workspace:*",
     "@tibeb-ui/charts": "workspace:*",
     "@tibeb-ui/core": "workspace:*",

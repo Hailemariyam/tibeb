@@ -12,7 +12,7 @@ import { useState } from "react";
 
 function describe(period: DateRangeValue) {
   const days = differenceInCalendarDays(period.to, period.from) + 1;
-  return `${days} ${days === 1 ? "day" : "days"} of Telebirr and card settlements.`;
+  return `${days} ${days === 1 ? "day" : "days"} of mobile money and card settlements.`;
 }
 
 export default function DateRangePresets() {

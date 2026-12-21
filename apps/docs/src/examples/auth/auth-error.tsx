@@ -48,10 +48,11 @@ export default function AuthErrorExample() {
   const [kind, setKind] = useState<AuthErrorKind>("account-locked");
   return (
     <div className="grid w-full max-w-sm gap-8">
-      <div className="grid gap-2">
+      {/* A preview control, kept apart from the page itself. */}
+      <div className="flex items-center justify-between gap-3 border-b pb-4">
         <Label htmlFor="auth-error-kind">Error</Label>
         <Select value={kind} onValueChange={(value) => setKind(value as AuthErrorKind)}>
-          <SelectTrigger id="auth-error-kind">
+          <SelectTrigger id="auth-error-kind" size="sm" className="w-48">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

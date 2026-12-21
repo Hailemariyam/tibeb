@@ -1,5 +1,5 @@
 import { useTheme } from "@tibeb-ui/themes";
-import { Button } from "@tibeb-ui/ui";
+import { Button, Input } from "@tibeb-ui/ui";
 import { InlineCode } from "../components/code-block.js";
 import { DocPage, Section } from "../components/doc-page.js";
 
@@ -56,10 +56,21 @@ export function LayoutPage() {
         title="Control heights"
         description="Buttons, inputs and other controls share these heights so they line up in any density."
       >
-        <div className="flex flex-wrap items-end gap-3 rounded-xl border bg-surface p-6">
-          <Button size="sm">h-control-sm</Button>
-          <Button size="md">h-control-md</Button>
-          <Button size="lg">h-control-lg</Button>
+        <div className="grid gap-3 rounded-xl border bg-surface p-6">
+          {(["sm", "md", "lg"] as const).map((size) => (
+            <div key={size} className="flex items-center gap-2">
+              <Input
+                size={size}
+                aria-label={`Search, ${size} control`}
+                placeholder="Search invoices"
+                className="max-w-64 min-w-0"
+              />
+              <Button size={size} variant="outline">
+                Filter
+              </Button>
+              <Button size={size}>h-control-{size}</Button>
+            </div>
+          ))}
         </div>
         <TokenTable
           caption="Density tokens"

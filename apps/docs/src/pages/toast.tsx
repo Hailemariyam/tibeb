@@ -8,10 +8,13 @@ export function ToastPage() {
     <DocPage
       eyebrow="Feedback"
       title="Toast"
-      description="Brief, non-blocking notifications that close on their own, pause on hover, and can be swiped away."
+      description="A brief message about something that just happened, shown in a corner without interrupting. Toasts close on their own, pause while hovered or focused, and can be swiped away."
     >
       <ImportSection code={`import { Toaster, toast } from "@tibeb-ui/feedback";`} />
-      <Section title="Setup" description="Render one Toaster near the root of your app.">
+      <Section
+        title="Setup"
+        description="Render one Toaster near the root of your app, then call toast() from anywhere, including outside React components."
+      >
         <CodeBlock
           label="Toaster setup"
           code={`export function App() {
@@ -24,12 +27,21 @@ export function ToastPage() {
 }`}
         />
       </Section>
-      <Section title="Tones and actions">
+      <Section
+        title="Undo"
+        description="Act at once and offer Undo in the toast instead of asking first. The action needs altText: the toast can close before a screen reader user reaches it."
+      >
+        <Example name="toast/undo" />
+      </Section>
+      <Section
+        title="Tones"
+        description="The tone sets the icon, the sound and how urgently screen readers announce it. Add a description for the detail people need to act."
+      >
         <Example name="toast/basic" />
       </Section>
       <Section
         title="Promises"
-        description="toast.promise shows a loading toast and replaces it with the result."
+        description="toast.promise shows a loading toast that stays until the work finishes, then turns into the result. Pass an id to toast() to update any toast in place."
       >
         <Example name="toast/promise" />
       </Section>
@@ -99,7 +111,13 @@ export function ToastPage() {
               name: "limit",
               type: "number",
               default: "3",
-              description: "Most toasts shown at once.",
+              description: "Most toasts shown at once. The oldest closes when a new one arrives.",
+            },
+            {
+              name: "hotkey",
+              type: "string[]",
+              default: '["F8"]',
+              description: "Keys that move focus to the toasts.",
             },
             {
               name: "label / toastLabel / closeLabel",
@@ -111,9 +129,11 @@ export function ToastPage() {
       </Section>
       <AccessibilityNotes
         items={[
-          "Error toasts are announced immediately; other tones are announced politely.",
+          "Error toasts are announced immediately; other tones are announced politely, after the screen reader finishes what it is reading.",
           <>
-            Toasts pause while hovered or focused. <InlineCode>F8</InlineCode> moves focus to them.
+            Toasts pause while hovered or focused. <InlineCode>F8</InlineCode> moves focus to the
+            notifications region, Tab reaches each action and close button, and Escape closes the
+            focused toast.
           </>,
           "Never put the only way to do something in a toast: it disappears. Describe the alternative in altText.",
         ]}

@@ -42,7 +42,11 @@ export function DashboardHeader({ tools, className, ...props }: DashboardHeaderP
         <Menu />
       </IconButton>
       <DashboardBrandMark
-        className={cn("shrink-0", sidebarShowsBrand && "@3xl/dashboard:hidden")}
+        className={cn(
+          // On narrow screens the name truncates so the tools keep their room.
+          "min-w-0 @3xl/dashboard:shrink-0",
+          sidebarShowsBrand && "@3xl/dashboard:hidden",
+        )}
       />
       {type === "horizontal" ? (
         <DashboardHorizontalNav className="ms-4" />

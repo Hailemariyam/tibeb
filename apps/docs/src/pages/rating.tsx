@@ -8,7 +8,7 @@ export function RatingPage() {
     <DocPage
       eyebrow="Forms"
       title="Rating"
-      description="Stars for feedback and reviews. Interactive ratings are native radio buttons, so they work from the keyboard and submit with forms; read-only ratings are a single image with the value in words."
+      description="Stars for collecting feedback and showing review scores: native radio buttons when interactive, a single image with the value in words when read-only."
     >
       <ImportSection code={`import { Rating } from "@tibeb-ui/forms";`} />
       <Section
@@ -22,6 +22,12 @@ export function RatingPage() {
         description="readOnly draws any fraction, such as 4.3, and is read as “4.3 out of 5 stars”. A null value reads “Not rated yet”."
       >
         <Example name="rating/reviews" />
+      </Section>
+      <Section
+        title="Sizes, glyphs and Amharic"
+        description="size sm suits lists and lg touch screens. icon swaps the star for another lucide glyph. Translate the word for each star with itemLabels and the names read for each choice with labels.item."
+      >
+        <Example name="rating/sizes" />
       </Section>
       <Section title="Props">
         <PropsTable

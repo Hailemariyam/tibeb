@@ -8,7 +8,7 @@ export function VirtualizedListPage() {
     <DocPage
       eyebrow="Data display"
       title="Virtualized list"
-      description="A long list that stays fast: only the items in view are in the page, so ten thousand rows scroll like ten. Items may differ in height and are measured as they render."
+      description="A list of thousands of items that scrolls like ten, because only the rows in view are rendered and each is measured as it appears."
     >
       <ImportSection code={`import { VirtualizedList } from "@tibeb-ui/data-display";`} />
       <Section

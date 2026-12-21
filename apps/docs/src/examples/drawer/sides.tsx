@@ -17,9 +17,16 @@ const sides: { side: NonNullable<DrawerContentProps["side"]>; label: string }[] 
   { side: "bottom", label: "Bottom" },
 ];
 
+const details = [
+  ["From", "Bole distribution center"],
+  ["To", "Adama, Kebele 04"],
+  ["Left at", "09:40"],
+  ["Due by", "13:00"],
+];
+
 export default function DrawerSides() {
   return (
-    <>
+    <div className="flex flex-wrap justify-center gap-2">
       {sides.map(({ side, label }) => (
         <Drawer key={side}>
           <DrawerTrigger asChild>
@@ -27,22 +34,26 @@ export default function DrawerSides() {
           </DrawerTrigger>
           <DrawerContent side={side}>
             <DrawerHeader>
-              <DrawerTitle>{label} drawer</DrawerTitle>
+              <DrawerTitle>Delivery DLV-3307</DrawerTitle>
               <DrawerDescription>
                 {side === "start" || side === "end"
-                  ? "Start and end follow the reading direction, so they swap in right-to-left layouts."
-                  : "Top and bottom drawers size to their content, up to most of the screen."}
+                  ? `side="${side}" follows the reading direction, so it swaps edges in right-to-left layouts.`
+                  : `side="${side}" sizes to its content, up to 85% of the screen height.`}
               </DrawerDescription>
             </DrawerHeader>
             <DrawerBody>
-              <p className="text-sm">
-                Delivery DLV-3307 left Bole distribution center at 09:40 and is due in Adama by
-                13:00.
-              </p>
+              <dl className="grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 text-sm">
+                {details.map(([term, value]) => (
+                  <div key={term} className="col-span-2 grid grid-cols-subgrid">
+                    <dt className="text-muted-foreground">{term}</dt>
+                    <dd className="font-medium">{value}</dd>
+                  </div>
+                ))}
+              </dl>
             </DrawerBody>
           </DrawerContent>
         </Drawer>
       ))}
-    </>
+    </div>
   );
 }

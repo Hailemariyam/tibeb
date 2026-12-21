@@ -39,10 +39,11 @@ export interface SettingsPageProps {
 
 const itemClasses = (active: boolean) =>
   cn(
-    "group flex w-full items-center gap-3 rounded-lg px-3 py-2 text-start text-sm whitespace-nowrap transition-colors outline-none",
+    "group flex min-h-control-md w-full items-center gap-2.5 rounded-md px-2.5 py-1.5 text-start text-sm whitespace-nowrap transition-colors outline-none motion-reduce:transition-none",
     "focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
     active
-      ? "bg-primary-soft font-medium text-primary-emphasis"
+      ? // Windows High Contrast drops the fill: outline the current section instead.
+        "bg-primary-soft font-medium text-primary-emphasis forced-colors:outline-1 forced-colors:-outline-offset-1 forced-colors:outline-solid"
       : "text-muted-foreground hover:bg-muted hover:text-foreground",
   );
 
@@ -85,15 +86,7 @@ export function SettingsPage({
               const content = (
                 <>
                   {entry.icon ? (
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "grid size-8 shrink-0 place-items-center rounded-md border bg-surface transition-colors [&_svg]:size-4",
-                        active
-                          ? "border-primary/30 text-primary-emphasis"
-                          : "group-hover:text-foreground",
-                      )}
-                    >
+                    <span aria-hidden="true" className="flex shrink-0 [&_svg]:size-4">
                       {entry.icon}
                     </span>
                   ) : null}

@@ -7,11 +7,20 @@ export function ProgressPage() {
     <DocPage
       eyebrow="Feedback"
       title="Progress"
-      description="Shows how much of a task is complete, or that work is ongoing when the amount is unknown."
+      description="A bar that shows how much of a task is done, such as an upload, or that work is going on when the amount is unknown."
     >
       <ImportSection code={`import { Progress } from "@tibeb-ui/ui";`} />
-      <Section title="Determinate">
+      <Section
+        title="Uploads"
+        description="Name each bar with aria-labelledby and show the value as text beside it. Tones mark finished and troubled items, with words that say the same."
+      >
         <Example name="progress/basic" />
+      </Section>
+      <Section
+        title="Usage against a limit"
+        description="Set max to the limit instead of converting to a percentage. Three sizes fit dense lists, cards and page headers."
+      >
+        <Example name="progress/storage" />
       </Section>
       <Section
         title="Indeterminate"
@@ -19,7 +28,7 @@ export function ProgressPage() {
       >
         <Example name="progress/indeterminate" />
       </Section>
-      <Section title="Props">
+      <Section title="Props" description="Also accepts the Radix Progress props.">
         <PropsTable
           caption="Progress props"
           rows={[
@@ -39,20 +48,27 @@ export function ProgressPage() {
               name: "tone",
               type: '"primary" | "success" | "warning" | "destructive" | "info"',
               default: '"primary"',
-              description: "Indicator color.",
+              description:
+                "Indicator color. Pair a warning or destructive tone with text that says why.",
             },
             {
               name: "size",
               type: '"sm" | "md" | "lg"',
               default: '"md"',
-              description: "Bar height.",
+              description: "Bar height: 4, 8 or 12 pixels.",
+            },
+            {
+              name: "aria-label / aria-labelledby",
+              type: "string",
+              description: "The bar's accessible name. One of them is required.",
             },
           ]}
         />
       </Section>
       <AccessibilityNotes
         items={[
-          "Renders role=progressbar with aria-valuenow. Name it with aria-label or aria-labelledby.",
+          "Renders role=progressbar with aria-valuemin, aria-valuemax and aria-valuenow, so screen readers read the percentage. The indeterminate state leaves aria-valuenow out.",
+          "Name every bar with aria-label or aria-labelledby; several unnamed bars on a page cannot be told apart.",
           "Show the value or status as text too: color and length alone are not enough.",
         ]}
       />

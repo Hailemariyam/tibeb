@@ -16,6 +16,7 @@ export default function BarChartBranches() {
     <BarChart
       className="w-full"
       title="New savings accounts by branch, November"
+      description="Ranked from the most opened. Each bar is labelled, so the value axis stays quiet."
       data={branches}
       index="branch"
       indexLabel="Branch"
@@ -23,6 +24,7 @@ export default function BarChartBranches() {
       orientation="horizontal"
       valueLabels
       height={320}
+      footer="6,087 accounts across seven branches; Merkato opened one in five."
       locale="en-US"
     />
   );

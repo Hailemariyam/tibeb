@@ -68,7 +68,6 @@ export default function PricingExample() {
   return (
     <LinkProvider linkComponent={PreviewLink}>
       <PricingSection
-        className="rounded-lg border"
         eyebrow="Entoto Cloud"
         title="Hosting that grows with your app"
         description="Servers in Addis Ababa and Nairobi. Pay in dollars or birr."

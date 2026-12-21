@@ -8,12 +8,12 @@ export function CascadingSelectPage() {
     <DocPage
       eyebrow="Forms"
       title="Cascading select"
-      description="Choose from a hierarchy such as region, zone and woreda one level at a time, or search every level at once and pick a whole path."
+      description="A field for a choice in a hierarchy, such as region, zone and woreda: open one level at a time, or search every level at once and pick a whole path."
     >
       <ImportSection code={`import { CascadingSelect } from "@tibeb-ui/forms";`} />
       <Section
         title="Region, zone, woreda"
-        description="The list opens at the level of the current choice. Choose an option with an arrow to open its level; Back returns. Typing searches all levels and lists whole paths, matching keywords such as Amharic names too."
+        description="The list opens at the level of the current choice. Options with a chevron open their level, with a count of what is inside, and Back returns. Typing searches every level and lists whole paths, matching keywords such as Amharic names too."
       >
         <Example name="cascading-select/location" />
       </Section>
@@ -72,13 +72,26 @@ export function CascadingSelectPage() {
             },
             {
               name: "placeholder / searchPlaceholder / searchLabel / emptyText",
-              type: "string",
+              type: "string  ·  ReactNode",
+              default: '"Select an option"  ·  "Search all levels…"  ·  "Search"  ·  "No results."',
               description: "Texts of the field and the search.",
             },
             {
               name: "labels",
               type: "Partial<CascadingSelectLabels>",
               description: "Back, level and loading texts and announcements, for translation.",
+            },
+            {
+              name: "open / defaultOpen / onOpenChange",
+              type: "boolean  ·  (open: boolean) => void",
+              description: "The open state of the list, controlled or not.",
+            },
+            {
+              name: "size / invalid / disabled",
+              type: '"sm" | "md" | "lg"  ·  boolean',
+              default: '"md"',
+              description:
+                "Field size and state. Inside a Field, invalid, disabled and required come from it.",
             },
           ]}
         />
@@ -92,6 +105,7 @@ export function CascadingSelectPage() {
             “Amhara, 4 options”.
           </>,
           "Opening a level is announced with its name and size, and going back to the top says “First level”.",
+          "Search results are read as whole paths, “Addis Ababa / Bole”; the parents are only dimmed visually.",
           <>
             Translate the announcements with <InlineCode>labels</InlineCode> and name the search
             field with <InlineCode>searchLabel</InlineCode>.

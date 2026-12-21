@@ -75,9 +75,13 @@ function stockBadge(stock: number) {
   );
 }
 
-function BookCard(book: Book, { checkbox }: DataTableCardContext) {
+function BookCard(book: Book, { checkbox, selected }: DataTableCardContext) {
   return (
-    <article aria-label={book.title} className="grid overflow-hidden rounded-xl border bg-surface">
+    <article
+      aria-label={book.title}
+      // A chosen card is outlined, not only checked, so the selection reads at a glance.
+      className={`grid overflow-hidden rounded-xl border bg-surface shadow-xs transition-shadow motion-reduce:transition-none ${selected ? "border-primary ring-1 ring-primary" : ""}`}
+    >
       {/* An abstract cover: a tinted panel with the title's first letter. */}
       <div
         aria-hidden="true"

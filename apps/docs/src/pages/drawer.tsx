@@ -30,12 +30,35 @@ export function DrawerPage() {
         <Example name="drawer/filters" />
       </Section>
       <Section
+        title="Bottom sheet"
+        description="On phones a bottom drawer sits where the thumb is. Center a narrow column inside it so it also reads well on wide screens."
+      >
+        <Example name="drawer/bottom-sheet" />
+      </Section>
+      <Section
         title="Sides"
-        description="Start and end follow the reading direction and swap in right-to-left layouts."
+        description="Start and end follow the reading direction and swap in right-to-left layouts. Top and bottom drawers grow with their content."
       >
         <Example name="drawer/sides" />
       </Section>
-      <Section title="Props">
+      <Section title="Props" description="The parts also accept the Radix Dialog props.">
+        <PropsTable
+          caption="Drawer props"
+          rows={[
+            { name: "open", type: "boolean", description: "Controlled open state." },
+            {
+              name: "defaultOpen",
+              type: "boolean",
+              description: "Initial state when uncontrolled.",
+            },
+            {
+              name: "onOpenChange",
+              type: "(open: boolean) => void",
+              description:
+                "Called when the trigger, a DrawerClose, Escape or a click on the backdrop opens or closes the drawer.",
+            },
+          ]}
+        />
         <PropsTable
           caption="DrawerContent props"
           rows={[
@@ -49,7 +72,8 @@ export function DrawerPage() {
               name: "size",
               type: '"sm" | "md" | "lg" | "xl" | "full"',
               default: '"md"',
-              description: "Width of start and end drawers.",
+              description:
+                "Maximum width of start and end drawers: 24rem, 28rem, 32rem, 42rem or the full screen. On phones they cover 85% of the width.",
             },
             {
               name: "showCloseButton",
@@ -63,6 +87,36 @@ export function DrawerPage() {
               default: '"Close"',
               description: "Accessible name of the close button.",
             },
+            {
+              name: "container",
+              type: "HTMLElement | null",
+              default: "document.body",
+              description:
+                "Where the drawer renders. The nearest PortalContainerProvider sets it for a whole region.",
+            },
+          ]}
+        />
+        <PropsTable
+          caption="Layout parts"
+          rows={[
+            {
+              name: "DrawerHeader",
+              type: "div",
+              description:
+                "Title and description, with a border below. Leaves room for the close button.",
+            },
+            {
+              name: "DrawerBody",
+              type: "div",
+              description:
+                "The middle section. It scrolls when the content is taller than the drawer.",
+            },
+            {
+              name: "DrawerFooter",
+              type: "div",
+              description:
+                "Actions, pinned to the bottom with a border above. Buttons stack on small screens with the last one on top.",
+            },
           ]}
         />
       </Section>
@@ -72,8 +126,9 @@ export function DrawerPage() {
             A drawer is a modal dialog: it needs a <InlineCode>DrawerTitle</InlineCode>, traps
             focus, and closes with Escape.
           </>,
-          "Focus returns to the trigger when it closes, and the page behind cannot scroll.",
-          "The slide animation is replaced by a fade when the user prefers reduced motion.",
+          "It is announced as a dialog with its title and description. Tab and Shift+Tab stay inside it.",
+          "Escape, the close button and a click on the backdrop close it. Focus returns to the trigger, and the page behind cannot scroll while it is open.",
+          "With reduced motion the drawer appears in place instead of sliding.",
         ]}
       />
     </DocPage>

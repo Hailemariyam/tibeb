@@ -23,18 +23,24 @@ export default function ColorPickerBrand() {
         <ColorPicker value={color} onValueChange={setColor} swatches={palette} name="accent" />
         <FieldDescription>Used on the branch's page header and receipts.</FieldDescription>
       </Field>
-      <div
-        className="flex items-center gap-3 rounded-lg border p-3"
-        style={{ borderColor: color ?? undefined }}
-      >
+      <div className="flex overflow-hidden rounded-lg border bg-surface shadow-xs">
         <span
           aria-hidden="true"
-          className="size-10 shrink-0 rounded-md"
-          style={{ backgroundColor: color ?? "transparent" }}
+          className="w-1.5 shrink-0"
+          style={{ backgroundColor: color ?? undefined }}
         />
-        <div className="grid">
-          <span className="text-sm font-medium">Bole branch</span>
-          <span className="text-xs text-muted-foreground">Preview of the header accent</span>
+        <div className="flex min-w-0 flex-1 items-center gap-3 p-3">
+          <span
+            aria-hidden="true"
+            className="size-10 shrink-0 rounded-md border border-black/10 dark:border-white/15"
+            style={{ backgroundColor: color ?? "transparent" }}
+          />
+          <div className="grid min-w-0">
+            <span className="truncate text-sm font-medium">Bole branch</span>
+            <span className="truncate text-xs text-muted-foreground">
+              Receipt header preview · <span lang="am">ቦሌ ቅርንጫፍ</span>
+            </span>
+          </div>
         </div>
       </div>
     </div>

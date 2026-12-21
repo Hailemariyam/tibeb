@@ -51,22 +51,32 @@ export default function NotificationsExample() {
     });
 
   return (
-    <div className="flex items-center gap-3">
-      <Button variant="outline" onClick={receivePayment}>
+    <div className="grid w-full max-w-xl gap-3">
+      <header className="flex h-14 items-center gap-3 rounded-xl border bg-background px-4 shadow-xs">
+        <span className="flex min-w-0 items-center gap-2 text-sm font-semibold">
+          <span className="grid size-7 shrink-0 place-items-center rounded-md bg-primary text-xs text-primary-foreground">
+            K
+          </span>
+          <span className="truncate">Kaleb Lending</span>
+        </span>
+        <div className="ms-auto">
+          <NotificationCenter
+            notifications={notifications}
+            onMarkRead={(id) =>
+              setNotifications((list) =>
+                list.map((item) => (item.id === id ? { ...item, read: true } : item)),
+              )
+            }
+            onMarkAllRead={() =>
+              setNotifications((list) => list.map((item) => ({ ...item, read: true })))
+            }
+            locale="en-US"
+          />
+        </div>
+      </header>
+      <Button variant="outline" size="sm" className="justify-self-start" onClick={receivePayment}>
         Simulate a payment
       </Button>
-      <NotificationCenter
-        notifications={notifications}
-        onMarkRead={(id) =>
-          setNotifications((list) =>
-            list.map((item) => (item.id === id ? { ...item, read: true } : item)),
-          )
-        }
-        onMarkAllRead={() =>
-          setNotifications((list) => list.map((item) => ({ ...item, read: true })))
-        }
-        locale="en-US"
-      />
     </div>
   );
 }

@@ -9,12 +9,21 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from ".
 import { Slider } from "../slider/slider.js";
 import { Switch } from "../switch/switch.js";
 import { Textarea } from "../textarea/textarea.js";
-import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from "./field.js";
+import {
+  Field,
+  FieldControl,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  FieldLegend,
+  FieldSet,
+} from "./field.js";
 
 describe("Field", () => {
   it("wires label, description and error to an Input", () => {
     render(
-      <Field error="Enter an email like name@company.et" required>
+      <Field error="Enter an email like name@company.example" required>
         <FieldLabel>Work email</FieldLabel>
         <Input type="email" />
         <FieldDescription>We send invoices here.</FieldDescription>
@@ -25,7 +34,7 @@ describe("Field", () => {
     expect(input).toBeRequired();
     expect(input).toHaveAttribute("aria-invalid", "true");
     expect(input).toHaveAccessibleDescription(
-      "We send invoices here. Enter an email like name@company.et",
+      "We send invoices here. Enter an email like name@company.example",
     );
     expect(screen.getByText("*")).toHaveAttribute("aria-hidden", "true");
   });
@@ -189,5 +198,34 @@ describe("Field", () => {
     await user.type(input, "e");
     expect(input).not.toHaveAttribute("aria-invalid");
     expect(screen.queryByText("Use at least 3 characters")).not.toBeInTheDocument();
+  });
+
+  it("groups fields under a legend and disables them together", () => {
+    render(
+      <FieldSet disabled aria-describedby="hint">
+        <FieldLegend>Delivery address</FieldLegend>
+        <FieldDescription id="hint">Inside Addis Ababa only.</FieldDescription>
+        <FieldGroup className="extra">
+          <Field>
+            <FieldLabel>Street</FieldLabel>
+            <Input />
+          </Field>
+          <Field>
+            <FieldLabel>Woreda</FieldLabel>
+            <Input />
+          </Field>
+        </FieldGroup>
+      </FieldSet>,
+    );
+    const group = screen.getByRole("group", { name: "Delivery address" });
+    expect(group).toHaveAccessibleDescription("Inside Addis Ababa only.");
+    expect(group).toHaveAttribute("data-slot", "field-set");
+    expect(screen.getByRole("textbox", { name: "Street" })).toBeDisabled();
+    expect(screen.getByRole("textbox", { name: "Woreda" })).toBeDisabled();
+    expect(screen.getByText("Delivery address")).toHaveAttribute("data-variant", "legend");
+    const fields = screen
+      .getByRole("textbox", { name: "Street" })
+      .closest("[data-slot=field-group]");
+    expect(fields).toHaveClass("extra", "@container/field-group");
   });
 });

@@ -29,6 +29,12 @@ export function LinkPage() {
         <Example name="link/router" />
       </Section>
       <Section
+        title="External and quiet links"
+        description="Mark a link that opens a new tab with an icon and hidden text. For fine print, override the color with className; keep the underline so it still reads as a link."
+      >
+        <Example name="link/variants" />
+      </Section>
+      <Section
         title="Connecting a router"
         description="linkComponent receives href and every anchor prop, ref included. Pass them all on so classes, focus styles and ARIA attributes survive."
       >
@@ -61,7 +67,8 @@ export function LinkPage() {
       </Section>
       <AccessibilityNotes
         items={[
-          "Links are underlined, so they are recognisable without relying on color.",
+          "Links are underlined, so they are recognisable without relying on color, and show a focus ring from the keyboard.",
+          "Tell people when a link opens a new tab, with visually hidden text such as “(opens in a new tab)”.",
           <>
             Use a link to go somewhere and a button to do something. For a link that looks like a
             button, use <InlineCode>{"<Button asChild><Link unstyled>"}</InlineCode>: it keeps link

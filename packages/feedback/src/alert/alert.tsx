@@ -18,7 +18,7 @@ export const alertVariants = cva(
     variants: {
       tone: {
         neutral:
-          "bg-surface text-surface-foreground backdrop-surface *:data-[slot=alert-icon]:text-muted-foreground",
+          "bg-surface text-surface-foreground backdrop-surface *:data-[slot=alert-description]:text-muted-foreground",
         info: "border-info/30 bg-info-soft *:data-[slot=alert-icon]:text-info-emphasis *:data-[slot=alert-title]:text-info-emphasis",
         success:
           "border-success/30 bg-success-soft *:data-[slot=alert-icon]:text-success-emphasis *:data-[slot=alert-title]:text-success-emphasis",
@@ -119,7 +119,10 @@ export function AlertDescription({ className, ...props }: ComponentProps<"div">)
   return (
     <div
       data-slot="alert-description"
-      className={cn("col-start-2 grid gap-1 leading-relaxed [&_p]:leading-relaxed", className)}
+      className={cn(
+        "col-start-2 grid gap-1 leading-relaxed [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:ps-4",
+        className,
+      )}
       {...props}
     />
   );

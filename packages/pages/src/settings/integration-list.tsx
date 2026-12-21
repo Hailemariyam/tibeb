@@ -16,7 +16,7 @@ export interface Integration {
   /** For the category filter: "Payments", "Accounting". */
   category?: string;
   connected: boolean;
-  /** While connected: "Connected as finance@selam.et". */
+  /** While connected: "Connected as finance@selam.example". */
   detail?: string;
 }
 

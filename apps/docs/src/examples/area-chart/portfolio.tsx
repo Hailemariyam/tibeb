@@ -22,7 +22,7 @@ export default function AreaChartPortfolio() {
     <AreaChart
       className="w-full"
       title="Loan portfolio by product"
-      description="Outstanding balance in millions of birr. The top edge is the whole portfolio."
+      description="Outstanding balance in millions of birr. The top edge is the whole portfolio, and the tooltip adds it up."
       data={months}
       index="month"
       indexLabel="Month"
@@ -31,6 +31,7 @@ export default function AreaChartPortfolio() {
       valueFormatter={(value) =>
         `${formatCurrency(value, "ETB", { locale: "en-US", maximumFractionDigits: 0 })}M`
       }
+      footer="ETB 481M outstanding in December, up 26% since July. Agriculture eased after the harvest."
       locale="en-US"
     />
   );

@@ -45,9 +45,10 @@ export function EmptyState({
     >
       {icon ? (
         <div
+          data-slot="empty-state-icon"
           aria-hidden="true"
           className={cn(
-            "grid place-items-center rounded-full bg-muted text-muted-foreground",
+            "grid place-items-center rounded-lg bg-muted text-foreground [&_svg]:shrink-0",
             size === "md" ? "size-12 [&_svg]:size-6" : "size-10 [&_svg]:size-5",
           )}
         >
@@ -56,6 +57,7 @@ export function EmptyState({
       ) : null}
       <div className="grid max-w-md gap-1.5">
         <Title
+          data-slot="empty-state-title"
           className={cn(
             "font-heading font-semibold text-balance text-foreground",
             size === "md" ? "text-lg" : "text-base",
@@ -64,10 +66,19 @@ export function EmptyState({
           {title}
         </Title>
         {description ? (
-          <div className="text-sm text-pretty text-muted-foreground">{description}</div>
+          <div
+            data-slot="empty-state-description"
+            className="text-sm text-pretty text-muted-foreground"
+          >
+            {description}
+          </div>
         ) : null}
       </div>
-      {actions ? <div className="flex flex-wrap justify-center gap-2">{actions}</div> : null}
+      {actions ? (
+        <div data-slot="empty-state-actions" className="flex flex-wrap justify-center gap-2">
+          {actions}
+        </div>
+      ) : null}
     </div>
   );
 }

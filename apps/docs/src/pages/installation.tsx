@@ -11,19 +11,21 @@ export function InstallationPage() {
       <Section title="1. Add the packages">
         <Prose>
           <p>
-            Packages are distributed from the private TIBEB repository. Inside the monorepo, depend
-            on them with the workspace protocol. Outside it, install them from the private registry
-            once package publishing is enabled.
+            Every package is published to npm under the <InlineCode>@tibeb-ui</InlineCode> scope.
+            Start with the theme, the core components and the utilities, then add only the component
+            packages your app renders.
           </p>
         </Prose>
         <CodeBlock
           label="Install command"
+          language="shell"
           code={`pnpm add @tibeb-ui/ui @tibeb-ui/themes @tibeb-ui/utils
 # optional component packages
 pnpm add @tibeb-ui/navigation @tibeb-ui/feedback @tibeb-ui/overlays @tibeb-ui/forms
 pnpm add @tibeb-ui/tables @tibeb-ui/charts @tibeb-ui/data-display @tibeb-ui/editor
 pnpm add @tibeb-ui/dashboard
 pnpm add @tibeb-ui/layouts @tibeb-ui/pages @tibeb-ui/blocks
+pnpm add @tibeb-ui/ai
 # peer dependencies
 pnpm add react react-dom
 pnpm add -D tailwindcss @tailwindcss/vite`}
@@ -36,6 +38,7 @@ pnpm add -D tailwindcss @tailwindcss/vite`}
       >
         <CodeBlock
           label="src/styles.css"
+          language="css"
           code={`@import "tailwindcss";
 
 /* Maps TIBEB design tokens to utilities such as bg-primary and h-control-md. */
@@ -51,7 +54,8 @@ pnpm add -D tailwindcss @tailwindcss/vite`}
 @import "@tibeb-ui/dashboard/styles.css";
 @import "@tibeb-ui/layouts/styles.css";
 @import "@tibeb-ui/pages/styles.css";
-@import "@tibeb-ui/blocks/styles.css";`}
+@import "@tibeb-ui/blocks/styles.css";
+@import "@tibeb-ui/ai/styles.css";`}
         />
         <Prose>
           <p>
@@ -141,7 +145,58 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <InlineCode>{"<html>"}</InlineCode> for dark mode.
           </p>
         </Prose>
-        <CodeBlock label="CSS-only setup" code={`@import "@tibeb-ui/themes/tokens.css";`} />
+        <CodeBlock
+          label="CSS-only setup"
+          language="css"
+          code={`@import "@tibeb-ui/themes/tokens.css";`}
+        />
+      </Section>
+
+      <Section
+        title="With the shadcn CLI"
+        description="Every example on this site is also a shadcn registry item, so the shadcn CLI can add it to any project that already uses shadcn/ui."
+      >
+        <Prose>
+          <p>
+            Use <strong>Copy install command</strong> under any example, or name the item yourself.
+            The CLI copies the example into your components folder, installs the TIBEB packages it
+            imports and adds their stylesheet imports to your CSS.
+          </p>
+        </Prose>
+        <CodeBlock
+          label="Add an example"
+          language="shell"
+          code={`npx shadcn@latest add https://hailemariyam.github.io/tibeb/r/accordion-faq.json`}
+        />
+        <Prose>
+          <p>
+            To use short names, register TIBEB once in <InlineCode>components.json</InlineCode>.
+            Then <InlineCode>npx shadcn@latest add @tibeb/accordion-faq</InlineCode> works, and{" "}
+            <InlineCode>npx shadcn@latest search @tibeb</InlineCode> lists every item.
+          </p>
+        </Prose>
+        <CodeBlock
+          label="components.json"
+          language="json"
+          code={`{
+  "registries": {
+    "@tibeb": "https://hailemariyam.github.io/tibeb/r/{name}.json"
+  }
+}`}
+        />
+        <Prose>
+          <p>
+            Each theme preset is a shadcn theme too. It sets shadcn&apos;s own variables, from{" "}
+            <InlineCode>--background</InlineCode> and <InlineCode>--primary</InlineCode> to the
+            chart and sidebar colors, so your shadcn components take on the TIBEB palette in light
+            and dark mode.
+          </p>
+        </Prose>
+        <CodeBlock
+          label="Add a theme"
+          language="shell"
+          code={`npx shadcn@latest add @tibeb/theme-luxury`}
+        />
       </Section>
 
       <Section title="Requirements">

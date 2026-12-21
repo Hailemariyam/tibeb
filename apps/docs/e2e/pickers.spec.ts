@@ -37,7 +37,7 @@ test("date range presets apply in one click and report the length", async ({ pag
   await dialog.getByRole("button", { name: "Today", exact: true }).click();
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
-  await expect(page.getByText("1 day of Telebirr and card settlements.")).toBeVisible();
+  await expect(page.getByText("1 day of mobile money and card settlements.")).toBeVisible();
 });
 
 test("leave form validates pickers, then submits", async ({ page }) => {

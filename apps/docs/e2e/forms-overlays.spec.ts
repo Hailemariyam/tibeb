@@ -135,7 +135,7 @@ test("form validates on submit, focuses the first error, then submits", async ({
 
   await business.fill("Tomoca Coffee");
   await form.getByRole("textbox", { name: "TIN" }).fill("0012345678");
-  await form.getByRole("textbox", { name: "Finance email" }).fill("finance@tomoca.et");
+  await form.getByRole("textbox", { name: "Finance email" }).fill("finance@tomoca.example");
   await form.getByRole("textbox", { name: "Mobile number" }).fill("0911 234 567");
   await form.getByRole("combobox", { name: "Region" }).click();
   await page.getByRole("option", { name: "Addis Ababa" }).click();

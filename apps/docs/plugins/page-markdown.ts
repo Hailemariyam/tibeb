@@ -163,11 +163,38 @@ function isInline(node: ts.JsxChild): boolean {
   return false;
 }
 
+const ENTITIES: Record<string, string> = {
+  amp: "&",
+  apos: "'",
+  quot: '"',
+  lt: "<",
+  gt: ">",
+  nbsp: " ",
+  rsquo: "’",
+  lsquo: "‘",
+  ldquo: "“",
+  rdquo: "”",
+  mdash: "—",
+  ndash: "–",
+  hellip: "…",
+};
+
+/** JSX text keeps HTML entities as written, such as &apos; for an apostrophe. */
+function decodeEntities(text: string): string {
+  return text.replace(/&(#x[\da-f]+|#\d+|\w+);/gi, (entity, code: string) => {
+    if (code.startsWith("#x") || code.startsWith("#X")) {
+      return String.fromCodePoint(Number.parseInt(code.slice(2), 16));
+    }
+    if (code.startsWith("#")) return String.fromCodePoint(Number(code.slice(1)));
+    return ENTITIES[code.toLowerCase()] ?? entity;
+  });
+}
+
 function inline(nodes: readonly ts.JsxChild[], context: Context): string {
   let out = "";
   for (const node of nodes) {
     if (ts.isJsxText(node)) {
-      out += node.text.replace(/\s+/g, " ");
+      out += decodeEntities(node.text.replace(/\s+/g, " "));
     } else if (ts.isJsxExpression(node)) {
       const text = staticString(node.expression, context);
       if (text !== undefined) out += text;
@@ -212,6 +239,15 @@ function blocks(nodes: readonly ts.JsxChild[], context: Context): string[] {
   return out;
 }
 
+/** The source of the example a node names with `name`, as a fenced code block. */
+function exampleFence(node: ts.JsxElement | ts.JsxSelfClosingElement, context: Context): string[] {
+  const exampleName = staticString(attribute(node, "name"), context);
+  if (!exampleName) return [];
+  const file = join(context.srcDir, "examples", `${exampleName}.tsx`);
+  if (!existsSync(file)) return [];
+  return [fence(readFileSync(file, "utf8"), "tsx", `Example: ${exampleName}`)];
+}
+
 function element(node: ts.JsxElement | ts.JsxSelfClosingElement, context: Context): string[] {
   const name = tagName(node);
   const children = ts.isJsxElement(node) ? node.children : [];
@@ -221,12 +257,14 @@ function element(node: ts.JsxElement | ts.JsxSelfClosingElement, context: Contex
       const description = richText(attribute(node, "description"), context);
       return [`## ${title}`, description, ...blocks(children, context)];
     }
-    case "Example": {
-      const exampleName = staticString(attribute(node, "name"), context);
-      if (!exampleName) return [];
-      const file = join(context.srcDir, "examples", `${exampleName}.tsx`);
-      if (!existsSync(file)) return [];
-      return [fence(readFileSync(file, "utf8"), "tsx", `Example: ${exampleName}`)];
+    case "Example":
+    case "ChartCard":
+      return exampleFence(node, context);
+    case "BlockPreview": {
+      // A block preview is its own section: a heading, a description and the block's source.
+      const title = staticString(attribute(node, "title"), context) ?? "";
+      const description = richText(attribute(node, "description"), context);
+      return [`## ${title}`, description, ...exampleFence(node, context)];
     }
     case "ImportSection": {
       const code = staticString(attribute(node, "code"), context) ?? "";

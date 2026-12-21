@@ -2,7 +2,7 @@
 
 import { cn } from "@tibeb-ui/utils";
 import { Slider as SliderPrimitive } from "radix-ui";
-import type { ComponentProps } from "react";
+import { useState, type ComponentProps } from "react";
 import { useField } from "../field/field.js";
 
 export interface SliderProps extends ComponentProps<typeof SliderPrimitive.Root> {
@@ -11,11 +11,26 @@ export interface SliderProps extends ComponentProps<typeof SliderPrimitive.Root>
    * `aria-label` or `aria-labelledby` instead; they are applied to the thumb.
    */
   thumbLabels?: string[];
+  /**
+   * The text read for a thumb's value, such as "ETB 1,500" or "10%". Screen readers read the
+   * bare number without it.
+   */
+  getValueText?: (value: number, thumbIndex: number) => string;
 }
 
 /**
  * Selects a number, or a range with two thumbs, by dragging or with the arrow, Page Up/Down,
  * Home and End keys. Values are arrays: `defaultValue={[40]}` or `defaultValue={[20, 80]}`.
+ * Inside a Field the label names the thumb and the description is read with it.
+ *
+ * @example
+ * <Slider
+ *   defaultValue={[1500, 6000]}
+ *   max={10000}
+ *   step={250}
+ *   thumbLabels={["Minimum price", "Maximum price"]}
+ *   getValueText={(value) => `ETB ${value.toLocaleString()}`}
+ * />
  */
 export function Slider({
   className,
@@ -24,11 +39,16 @@ export function Slider({
   min = 0,
   max = 100,
   thumbLabels,
+  getValueText,
+  onValueChange,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
   ...props
 }: SliderProps) {
-  const thumbCount = (value ?? defaultValue ?? [min]).length;
+  // Mirrors an uncontrolled value, so getValueText can describe each thumb.
+  const [uncontrolled, setUncontrolled] = useState(defaultValue ?? [min]);
+  const values = value ?? uncontrolled;
+  const thumbCount = values.length;
   const field = useField();
   const labelledBy = ariaLabelledBy ?? (ariaLabel ? undefined : field?.labelId);
   const describedBy = field?.hasDescription ? field.descriptionId : undefined;
@@ -48,6 +68,10 @@ export function Slider({
         className,
       )}
       {...props}
+      onValueChange={(next) => {
+        setUncontrolled(next);
+        onValueChange?.(next);
+      }}
     >
       <SliderPrimitive.Track
         data-slot="slider-track"
@@ -55,7 +79,7 @@ export function Slider({
       >
         <SliderPrimitive.Range
           data-slot="slider-range"
-          className="absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full"
+          className="absolute bg-primary data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full forced-colors:bg-[Highlight]"
         />
       </SliderPrimitive.Track>
       {Array.from({ length: thumbCount }, (_, index) => (
@@ -65,10 +89,12 @@ export function Slider({
           aria-label={thumbLabels?.[index] ?? ariaLabel}
           aria-labelledby={thumbLabels?.[index] ? undefined : labelledBy}
           aria-describedby={describedBy}
+          aria-valuetext={getValueText?.(values[index] ?? min, index)}
           className={cn(
             "relative block size-4 shrink-0 rounded-full border-2 border-primary bg-background shadow-sm",
             "after:absolute after:-inset-1.5 after:content-['']",
-            "transition-[outline-color] duration-150 motion-reduce:transition-none",
+            "transition-[outline-color,box-shadow] duration-150 motion-reduce:transition-none",
+            "hover:ring-4 hover:ring-ring/20",
             "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
             "data-disabled:pointer-events-none",
           )}

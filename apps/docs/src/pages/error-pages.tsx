@@ -8,7 +8,7 @@ export function ErrorPagesPage() {
     <DocPage
       eyebrow="Pages"
       title="Error pages"
-      description="Pages for when something goes wrong: not found, no access, server errors, planned maintenance and lost connections. Each says what happened in plain words and offers a way forward."
+      description="Not found, no access, server error, maintenance and offline pages that explain what happened in plain words and offer a way forward."
     >
       <ImportSection
         code={`import {

@@ -50,3 +50,46 @@ test("llms.txt lists every page as Markdown", async ({ request }) => {
   expect(page.ok()).toBe(true);
   expect(await page.text()).toContain("| `calendar` |");
 });
+
+test("each example copies a shadcn install command for its registry item", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await openRoute(page, "#/components/accordion");
+  const figure = page.locator("figure").filter({ hasText: "faq.tsx" });
+  await figure.getByRole("button", { name: "Copy install command" }).click();
+  await expect(figure.getByRole("button", { name: "Copied" })).toBeVisible();
+  const command = await page.evaluate(() => navigator.clipboard.readText());
+  expect(command).toMatch(/^npx shadcn@latest add http\S+\/r\/accordion-faq\.json$/);
+
+  const item = await page.request.get(command.split(" ").at(-1)!);
+  expect(item.ok()).toBe(true);
+  const json = (await item.json()) as {
+    name: string;
+    dependencies: string[];
+    files: { path: string; content: string }[];
+    css: Record<string, unknown>;
+  };
+  expect(json.name).toBe("accordion-faq");
+  expect(json.dependencies).toContain("@tibeb-ui/ui");
+  expect(json.files[0]!.path).toBe("components/tibeb/accordion/faq.tsx");
+  expect(json.files[0]!.content).toContain("export default function");
+  expect(Object.keys(json.css)).toContain('@import "@tibeb-ui/ui/styles.css"');
+});
+
+test("the registry index lists examples and themes", async ({ request }) => {
+  const response = await request.get("./r/registry.json");
+  expect(response.ok()).toBe(true);
+  const registry = (await response.json()) as { name: string; items: { name: string }[] };
+  expect(registry.name).toBe("tibeb");
+  const names = registry.items.map((item) => item.name);
+  expect(names).toEqual(expect.arrayContaining(["button-variants", "theme-neutral"]));
+  // Multi-file blocks keep their relative imports working after install.
+  const block = await request.get("./r/typography-prose.json");
+  const files = ((await block.json()) as { files: { path: string }[] }).files.map((f) => f.path);
+  expect(files).toEqual([
+    "components/tibeb/typography/prose.tsx",
+    "components/tibeb/website/kuraz-content.tsx",
+  ]);
+});

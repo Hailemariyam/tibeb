@@ -143,10 +143,13 @@ function TooltipContent({
   series,
   formatIndex,
   formatValue,
+  totalLabel,
 }: Partial<TooltipContentProps<number, string>> & {
   series: ResolvedSeries[];
   formatIndex: (value: unknown) => string;
   formatValue: ChartValueFormatter;
+  /** Set for stacked charts: the tooltip adds a row with the sum. */
+  totalLabel?: string;
 }) {
   if (!active || !payload?.length) return null;
   const byKey = new Map(payload.map((item) => [String(item.dataKey), item.value]));
@@ -163,7 +166,19 @@ function TooltipContent({
       },
     ];
   });
-  return <ChartTooltipCard heading={formatIndex(label)} items={items} />;
+  const sum = series.reduce((total, item) => {
+    const value = byKey.get(item.key);
+    return typeof value === "number" ? total + value : total;
+  }, 0);
+  return (
+    <ChartTooltipCard
+      heading={formatIndex(label)}
+      items={items}
+      total={
+        totalLabel && items.length > 1 ? { label: totalLabel, value: formatValue(sum) } : undefined
+      }
+    />
+  );
 }
 
 function CartesianChart<TDatum extends object>({
@@ -275,6 +290,7 @@ function CartesianChart<TDatum extends object>({
           series={series}
           formatIndex={formatIndex}
           formatValue={formatValue}
+          totalLabel={stacked ? (frame.labels?.total ?? "Total") : undefined}
         />
       )}
     />,
@@ -288,7 +304,13 @@ function CartesianChart<TDatum extends object>({
         ifOverflow="extendDomain"
         label={{
           value: `${line.label} ${formatValue(line.value)}`,
-          position: horizontal ? "insideTopRight" : "insideBottomRight",
+          position: horizontal
+            ? line.labelPosition === "start"
+              ? "insideBottomRight"
+              : "insideTopRight"
+            : line.labelPosition === "start"
+              ? "insideBottomLeft"
+              : "insideBottomRight",
           fill: CHART_INK.tick,
           fontSize: 12,
           // A halo in the surface color keeps the label legible over bars and lines.

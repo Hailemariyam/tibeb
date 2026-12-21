@@ -1,5 +1,7 @@
 import {
-  Label,
+  Field,
+  FieldDescription,
+  FieldLabel,
   Select,
   SelectContent,
   SelectGroup,
@@ -9,13 +11,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@tibeb-ui/ui";
+import { Warehouse } from "lucide-react";
 
 export default function SelectExample() {
   return (
-    <div className="grid w-full max-w-xs gap-2">
-      <Label htmlFor="warehouse">Ship from</Label>
+    <Field className="w-full max-w-xs">
+      <FieldLabel>Ship from</FieldLabel>
       <Select name="warehouse" defaultValue="bole">
-        <SelectTrigger id="warehouse">
+        <SelectTrigger>
+          <Warehouse aria-hidden="true" className="text-muted-foreground" />
           <SelectValue placeholder="Choose a warehouse" />
         </SelectTrigger>
         <SelectContent>
@@ -23,6 +27,7 @@ export default function SelectExample() {
             <SelectLabel>Addis Ababa</SelectLabel>
             <SelectItem value="bole">Bole distribution center</SelectItem>
             <SelectItem value="kality">Kality warehouse</SelectItem>
+            <SelectItem value="megenagna">Megenagna depot</SelectItem>
           </SelectGroup>
           <SelectSeparator />
           <SelectGroup>
@@ -35,6 +40,7 @@ export default function SelectExample() {
           </SelectGroup>
         </SelectContent>
       </Select>
-    </div>
+      <FieldDescription>Orders placed before 2 PM leave the same day.</FieldDescription>
+    </Field>
   );
 }

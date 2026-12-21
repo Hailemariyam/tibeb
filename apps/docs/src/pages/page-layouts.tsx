@@ -30,7 +30,7 @@ export function PageLayoutsPage() {
     <DocPage
       eyebrow="Pages"
       title="Page layouts"
-      description="Frames for pages that live outside the app shell: SiteLayout for websites, AuthLayout for sign-in and sign-up, StatusLayout for error and maintenance pages. They fill the screen, provide landmarks and adapt to their own width."
+      description="Responsive frames with landmarks for pages outside the app shell: SiteLayout for websites, AuthLayout for sign-in and StatusLayout for error and maintenance pages."
     >
       <ImportSection
         code={`import {

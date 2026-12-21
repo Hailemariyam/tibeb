@@ -41,7 +41,7 @@ export function AuthHeader({
       {icon ? (
         <span
           aria-hidden="true"
-          className="mb-2 grid size-12 place-items-center rounded-2xl bg-primary-soft text-primary-emphasis shadow-xs ring-1 ring-primary/15 [&_svg]:size-6"
+          className="mb-2 grid size-11 place-items-center rounded-xl bg-primary-soft text-primary-emphasis shadow-xs ring-1 ring-primary/15 [&_svg]:size-5"
         >
           {icon}
         </span>

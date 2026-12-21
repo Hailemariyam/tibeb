@@ -17,7 +17,7 @@ export type UseZodFormOptions<TSchema extends ZodFormSchema> = Omit<
  * then update as the user types.
  *
  * @example
- * const schema = z.object({ email: z.email("Enter an email like name@company.et") });
+ * const schema = z.object({ email: z.email("Enter an email like name@company.example") });
  * const form = useZodForm(schema, { defaultValues: { email: "" } });
  */
 export function useZodForm<TSchema extends ZodFormSchema>(

@@ -2,14 +2,14 @@ import { LogoCloud, StatsSection } from "@tibeb-ui/blocks";
 
 export default function StatsAndLogos() {
   return (
-    <div className="w-full overflow-hidden rounded-lg border">
+    <div className="w-full">
       <LogoCloud
         title="Graduates work at"
         logos={[
-          { name: "Abay Bank" },
+          { name: "Abol Bank" },
           { name: "Entoto Labs" },
           { name: "Tana Freight" },
-          { name: "Gebeya" },
+          { name: "Kuraz Studio" },
           { name: "Harar Health" },
         ]}
       />

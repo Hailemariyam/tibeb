@@ -211,7 +211,12 @@ export function PasswordStrength({
   const check = checkPassword(value, rules);
   const levelLabel = labels.levels[check.level];
   return (
-    <div data-slot="password-strength" className={cn("grid gap-2", className)} {...props}>
+    // A container, so the checklist takes two columns when there is room for them.
+    <div
+      data-slot="password-strength"
+      className={cn("@container grid gap-2", className)}
+      {...props}
+    >
       <div className="flex items-center gap-3">
         <Progress
           aria-label={labels.meter}

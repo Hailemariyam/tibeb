@@ -49,7 +49,11 @@ export function Switch({
         "after:absolute after:-inset-y-1 after:inset-x-0 after:content-['']",
         "transition-colors duration-150 motion-reduce:transition-none",
         "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
-        "data-[state=checked]:bg-primary aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-destructive",
+        "data-[state=checked]:bg-primary",
+        // outline-solid is needed: outline-none above sets the outline style to none.
+        "aria-invalid:outline-2 aria-invalid:outline-solid aria-invalid:outline-offset-2 aria-invalid:outline-destructive",
+        // Forced colors paint both track and thumb in Canvas; draw the track's edge.
+        "forced-colors:border-[CanvasText]",
         "disabled:cursor-not-allowed disabled:opacity-50",
         classes.root,
         className,
@@ -66,7 +70,7 @@ export function Switch({
         className={cn(
           "pointer-events-none block rounded-full bg-background shadow-sm ring-0",
           "transition-transform duration-150 motion-reduce:transition-none",
-          "data-[state=checked]:bg-primary-foreground",
+          "data-[state=checked]:bg-primary-foreground forced-colors:bg-[CanvasText]",
           classes.thumb,
         )}
       />

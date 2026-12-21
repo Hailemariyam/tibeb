@@ -15,6 +15,8 @@ const topItemClasses = cn(
   "flex h-9 shrink-0 items-center gap-2 rounded-md px-3 text-sm font-medium whitespace-nowrap text-muted-foreground",
   "transition-colors duration-150 hover:bg-muted hover:text-foreground motion-reduce:transition-none",
   "data-current:bg-muted data-current:text-foreground",
+  // Windows High Contrast drops the fill: outline the current item instead.
+  "forced-colors:data-current:outline-1 forced-colors:data-current:-outline-offset-1 forced-colors:data-current:outline-solid",
   "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
 );
 

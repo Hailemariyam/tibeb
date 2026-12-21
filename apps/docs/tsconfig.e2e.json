@@ -5,7 +5,9 @@
     "moduleResolution": "Bundler",
     "noEmit": true,
     "lib": ["ES2023", "DOM"],
-    "types": ["node"]
+    "types": ["node"],
+    "jsx": "react-jsx",
+    "customConditions": ["@tibeb-ui/source"]
   },
   "include": ["e2e", "playwright.config.ts", "plugins"]
 }

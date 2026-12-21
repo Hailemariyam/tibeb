@@ -23,10 +23,10 @@ const fields: CsvImportField[] = [
 
 const csv = [
   "Name,E-mail,Amount,Notes",
-  "Hirut Bekele,hirut@example.et,1200,VIP",
+  "Hirut Bekele,hirut@example.com,1200,VIP",
   "Dawit Mengistu,not-an-email,800,",
-  ",missing@example.et,50,",
-  '"Tsion Alemu, PhD",tsion@example.et,4500.5,"Prefers ""Sidamo"""',
+  ",missing@example.com,50,",
+  '"Tsion Alemu, PhD",tsion@example.com,4500.5,"Prefers ""Sidamo"""',
 ].join("\r\n");
 
 function renderDialog(onImport = vi.fn<(records: Imported[]) => Promise<void>>()) {
@@ -75,14 +75,14 @@ describe("CsvImportDialog", () => {
     await user.click(screen.getByRole("button", { name: "Import 2 rows" }));
     await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
     expect(onImport).toHaveBeenCalledWith([
-      { name: "Hirut Bekele", email: "hirut@example.et", spend: 1200 },
-      { name: "Tsion Alemu, PhD", email: "tsion@example.et", spend: 4500.5 },
+      { name: "Hirut Bekele", email: "hirut@example.com", spend: 1200 },
+      { name: "Tsion Alemu, PhD", email: "tsion@example.com", spend: 4500.5 },
     ]);
   });
 
   it("needs every required field matched before continuing", async () => {
     renderDialog();
-    const user = await upload("Customer,Mail\nHirut,hirut@example.et");
+    const user = await upload("Customer,Mail\nHirut,hirut@example.com");
     const next = await screen.findByRole("button", { name: "Continue" });
     expect(next).toBeDisabled();
     expect(screen.getByText("Match a column to Name to continue.")).toBeInTheDocument();
@@ -102,7 +102,7 @@ describe("CsvImportDialog", () => {
 
   it("keeps the dialog open and shows why when the import fails", async () => {
     const { onOpenChange } = renderDialog(vi.fn().mockRejectedValue(new Error("")));
-    const user = await upload("Name,Email\nHirut,hirut@example.et");
+    const user = await upload("Name,Email\nHirut,hirut@example.com");
     await user.click(await screen.findByRole("button", { name: "Continue" }));
     await user.click(screen.getByRole("button", { name: "Import 1 row" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("The import failed.");

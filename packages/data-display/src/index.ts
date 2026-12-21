@@ -1,4 +1,34 @@
 export {
+  Carousel,
+  CarouselContent,
+  CarouselDots,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  useCarousel,
+  type CarouselApi,
+  type CarouselButtonProps,
+  type CarouselContentProps,
+  type CarouselLabels,
+  type CarouselOptions,
+  type CarouselOrientation,
+  type CarouselPlugin,
+  type CarouselProps,
+} from "./carousel/carousel.js";
+export {
+  CodeBlock,
+  CodeBlockGroup,
+  type CodeBlockGroupItem,
+  type CodeBlockGroupProps,
+  type CodeBlockLabels,
+  type CodeBlockProps,
+} from "./code-block/code-block.js";
+export {
+  codeBlockLanguages,
+  toCodeBlockLanguage,
+  type CodeBlockLanguage,
+} from "./code-block/highlight.js";
+export {
   ImageGallery,
   type GalleryImage,
   type ImageGalleryLabels,

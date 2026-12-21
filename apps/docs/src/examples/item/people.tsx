@@ -17,9 +17,14 @@ import {
 import { Ellipsis, Mail } from "lucide-react";
 
 const team = [
-  { name: "Liya Kebede", email: "liya@selam-coffee.et", role: "Owner", image: "avatar-sample.svg" },
-  { name: "Dawit Alemu", email: "dawit@selam-coffee.et", role: "Editor" },
-  { name: "Meron Haile", email: "meron@selam-coffee.et", role: "Invited" },
+  {
+    name: "Liya Tesfaye",
+    email: "liya@selam-coffee.example",
+    role: "Owner",
+    image: "avatar-sample.svg",
+  },
+  { name: "Dawit Alemu", email: "dawit@selam-coffee.example", role: "Editor" },
+  { name: "Meron Haile", email: "meron@selam-coffee.example", role: "Invited" },
 ];
 
 export default function ItemPeople() {

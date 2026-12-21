@@ -48,7 +48,7 @@ export function DashboardNavigationPage() {
     <DocPage
       eyebrow="Dashboard"
       title="Navigation"
-      description="Navigation is data: groups of items with icons, badges, nested pages and access rules. Every layout, the drawer, search and breadcrumbs read the same configuration."
+      description="Navigation described as data (groups, icons, badges, nested pages and access rules) that every layout, the drawer, search and breadcrumbs read from."
     >
       <Section
         title="Roles, permissions and feature flags"

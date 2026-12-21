@@ -55,8 +55,9 @@ const calendarClassNames: ClassNames = {
   ),
   dropdowns: "flex items-center justify-center gap-1.5",
   dropdown_root: cn(
-    "relative inline-flex h-8 items-center rounded-md border border-input bg-surface ps-2 pe-1 shadow-xs",
-    "has-focus-visible:outline-2 has-focus-visible:outline-ring",
+    "relative inline-flex h-control-sm items-center rounded-md border border-input bg-surface ps-2.5 pe-1.5 shadow-xs",
+    "transition-colors duration-150 hover:bg-muted motion-reduce:transition-none",
+    "has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
   ),
   // The native select sits invisibly on top of the label, so it keeps native keyboard and
   // screen reader behavior while looking like the rest of the calendar.
@@ -71,11 +72,12 @@ const calendarClassNames: ClassNames = {
   day: "relative size-9 p-0 text-center text-sm",
   day_button: "",
   footer: "pt-3 text-sm text-muted-foreground",
-  // Day modifiers, applied to the cell. Range ends and middles share a soft band.
+  // Day modifiers, applied to the cell. Range ends and middles share a soft band, which is
+  // rounded where it starts and ends, and also where it wraps at the edges of a week.
   selected: "",
-  range_start: "rounded-s-md bg-primary-soft",
-  range_middle: "bg-primary-soft",
-  range_end: "rounded-e-md bg-primary-soft",
+  range_start: "rounded-s-md bg-primary-soft last:rounded-e-md",
+  range_middle: "bg-primary-soft first:rounded-s-md last:rounded-e-md",
+  range_end: "rounded-e-md bg-primary-soft first:rounded-s-md",
   today: "",
   outside: "",
   disabled: "",
@@ -126,13 +128,19 @@ export function CalendarDayButton({ day: _day, modifiers, className, ...props }:
         "relative inline-flex size-9 items-center justify-center rounded-md text-sm tabular-nums outline-none",
         "transition-colors duration-150 motion-reduce:transition-none",
         "hover:bg-muted focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-ring",
-        "disabled:pointer-events-none disabled:opacity-50",
+        "disabled:pointer-events-none disabled:text-muted-foreground disabled:opacity-50",
         modifiers.outside && !modifiers.selected && "text-muted-foreground",
         // Today gets a dot as well as weight, so it is not told apart by color alone.
         modifiers.today &&
           "font-semibold after:absolute after:inset-x-0 after:bottom-1 after:mx-auto after:size-1 after:rounded-full after:bg-current after:content-['']",
         endpoint && "bg-primary font-medium text-primary-foreground hover:bg-primary-hover",
         middle && "rounded-none text-primary-emphasis hover:bg-primary-soft-hover",
+        // Forced colors drop the fills, so selected days keep an outline there (the focus ring
+        // replaces it while focused).
+        endpoint &&
+          "forced-colors:not-focus-visible:outline-2 forced-colors:not-focus-visible:outline-solid forced-colors:not-focus-visible:-outline-offset-2 forced-colors:not-focus-visible:outline-[Highlight]",
+        middle &&
+          "forced-colors:not-focus-visible:outline-1 forced-colors:not-focus-visible:outline-solid forced-colors:not-focus-visible:-outline-offset-1 forced-colors:not-focus-visible:outline-[Highlight]",
         className,
       )}
       {...props}
@@ -206,7 +214,7 @@ export function Calendar({
   components,
   formatters,
   labels,
-  showOutsideDays = true,
+  showOutsideDays,
   onDayClick,
   ...props
 }: CalendarProps) {
@@ -228,7 +236,8 @@ export function Calendar({
     <Picker
       data-slot="calendar"
       data-calendar={calendar}
-      showOutsideDays={showOutsideDays}
+      // Beside another month, outside days would repeat days that month already shows.
+      showOutsideDays={showOutsideDays ?? (props.numberOfMonths ?? 1) < 2}
       className={cn("p-3", className)}
       classNames={{ ...calendarClassNames, ...classNames }}
       components={{ Chevron: CalendarChevron, DayButton: CalendarDayButton, ...components }}

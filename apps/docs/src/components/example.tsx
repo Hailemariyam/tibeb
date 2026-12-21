@@ -1,7 +1,10 @@
+import { useCopyToClipboard } from "@tibeb-ui/hooks";
 import { Button, Skeleton } from "@tibeb-ui/ui";
 import { cn } from "@tibeb-ui/utils";
+import { Check, Terminal } from "lucide-react";
 import { lazy, Suspense, use, useId, useState, type ComponentType } from "react";
 import { CodeBlock } from "./code-block.js";
+import { installCommand, isInstallable } from "./registry-command.js";
 
 // Every file in src/examples is both rendered and shown as source, so the code on the page is
 // exactly the code that produced the preview. Both load on demand, with the page that uses them.
@@ -74,7 +77,8 @@ function ExampleBody({ name, className }: ExampleProps) {
       >
         <Component />
       </div>
-      <div className="relative border-t">
+      <ExampleToolbar name={name} installable={isInstallable(source)} />
+      <div className="relative">
         <div id={codeId} inert={collapsed} className={cn(collapsed && "max-h-36 overflow-hidden")}>
           <CodeBlock
             code={collapsed ? lines.slice(0, COLLAPSED_LINES).join("\n") : source}
@@ -106,6 +110,37 @@ function ExampleBody({ name, className }: ExampleProps) {
         ) : null}
       </div>
     </>
+  );
+}
+
+/**
+ * The example's file name and a button that copies the shadcn CLI command installing it, so any
+ * example drops into a project with `npx shadcn add`, dependencies and stylesheets included.
+ */
+function ExampleToolbar({ name, installable }: { name: string; installable: boolean }) {
+  const { copied, copy } = useCopyToClipboard();
+  const command = installCommand(name);
+  return (
+    <div className="flex min-h-10 items-center justify-between gap-3 border-y bg-muted/40 ps-4 pe-2">
+      <span className="truncate font-mono text-xs text-muted-foreground">
+        {name.split("/").pop()}.tsx
+      </span>
+      {installable ? (
+        <Button
+          variant="ghost"
+          size="xs"
+          className="shrink-0 text-muted-foreground hover:text-foreground"
+          title={command}
+          onClick={() => void copy(command)}
+        >
+          {copied ? <Check aria-hidden="true" /> : <Terminal aria-hidden="true" />}
+          {copied ? "Copied" : "Copy install command"}
+        </Button>
+      ) : null}
+      <span aria-live="polite" className="sr-only">
+        {copied ? "Install command copied" : ""}
+      </span>
+    </div>
   );
 }
 

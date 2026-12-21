@@ -80,7 +80,7 @@ export function RadioGroupItem({
         data-slot="radio-group-indicator"
         className="grid size-full place-items-center"
       >
-        <span className="size-2 rounded-full bg-primary" />
+        <span className="size-2 rounded-full bg-primary forced-colors:bg-[CanvasText]" />
       </RadioGroupPrimitive.Indicator>
     </RadioGroupPrimitive.Item>
   );

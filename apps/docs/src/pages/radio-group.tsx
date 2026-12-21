@@ -7,14 +7,26 @@ export function RadioGroupPage() {
     <DocPage
       eyebrow="Forms"
       title="Radio group"
-      description="Chooses exactly one option from a short list that is visible all at once."
+      description="A set of options where exactly one can be chosen, all visible at once, such as a delivery speed or a billing period."
     >
       <ImportSection code={`import { RadioGroup, RadioGroupItem } from "@tibeb-ui/ui";`} />
-      <Section title="With descriptions">
+      <Section
+        title="Choice cards"
+        description="Each option is a Label that wraps the radio, an icon and its text, so a click anywhere on the row chooses it. aria-labelledby names the radio by its title and aria-describedby adds the price and detail."
+      >
         <Example name="radio-group/basic" />
       </Section>
-      <Section title="Horizontal">
+      <Section
+        title="Horizontal"
+        description="orientation horizontal lays the options in a row that wraps, and the Left and Right arrow keys move between them. Inside a Field the FieldLabel names the group."
+      >
         <Example name="radio-group/horizontal" />
+      </Section>
+      <Section
+        title="Required, invalid and disabled"
+        description="A Field with an error marks every option invalid and reads the message with the group. A disabled option stays visible but is skipped by the arrow keys."
+      >
+        <Example name="radio-group/states" />
       </Section>
       <Section title="Props">
         <PropsTable
@@ -67,8 +79,9 @@ export function RadioGroupPage() {
       </Section>
       <AccessibilityNotes
         items={[
-          "Tab moves into and out of the group; arrow keys move between options and select them.",
-          "Name the group with aria-label, or aria-labelledby pointing at a fieldset legend.",
+          "Tab moves into the group, to the checked option or else the first; arrow keys move between options and select them, wrapping at the ends.",
+          "Name the group with a FieldLabel, aria-label, or aria-labelledby pointing at a fieldset legend.",
+          "The checked option shows a filled dot, so the choice never depends on color alone; in forced-colors mode the dot uses the system colors.",
           "For more than about seven options, or when space is tight, use a Select.",
         ]}
       />

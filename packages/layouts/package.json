@@ -40,9 +40,13 @@
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
   },
   "dependencies": {
+    "@tibeb-ui/hooks": "workspace:*",
     "@tibeb-ui/ui": "workspace:*",
     "@tibeb-ui/utils": "workspace:*",
-    "lucide-react": "catalog:"
+    "class-variance-authority": "catalog:",
+    "lucide-react": "catalog:",
+    "radix-ui": "catalog:",
+    "react-resizable-panels": "catalog:"
   },
   "peerDependencies": {
     "react": "^19.0.0",

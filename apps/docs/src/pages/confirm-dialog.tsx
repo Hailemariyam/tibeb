@@ -15,7 +15,7 @@ export function ConfirmDialogPage() {
       />
       <Section
         title="Async action"
-        description="Return a promise from onConfirm. The dialog stays open until it settles; if it rejects, the error message is shown and the user can retry."
+        description="Return a promise from onConfirm. The dialog stays open until it settles; if it rejects, the error message is shown and the user can retry. An icon above the title sets the tone at a glance."
       >
         <Example name="confirm-dialog/async" />
       </Section>
@@ -64,6 +64,12 @@ export function ConfirmDialogPage() {
               type: '"default" | "destructive"',
               default: '"default"',
               description: "Destructive styles the confirm button for irreversible actions.",
+            },
+            {
+              name: "icon",
+              type: "ReactNode",
+              description:
+                "A decorative icon above the title, in a circle tinted for the tone. Also accepted by useConfirm.",
             },
             {
               name: "onConfirm",

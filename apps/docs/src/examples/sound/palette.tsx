@@ -47,18 +47,21 @@ export default function SoundPalette() {
           </h3>
           <ul className="grid gap-2 sm:grid-cols-2">
             {group.sounds.map(({ name, use }) => (
-              <li key={name} className="flex items-center gap-3 rounded-lg border p-2 pe-3">
+              <li
+                key={name}
+                className="flex items-center gap-3 rounded-lg border bg-surface p-2 pe-3 shadow-xs"
+              >
                 <Button
                   variant="secondary"
                   size="sm"
                   sound={false}
                   startIcon={<Play />}
                   onClick={() => preview(name)}
-                  className="w-32 justify-start font-mono"
+                  className="w-36 shrink-0 justify-start font-mono"
                 >
                   {name}
                 </Button>
-                <span className="text-sm text-muted-foreground">{use}</span>
+                <span className="min-w-0 text-sm text-muted-foreground">{use}</span>
               </li>
             ))}
           </ul>

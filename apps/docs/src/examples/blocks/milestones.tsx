@@ -3,7 +3,6 @@ import { MilestonesSection } from "@tibeb-ui/blocks";
 export default function MilestonesExample() {
   return (
     <MilestonesSection
-      className="rounded-lg border"
       eyebrow="Since 2012"
       title="Our story"
       milestones={[

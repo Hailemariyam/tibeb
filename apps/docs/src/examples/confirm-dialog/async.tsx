@@ -34,6 +34,7 @@ export default function ConfirmDialogAsync() {
         description="Abyssinia Coffee Co. will no longer be able to pay it. This cannot be undone."
         confirmLabel="Delete invoice"
         tone="destructive"
+        icon={<Trash2 />}
         onConfirm={deleteInvoice}
       />
       <Field orientation="horizontal">

@@ -22,7 +22,7 @@ function PreviewLink({ href, onClick, children, ...props }: LinkComponentProps) 
 export default function CtaExample() {
   return (
     <LinkProvider linkComponent={PreviewLink}>
-      <div className="w-full overflow-hidden rounded-lg border">
+      <div className="w-full">
         <CtaSection
           title="The September cohort starts in 12 weeks"
           description="Applications take 20 minutes. We reply to everyone within two weeks."

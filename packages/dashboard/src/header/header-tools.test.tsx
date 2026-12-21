@@ -207,7 +207,7 @@ describe("UserMenu", () => {
     const onNavigate = vi.fn();
     withDashboard(
       <UserMenu
-        user={{ name: "Selam Tesfaye", email: "selam@kaleb.et", role: "Branch manager" }}
+        user={{ name: "Selam Tesfaye", email: "selam@kaleb.example", role: "Branch manager" }}
         items={[
           { label: "Profile", href: "/profile" },
           { label: "Keyboard shortcuts", onSelect: vi.fn() },
@@ -222,7 +222,7 @@ describe("UserMenu", () => {
     trigger.focus();
     await user.keyboard("{Enter}");
     const menu = await screen.findByRole("menu");
-    expect(menu).toHaveTextContent("selam@kaleb.et");
+    expect(menu).toHaveTextContent("selam@kaleb.example");
     expect(menu).toHaveTextContent("Branch manager");
     await user.click(within(menu).getByRole("menuitem", { name: "Profile" }));
     expect(onNavigate).toHaveBeenCalledWith("/profile");

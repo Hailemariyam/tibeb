@@ -108,13 +108,16 @@ export function ColumnManagerDialog({
           <DialogTitle>{labels.title}</DialogTitle>
           <DialogDescription>{labels.description}</DialogDescription>
         </DialogHeader>
-        <ol ref={list} className="-mx-2 grid max-h-[min(24rem,60vh)] gap-0.5 overflow-y-auto px-2">
+        <ol
+          ref={list}
+          className="grid max-h-[min(24rem,60vh)] gap-0.5 overflow-y-auto rounded-lg border p-1"
+        >
           {columns.map((column, index) => {
             const checkboxId = `${id}-${column.id}`;
             return (
               <li
                 key={column.id}
-                className="flex items-center gap-3 rounded-md px-2 py-1.5 hover:bg-muted/60"
+                className="flex items-center gap-3 rounded-md py-1 ps-2.5 pe-1 hover:bg-muted/60"
               >
                 <Checkbox
                   id={checkboxId}
@@ -130,28 +133,30 @@ export function ColumnManagerDialog({
                 <label htmlFor={checkboxId} className="min-w-0 flex-1 truncate text-sm">
                   {column.title}
                 </label>
-                <IconButton
-                  data-move="up"
-                  data-column={column.id}
-                  variant="ghost"
-                  size="sm"
-                  label={labels.moveUp(column.title)}
-                  disabled={index === 0}
-                  onClick={() => move(column, index, -1)}
-                >
-                  <ArrowUp />
-                </IconButton>
-                <IconButton
-                  data-move="down"
-                  data-column={column.id}
-                  variant="ghost"
-                  size="sm"
-                  label={labels.moveDown(column.title)}
-                  disabled={index === columns.length - 1}
-                  onClick={() => move(column, index, 1)}
-                >
-                  <ArrowDown />
-                </IconButton>
+                <div className="flex items-center gap-0.5">
+                  <IconButton
+                    data-move="up"
+                    data-column={column.id}
+                    variant="ghost"
+                    size="sm"
+                    label={labels.moveUp(column.title)}
+                    disabled={index === 0}
+                    onClick={() => move(column, index, -1)}
+                  >
+                    <ArrowUp />
+                  </IconButton>
+                  <IconButton
+                    data-move="down"
+                    data-column={column.id}
+                    variant="ghost"
+                    size="sm"
+                    label={labels.moveDown(column.title)}
+                    disabled={index === columns.length - 1}
+                    onClick={() => move(column, index, 1)}
+                  >
+                    <ArrowDown />
+                  </IconButton>
+                </div>
               </li>
             );
           })}

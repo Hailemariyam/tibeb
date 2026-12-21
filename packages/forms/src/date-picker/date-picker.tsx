@@ -8,7 +8,7 @@ import {
   type PopoverContentProps,
 } from "@tibeb-ui/overlays";
 import { Button, useField } from "@tibeb-ui/ui";
-import { formatDate } from "@tibeb-ui/utils";
+import { cn, formatDate } from "@tibeb-ui/utils";
 import { formatISO, isBefore, isSameDay } from "date-fns";
 import { CalendarDays } from "lucide-react";
 import { useState, type ReactNode } from "react";
@@ -380,7 +380,10 @@ export function DateRangePicker({
                     size="sm"
                     sound="select"
                     aria-pressed={sameRange(range, preset.value)}
-                    className="justify-start aria-pressed:bg-primary-soft aria-pressed:text-primary-emphasis"
+                    className={cn(
+                      "justify-start font-normal aria-pressed:bg-primary-soft aria-pressed:font-medium aria-pressed:text-primary-emphasis",
+                      "forced-colors:aria-pressed:outline-2 forced-colors:aria-pressed:outline-solid forced-colors:aria-pressed:-outline-offset-2 forced-colors:aria-pressed:outline-[Highlight]",
+                    )}
                     onClick={() => commit(preset.value)}
                   >
                     {preset.label}

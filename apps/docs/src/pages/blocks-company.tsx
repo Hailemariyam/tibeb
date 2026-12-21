@@ -1,5 +1,11 @@
-import { AccessibilityNotes, DocPage, ImportSection, Section } from "../components/doc-page.js";
-import { Example } from "../components/example.js";
+import { BlockPreview } from "../components/block-preview.js";
+import {
+  AccessibilityNotes,
+  DocPage,
+  ImportSection,
+  Prose,
+  Section,
+} from "../components/doc-page.js";
 import { PropsTable } from "../components/props-table.js";
 
 export function CompanyBlocksPage() {
@@ -9,27 +15,32 @@ export function CompanyBlocksPage() {
       title="Company and portfolio"
       description="Blocks for about pages and studios: the team, a history timeline and a filterable portfolio of work."
     >
+      <Prose>
+        <p>
+          Three blocks for the people and the work behind a product: who you are, how you got here
+          and what you have made. Each preview is live. Pick Desktop, Tablet or Phone, or drag the
+          handle beside it, and the block lays itself out for that width; Code shows the exact
+          source.
+        </p>
+      </Prose>
       <ImportSection
         code={`import { MilestonesSection, PortfolioSection, TeamSection } from "@tibeb-ui/blocks";`}
       />
-      <Section
+      <BlockPreview
+        name="blocks/team"
         title="Team"
         description="Photos, or initials when there is no photo. Links are named with the person, like “Mahlet Girma: Profile”."
-      >
-        <Example name="blocks/team" className="block p-0 sm:p-0" />
-      </Section>
-      <Section
+      />
+      <BlockPreview
+        name="blocks/milestones"
         title="History"
         description="Dated milestones, oldest first, on a timeline that moves the date beside the text when there is room."
-      >
-        <Example name="blocks/milestones" className="block p-0 sm:p-0" />
-      </Section>
-      <Section
+      />
+      <BlockPreview
+        name="blocks/portfolio"
         title="Portfolio"
         description="Projects with their client, kind of work and results. Filters appear when there is more than one kind; control them to keep the choice in the URL."
-      >
-        <Example name="blocks/portfolio" className="block p-0 sm:p-0" />
-      </Section>
+      />
       <Section title="Props">
         <PropsTable
           caption="TeamSection members"

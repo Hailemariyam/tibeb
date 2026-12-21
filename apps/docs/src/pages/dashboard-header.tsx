@@ -20,7 +20,7 @@ export function DashboardHeaderPage() {
     <DocPage
       eyebrow="Dashboard"
       title="Header tools"
-      description="Search with a command palette, notifications, workspace, theme and account menus. DashboardShell places them from its props; each also works on its own."
+      description="Search with a command palette, notifications and workspace, theme and account menus, placed by DashboardShell or used on their own."
     >
       <Section
         title="Search and command palette"

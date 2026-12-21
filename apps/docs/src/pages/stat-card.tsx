@@ -7,14 +7,14 @@ export function StatCardPage() {
     <DocPage
       eyebrow="Data display"
       title="Stat card"
-      description="One headline number with its change and recent trend. When the story is a single figure, a stat card says it better than a chart."
+      description="A headline figure with its change and recent trend, for when the story is one number rather than a chart."
     >
       <ImportSection
         code={`import { DeltaIndicator, relativeChange, StatCard } from "@tibeb-ui/data-display";`}
       />
       <Section
         title="KPI row"
-        description="The change is colored by whether it is good — late repayments going up is bad — and always shows an arrow and a sign. The sparkline is a quiet trend with the latest value marked."
+        description="The change is colored by whether it is good (late repayments going up is bad) and always shows an arrow and a sign. The sparkline is a quiet trend with the latest value marked, and the figure steps down a size when four cards share a row."
       >
         <Example name="stat-card/kpis" />
       </Section>

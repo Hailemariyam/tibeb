@@ -18,6 +18,11 @@ import type { DashboardLabels } from "../config/labels.js";
 import { filterNavigation, findActiveTrail, type ActiveTrail } from "../config/navigation.js";
 import { isExternalHref } from "../config/paths.js";
 import type { Dashboard, DashboardNavGroup } from "../config/types.js";
+import {
+  readStoredCollapse,
+  subscribeStoredCollapse,
+  writeStoredCollapse,
+} from "../internal/stored-collapse.js";
 
 /**
  * A router's link component, such as Next.js `Link`. It receives `href` and ordinary anchor
@@ -86,37 +91,6 @@ export function useOptionalDashboard(): DashboardContextValue | null {
   return use(DashboardContext);
 }
 
-// The collapsed sidebar can persist in localStorage: a tiny external store that follows other tabs.
-const listeners = new Set<() => void>();
-
-function subscribe(onChange: () => void) {
-  listeners.add(onChange);
-  window.addEventListener("storage", onChange);
-  return () => {
-    listeners.delete(onChange);
-    window.removeEventListener("storage", onChange);
-  };
-}
-
-function readStored(key: string | undefined): boolean | null {
-  if (!key) return null;
-  try {
-    const value = window.localStorage.getItem(key);
-    return value === "collapsed" ? true : value === "expanded" ? false : null;
-  } catch {
-    return null;
-  }
-}
-
-function writeStored(key: string, collapsed: boolean) {
-  try {
-    window.localStorage.setItem(key, collapsed ? "collapsed" : "expanded");
-  } catch {
-    // Storage can be unavailable (private mode, quotas); the in-memory state still changes.
-  }
-  for (const listener of listeners) listener();
-}
-
 export interface DashboardProviderProps {
   /** The configuration from `createDashboard`. */
   dashboard: Dashboard;
@@ -173,8 +147,8 @@ export function DashboardProvider({
     ? `${dashboard.layout.storageKey}:sidebar`
     : undefined;
   const stored = useSyncExternalStore(
-    subscribe,
-    () => readStored(storageKey),
+    subscribeStoredCollapse,
+    () => readStoredCollapse(storageKey),
     () => null,
   );
   const [localCollapsed, setLocalCollapsed] = useState(defaultSidebarCollapsed);
@@ -185,7 +159,7 @@ export function DashboardProvider({
     (collapsed: boolean) => {
       if (mode !== "collapsible") return;
       if (collapsedProp === undefined) {
-        if (storageKey) writeStored(storageKey, collapsed);
+        if (storageKey) writeStoredCollapse(storageKey, collapsed);
         setLocalCollapsed(collapsed);
       }
       onSidebarCollapsedChange?.(collapsed);

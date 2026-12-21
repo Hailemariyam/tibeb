@@ -8,7 +8,7 @@ export function TreeViewPage() {
     <DocPage
       eyebrow="Data display"
       title="Tree view"
-      description="A hierarchy people expand and collapse: folders, an account chart, permissions or an org structure. It follows the WAI-ARIA tree pattern, with one Tab stop and the arrow keys inside."
+      description="A hierarchy people expand, collapse, select and check, such as folders, an account chart or permissions, following the WAI-ARIA tree pattern."
     >
       <ImportSection code={`import { TreeView, type TreeNode } from "@tibeb-ui/data-display";`} />
       <Section

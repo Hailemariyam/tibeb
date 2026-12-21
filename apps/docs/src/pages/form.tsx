@@ -8,15 +8,16 @@ export function FormPage() {
     <DocPage
       eyebrow="Forms"
       title="Form & Field"
-      description="Accessible forms with React Hook Form and Zod. The schema is the single source of truth for types and validation; TIBEB connects labels, hints and errors for you."
+      description="Forms validated by a Zod schema through React Hook Form, built from Field parts that connect every label, hint and error to its control."
     >
       <ImportSection
         code={`import { Form, FormErrorSummary, FormField, FormSubmit, useZodForm } from "@tibeb-ui/forms";
+import { Field, FieldDescription, FieldError, FieldLabel } from "@tibeb-ui/ui";
 import { z } from "zod";`}
       />
       <Section
         title="Validated form"
-        description="Errors appear when a field loses focus, then update as the user types. On submit, the first invalid field is focused."
+        description="The schema is the single source of truth for types and rules. Errors appear when a field loses focus, then update as the user types; on submit the first invalid field is focused."
       >
         <CodeBlock
           label="Schema and form"
@@ -49,6 +50,24 @@ const form = useZodForm(schema, { defaultValues: { tin: "" } });
         description="Field is in @tibeb-ui/ui and works with any state. TIBEB controls inside it pick up the id, description, error and required state."
       >
         <Example name="form/field" />
+      </Section>
+      <Section
+        title="Fieldset"
+        description="FieldSet groups related fields under a FieldLegend, which screen readers announce when focus enters the group, and FieldGroup spaces them evenly. FieldGroup is a container, so two fields share a row once the group is wide enough, and a horizontal Field puts a checkbox before its label and description."
+      >
+        <Example name="form/fieldset" />
+      </Section>
+      <Section
+        title="Horizontal layout"
+        description="For settings pages, put the label and description beside the control. A Field connects its parts wherever they sit in the markup, so a wrapper div for the text keeps the wiring."
+      >
+        <Example name="form/horizontal" />
+      </Section>
+      <Section
+        title="Choice cards"
+        description="Wrap a radio or checkbox and its text in a Label to make the whole card clickable. has-data-[state=checked] styles the chosen card; aria-labelledby keeps the name to the title."
+      >
+        <Example name="form/choice-cards" />
       </Section>
       <Section title="Props">
         <PropsTable
@@ -105,6 +124,23 @@ const form = useZodForm(schema, { defaultValues: { tin: "" } });
           ]}
         />
         <PropsTable
+          caption="FormSubmit and FormErrorSummary props"
+          rows={[
+            {
+              name: "loadingText",
+              type: "ReactNode",
+              description:
+                "FormSubmit: text shown with the spinner while onSubmit runs. Takes every Button prop except type and loading.",
+            },
+            {
+              name: "title",
+              type: "ReactNode",
+              default: '"There is a problem"',
+              description: "FormErrorSummary: the heading above the list of errors.",
+            },
+          ]}
+        />
+        <PropsTable
           caption="Field props (@tibeb-ui/ui)"
           rows={[
             {
@@ -131,7 +167,55 @@ const form = useZodForm(schema, { defaultValues: { tin: "" } });
               name: "orientation",
               type: '"vertical" | "horizontal"',
               default: '"vertical"',
-              description: "Layout.",
+              description:
+                "vertical stacks label, control and messages; horizontal puts the control first, for a checkbox or switch.",
+            },
+          ]}
+        />
+        <PropsTable
+          caption="Field parts (@tibeb-ui/ui)"
+          rows={[
+            {
+              name: "FieldLabel",
+              type: "LabelProps",
+              description:
+                "Points at the control and shows the required marker. Dimmed when the Field is disabled.",
+            },
+            {
+              name: "FieldDescription",
+              type: 'ComponentProps<"p">',
+              description:
+                "Hint text, added to the control's aria-describedby wherever it sits inside the Field.",
+            },
+            {
+              name: "FieldError",
+              type: 'ComponentProps<"p">',
+              description:
+                "Shows its children or the Field's error, and renders nothing while the Field is valid.",
+            },
+            {
+              name: "FieldSet",
+              type: 'ComponentProps<"fieldset">',
+              description:
+                "A native fieldset that groups fields or the choices of one question. disabled disables every control inside.",
+            },
+            {
+              name: "FieldLegend",
+              type: '{ variant?: "legend" | "label" }',
+              description:
+                "The group's title. legend is a small section heading; label matches a field label, for a question with choices.",
+            },
+            {
+              name: "FieldGroup",
+              type: 'ComponentProps<"div">',
+              description:
+                "Stacks fields with even spacing. A container named field-group, so children can use @sm/field-group: variants.",
+            },
+            {
+              name: "FieldControl",
+              type: "Slot",
+              description:
+                "Applies the id, aria-describedby, aria-invalid, required and disabled to a control that is not from TIBEB.",
             },
           ]}
         />
@@ -147,6 +231,7 @@ const form = useZodForm(schema, { defaultValues: { tin: "" } });
           "Write errors that say how to fix the problem: “Enter the 10-digit TIN, numbers only”, not “Invalid”.",
           "The submit button stays focusable while busy and announces its state with aria-busy.",
           "The error summary's links move focus to each field.",
+          "Group related fields in a fieldset with a legend, and a radio group by its legend's id, so the group's name is read when focus enters it.",
         ]}
       />
     </DocPage>

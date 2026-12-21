@@ -136,6 +136,21 @@ export default function DataTableServer() {
 
   return (
     <div className="grid w-full gap-3">
+      {/* Demo controls: the "server" below is a function with a half-second delay. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg bg-muted/60 py-1.5 ps-3 pe-1.5 text-sm text-muted-foreground">
+        <p>A pretend API holds 240 shipments and answers each query in about half a second.</p>
+        <Button
+          size="sm"
+          variant="ghost"
+          startIcon={<CloudOff />}
+          onClick={() => {
+            failNext.current = true;
+            if (last.current) void load(last.current);
+          }}
+        >
+          Simulate an outage
+        </Button>
+      </div>
       <DataTable
         caption="Shipments this month"
         columns={columns}
@@ -172,27 +187,14 @@ export default function DataTableServer() {
         maxHeight="26rem"
         pageSizeOptions={[10, 25, 50]}
         toolbar={
-          <>
-            <Button
-              size="sm"
-              variant="outline"
-              startIcon={<Upload />}
-              onClick={() => setImporting(true)}
-            >
-              Import
-            </Button>
-            <Button
-              size="sm"
-              variant="ghost"
-              startIcon={<CloudOff />}
-              onClick={() => {
-                failNext.current = true;
-                if (last.current) void load(last.current);
-              }}
-            >
-              Simulate an outage
-            </Button>
-          </>
+          <Button
+            size="sm"
+            variant="outline"
+            startIcon={<Upload />}
+            onClick={() => setImporting(true)}
+          >
+            Import
+          </Button>
         }
         locale="en-US"
       />

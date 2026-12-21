@@ -178,10 +178,11 @@ export function ColorPickerPanel({
           onChange={(a) => change({ ...hsv, a: a / 100 })}
         />
       ) : null}
-      <div className="flex items-end gap-2">
+      <div className="flex items-start gap-2">
         <span
           aria-hidden="true"
-          className="size-control-md shrink-0 overflow-hidden rounded-md border border-border"
+          data-slot="color-picker-preview"
+          className="size-control-md shrink-0 overflow-hidden rounded-lg border border-black/15 shadow-xs dark:border-white/20"
           style={checkerboard}
         >
           <span className="block size-full" style={{ backgroundColor: current }} />
@@ -218,7 +219,8 @@ export function ColorPickerPanel({
         <div
           role="group"
           aria-label={labels.swatches}
-          className="grid grid-cols-[repeat(auto-fill,minmax(1.75rem,1fr))] gap-1.5"
+          data-slot="color-picker-swatches"
+          className="grid grid-cols-[repeat(auto-fill,minmax(1.5rem,1fr))] gap-1.5"
         >
           {items.map((swatch) => {
             const swatchHsv = hexToHsv(swatch.value);
@@ -239,7 +241,9 @@ export function ColorPickerPanel({
                 }}
                 className={cn(
                   "relative grid aspect-square min-h-6 place-items-center rounded-md border border-black/15 shadow-xs dark:border-white/20",
+                  "transition-transform duration-150 hover:scale-110 motion-reduce:transition-none motion-reduce:hover:scale-100",
                   "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  "aria-pressed:ring-2 aria-pressed:ring-ring aria-pressed:ring-offset-2 aria-pressed:ring-offset-surface",
                 )}
                 style={{ backgroundColor: hex }}
               >
@@ -307,7 +311,7 @@ function ColorArea({
       data-slot="color-area"
       // The area maps saturation left to right in every language.
       dir="ltr"
-      className="relative h-36 w-full touch-none rounded-md select-none"
+      className="relative h-36 w-full touch-none rounded-md shadow-[inset_0_0_0_1px_rgb(0_0_0/0.08)] select-none"
       style={{
         backgroundColor: pure,
         backgroundImage:
@@ -326,7 +330,7 @@ function ColorArea({
       <div
         className={cn(
           "pointer-events-none absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgb(0_0_0/0.35),0_1px_3px_rgb(0_0_0/0.4)]",
-          "has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
+          "has-focus-visible:outline-2 has-focus-visible:outline-solid has-focus-visible:outline-offset-2 has-focus-visible:outline-ring",
         )}
         style={{
           left: `${hsv.s}%`,
@@ -402,7 +406,7 @@ function ColorSlider({
         aria-hidden="true"
         className={cn(
           "pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-transparent shadow-[0_0_0_1px_rgb(0_0_0/0.35),0_1px_3px_rgb(0_0_0/0.4)]",
-          "peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring",
+          "peer-focus-visible:outline-2 peer-focus-visible:outline-solid peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring",
         )}
         style={{ left: `calc(${position} * (100% - 1rem) + 0.5rem)` }}
       />
@@ -442,34 +446,40 @@ function HexField({
 
   return (
     <div className="grid min-w-0 flex-1 gap-1">
-      <label htmlFor={id} className="text-xs font-medium text-muted-foreground">
-        {labels.hex}
-      </label>
-      <input
-        id={id}
-        value={text}
-        spellCheck={false}
-        autoComplete="off"
-        inputMode="text"
-        maxLength={alpha ? 9 : 7}
-        aria-invalid={invalid || undefined}
-        aria-describedby={invalid ? `${id}-error` : undefined}
-        className={cn(inputVariants({ size: "md" }), "font-mono uppercase")}
-        onChange={(event) => {
-          setDraft(event.target.value);
-          setInvalid(false);
-        }}
-        onBlur={() => {
-          commit();
-          if (draft !== null && !normalizeHex(draft)) setDraft(null);
-        }}
-        onKeyDown={(event) => {
-          if (event.key === "Enter") {
-            event.preventDefault();
+      <div className="relative">
+        {/* The label sits inside the field, before the value, like an input prefix. */}
+        <label
+          htmlFor={id}
+          className="pointer-events-none absolute inset-y-0 start-3 flex items-center text-xs font-medium text-muted-foreground"
+        >
+          {labels.hex}
+        </label>
+        <input
+          id={id}
+          value={text}
+          spellCheck={false}
+          autoComplete="off"
+          inputMode="text"
+          maxLength={alpha ? 9 : 7}
+          aria-invalid={invalid || undefined}
+          aria-describedby={invalid ? `${id}-error` : undefined}
+          className={cn(inputVariants({ size: "md" }), "ps-11 font-mono uppercase")}
+          onChange={(event) => {
+            setDraft(event.target.value);
+            setInvalid(false);
+          }}
+          onBlur={() => {
             commit();
-          }
-        }}
-      />
+            if (draft !== null && !normalizeHex(draft)) setDraft(null);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
+              commit();
+            }
+          }}
+        />
+      </div>
       {invalid ? (
         <p id={`${id}-error`} className="text-xs font-medium text-destructive">
           {labels.invalidHex}

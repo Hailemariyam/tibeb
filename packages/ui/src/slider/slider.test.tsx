@@ -58,4 +58,23 @@ describe("Slider", () => {
     await user.keyboard("{ArrowRight}");
     expect(thumb).toHaveAttribute("aria-valuenow", "20");
   });
+
+  it("describes each thumb's value with getValueText as it changes", async () => {
+    const user = userEvent.setup();
+    render(
+      <Slider
+        defaultValue={[1000, 4000]}
+        max={5000}
+        step={500}
+        thumbLabels={["Minimum price", "Maximum price"]}
+        getValueText={(value) => `ETB ${value.toLocaleString("en")}`}
+      />,
+    );
+    const [low, high] = screen.getAllByRole("slider");
+    expect(low).toHaveAttribute("aria-valuetext", "ETB 1,000");
+    expect(high).toHaveAttribute("aria-valuetext", "ETB 4,000");
+    await user.tab();
+    await user.keyboard("{ArrowRight}");
+    expect(low).toHaveAttribute("aria-valuetext", "ETB 1,500");
+  });
 });

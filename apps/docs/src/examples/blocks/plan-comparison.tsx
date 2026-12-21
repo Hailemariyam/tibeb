@@ -3,7 +3,6 @@ import { PlanComparison } from "@tibeb-ui/blocks";
 export default function PlanComparisonExample() {
   return (
     <PlanComparison
-      className="rounded-lg border"
       title="Compare plans"
       description="Every limit, side by side."
       plans={[

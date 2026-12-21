@@ -8,7 +8,7 @@ export function BreadcrumbPage() {
     <DocPage
       eyebrow="Navigation"
       title="Breadcrumb"
-      description="Shows where the current page sits in the hierarchy, with links to each level."
+      description="Shows where the current page sits in the site hierarchy, with a link to each level above it. Long paths collapse into a menu, and separators flip in right-to-left layouts."
     >
       <ImportSection
         code={`import {
@@ -21,16 +21,34 @@ export function BreadcrumbPage() {
   BreadcrumbSeparator,
 } from "@tibeb-ui/navigation";`}
       />
-      <Section title="Basic">
+      <Section
+        title="Page header"
+        description="Breadcrumbs sit above the page title. Links take an icon; keep a text name for screen readers when the label hides on small screens."
+      >
         <Example name="breadcrumb/basic" />
       </Section>
       <Section
         title="Collapsed with a custom separator"
-        description="Long paths collapse middle levels into a menu so every level stays reachable."
+        description="Long paths collapse middle levels into a menu so every level stays reachable. Pass any icon as the separator's children."
       >
         <Example name="breadcrumb/collapsed" />
       </Section>
-      <Section title="Props">
+      <Section
+        title="Switch between siblings"
+        description="A menu on one level jumps to the pages beside it, such as other reports, without going back up."
+      >
+        <Example name="breadcrumb/dropdown" />
+      </Section>
+      <Section
+        title="Right to left"
+        description="In right-to-left layouts the path reads from the right and the chevrons point the other way. Translate the landmark name with aria-label."
+      >
+        <Example name="breadcrumb/rtl" />
+      </Section>
+      <Section
+        title="Props"
+        description="Each part also accepts the native attributes of the element it renders: nav, ol, li, a and span."
+      >
         <PropsTable
           caption="Breadcrumb parts"
           rows={[
@@ -45,6 +63,11 @@ export function BreadcrumbPage() {
               type: "boolean",
               default: "false",
               description: "Render your router's link component with breadcrumb styling.",
+            },
+            {
+              name: "BreadcrumbPage",
+              type: "span",
+              description: 'The current page. Not a link; marked with aria-current="page".',
             },
             {
               name: "BreadcrumbSeparator children",

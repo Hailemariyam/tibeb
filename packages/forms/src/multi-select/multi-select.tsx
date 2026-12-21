@@ -23,6 +23,8 @@ export interface MultiSelectLabels {
   clear?: string;
   /** Shown when `maxSelected` is reached. Defaults to "You can choose up to 3." */
   limit?: (max: number) => string;
+  /** How many are chosen, under the list. Defaults to "2 selected", or "2 of 5 selected" with `maxSelected`. */
+  selected?: (count: number, max: number | undefined) => string;
 }
 
 export interface MultiSelectProps extends ListPickerProps {
@@ -42,6 +44,9 @@ export interface MultiSelectProps extends ListPickerProps {
 }
 
 const EMPTY: string[] = [];
+
+const selectedCount = (count: number, max: number | undefined) =>
+  max === undefined ? `${count} selected` : `${count} of ${max} selected`;
 
 /**
  * A button that opens a searchable list where several options can be chosen, such as tags,
@@ -182,7 +187,8 @@ export function MultiSelect({
                     aria-hidden="true"
                     data-checked={isSelected || undefined}
                     className={cn(
-                      "flex size-4 shrink-0 items-center justify-center rounded-sm border border-input",
+                      "flex size-4 shrink-0 items-center justify-center rounded-sm border border-input bg-surface shadow-xs",
+                      "transition-[background-color,border-color] duration-150 motion-reduce:transition-none",
                       "data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground",
                     )}
                   >
@@ -195,12 +201,12 @@ export function MultiSelect({
             footer={
               selected.length > 0 || atLimit ? (
                 <div className="flex items-center justify-between gap-2 border-t p-2">
-                  <p className="text-xs text-muted-foreground" aria-live="polite">
+                  <p className="ps-1 text-xs text-muted-foreground" aria-live="polite">
                     {atLimit && maxSelected !== undefined
                       ? (labels?.limit ?? ((max: number) => `You can choose up to ${max}.`))(
                           maxSelected,
                         )
-                      : null}
+                      : (labels?.selected ?? selectedCount)(selected.length, maxSelected)}
                   </p>
                   <Button
                     variant="ghost"

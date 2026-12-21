@@ -43,7 +43,7 @@ export function AuthPagesPage() {
     <DocPage
       eyebrow="Pages"
       title="Authentication"
-      description="Ten ready-made pages for signing in, signing up and getting back into an account. They validate input, show progress and errors, and manage focus; your app supplies the backend through typed callbacks."
+      description="Ten ready-made pages for signing in, signing up and recovering an account, with validation, progress, errors and focus handled for you and your backend connected through typed callbacks."
     >
       <ImportSection
         code={`import { LoginPage, RegisterPage, TwoFactorPage } from "@tibeb-ui/pages";

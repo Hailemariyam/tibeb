@@ -8,18 +8,27 @@ export function AvatarPage() {
     <DocPage
       eyebrow="Data display"
       title="Avatar"
-      description="A picture of a person or organization with a fallback for loading and missing images."
+      description="A picture of a person or organization, with initials in any script while the image loads or when it is missing."
     >
       <ImportSection
         code={`import { Avatar, AvatarFallback, AvatarGroup, AvatarImage, getInitials } from "@tibeb-ui/ui";`}
       />
       <Section
-        title="Sizes and fallbacks"
-        description="getInitials works with any script, including Ge'ez."
+        title="Members list"
+        description="An image with initials behind it, and fallbacks tinted with the theme's soft colors. getInitials takes the first and last word in any script, so ሰላም ተስፋዬ becomes ሰተ; mark Amharic with lang=am."
       >
         <Example name="avatar/basic" />
       </Section>
-      <Section title="Group">
+      <Section
+        title="Sizes and shapes"
+        description="Five sizes from 24px to 64px. Square avatars suit organizations, products and cooperatives."
+      >
+        <Example name="avatar/sizes" />
+      </Section>
+      <Section
+        title="Group"
+        description="AvatarGroup overlaps avatars with a ring in the page color between them. Show the first few and a count, and say who they are in text beside the group."
+      >
         <Example name="avatar/group" />
       </Section>
       <Section title="Props">
@@ -59,7 +68,8 @@ export function AvatarPage() {
             avatar stands alone, or <InlineCode>alt=&quot;&quot;</InlineCode> when the name is shown
             next to it.
           </>,
-          "Fallback text uses the muted colors, which meet AA contrast.",
+          "Fallback text uses the muted colors, or a soft and emphasis pair from the theme, both of which meet AA contrast in every preset.",
+          "Initials in Ge'ez script need lang=am on the fallback so screen readers pronounce them in Amharic.",
           "Hide decorative avatar groups with aria-hidden and state the members in text.",
         ]}
       />

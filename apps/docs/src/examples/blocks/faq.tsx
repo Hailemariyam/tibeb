@@ -3,7 +3,6 @@ import { FaqSection } from "@tibeb-ui/blocks";
 export default function FaqExample() {
   return (
     <FaqSection
-      className="rounded-lg border"
       title="Admissions questions"
       description="Answers to what applicants ask most."
       items={[

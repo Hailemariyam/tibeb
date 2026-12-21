@@ -1,6 +1,7 @@
 import { DashboardWidget } from "@tibeb-ui/dashboard";
 import { Button } from "@tibeb-ui/ui";
 import { formatCurrency } from "@tibeb-ui/utils";
+import { Download } from "lucide-react";
 import { useState } from "react";
 
 const repayments = [
@@ -36,7 +37,7 @@ export default function WidgetStates() {
         title="Repayments due today"
         description="Collected through telebirr and CBE Birr."
         actions={
-          <Button size="sm" variant="ghost" onClick={downloadCsv}>
+          <Button size="sm" variant="outline" startIcon={<Download />} onClick={downloadCsv}>
             Download CSV
           </Button>
         }

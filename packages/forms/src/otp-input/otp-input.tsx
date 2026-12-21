@@ -16,8 +16,8 @@ export { REGEXP_ONLY_CHARS, REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } f
 const slotVariants = cva(
   [
     "relative flex items-center justify-center border-y border-e border-input bg-surface font-medium text-surface-foreground tabular-nums shadow-xs",
-    "first:rounded-s-md first:border-s last:rounded-e-md",
-    "transition-[border-color,outline-color] duration-150 motion-reduce:transition-none",
+    "first:rounded-s-lg first:border-s last:rounded-e-lg",
+    "transition-[border-color,outline-color,box-shadow] duration-150 motion-reduce:transition-none",
   ],
   {
     variants: {
@@ -25,10 +25,20 @@ const slotVariants = cva(
         md: "size-control-md text-base",
         lg: "size-control-lg text-lg",
       },
-      active: { true: "z-10 outline-2 -outline-offset-1 outline-ring" },
+      // Like a focused Input: the ring color on the edge and a soft halo. The outline also
+      // draws the edge that the neighbouring box owns, and survives forced-colors mode.
+      active: {
+        true: "z-10 outline-1 outline-solid -outline-offset-1 outline-ring ring-3 ring-ring/20",
+      },
       invalid: { true: "border-destructive" },
     },
-    compoundVariants: [{ active: true, invalid: true, className: "outline-destructive" }],
+    compoundVariants: [
+      {
+        active: true,
+        invalid: true,
+        className: "outline-destructive ring-destructive/20",
+      },
+    ],
     defaultVariants: { size: "md" },
   },
 );
@@ -118,7 +128,7 @@ export function OTPInput({
           return (
             <Fragment key={groupIndex}>
               {groupIndex > 0 ? (
-                <span aria-hidden="true" className="h-0.5 w-2.5 rounded-full bg-border" />
+                <span aria-hidden="true" className="h-0.5 w-3 rounded-full bg-input" />
               ) : null}
               <div data-slot="otp-group" className="flex items-center">
                 {slots.slice(start, start + count).map((slot, index) => (
@@ -126,7 +136,10 @@ export function OTPInput({
                     key={start + index}
                     data-slot="otp-slot"
                     data-active={slot.isActive || undefined}
-                    className={slotVariants({ size, active: slot.isActive, invalid: isInvalid })}
+                    // cn lets the invalid and active colors replace the base ones.
+                    className={cn(
+                      slotVariants({ size, active: slot.isActive, invalid: isInvalid }),
+                    )}
                   >
                     {slot.char ?? (
                       <span className="text-muted-foreground">{slot.placeholderChar}</span>

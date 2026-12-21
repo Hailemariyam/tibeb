@@ -1,64 +1,80 @@
 import type { ResolvedThemeMode, ThemeColorToken } from "@tibeb-ui/core";
-import { checkThemeContrast, colorTokens, colorVar, useTheme } from "@tibeb-ui/themes";
+import chartStyles from "@tibeb-ui/charts/styles.css?raw";
+import { checkThemeContrast, colorTokens, useTheme } from "@tibeb-ui/themes";
 import { Badge } from "@tibeb-ui/ui";
 import { InlineCode } from "../components/code-block.js";
+import { kebabCase, parseChartPalette } from "../components/color-formats.js";
+import {
+  PaletteFormatProvider,
+  PaletteGrid,
+  type PaletteSwatch,
+} from "../components/color-palette.js";
 import { DocPage, Prose, Section } from "../components/doc-page.js";
 import { ScrollRegion } from "../components/scroll-region.js";
 
-const groups: { title: string; tokens: ThemeColorToken[] }[] = [
+const groups: {
+  title: string;
+  description: string;
+  tokens: [token: ThemeColorToken, usage: string][];
+}[] = [
   {
     title: "Surfaces",
+    description:
+      "The page, raised panels and quiet fills, each with the text color that sits on it.",
     tokens: [
-      "background",
-      "foreground",
-      "surface",
-      "surfaceForeground",
-      "muted",
-      "mutedForeground",
+      ["background", "The page behind everything."],
+      ["foreground", "Body text on the page."],
+      ["surface", "Cards, popovers, menus and dialogs."],
+      ["surfaceForeground", "Text on surfaces."],
+      ["muted", "Hover fills, tracks and inactive tabs."],
+      ["mutedForeground", "Secondary text and captions."],
     ],
   },
   {
     title: "Brand",
+    description: "The colors that carry the product: main actions, secondary actions and accents.",
     tokens: [
-      "primary",
-      "primaryForeground",
-      "secondary",
-      "secondaryForeground",
-      "accent",
-      "accentForeground",
+      ["primary", "Main buttons, links and selection."],
+      ["primaryForeground", "Text and icons on primary."],
+      ["secondary", "Secondary buttons and badges."],
+      ["secondaryForeground", "Text on secondary."],
+      ["accent", "Highlights and brand moments."],
+      ["accentForeground", "Text on accent."],
     ],
   },
   {
     title: "Status",
+    description: "Reserved for state. Always pair them with an icon or words, never color alone.",
     tokens: [
-      "success",
-      "successForeground",
-      "warning",
-      "warningForeground",
-      "destructive",
-      "destructiveForeground",
-      "info",
-      "infoForeground",
+      ["success", "Done, saved, healthy."],
+      ["successForeground", "Text on success."],
+      ["warning", "Needs attention soon."],
+      ["warningForeground", "Text on warning."],
+      ["destructive", "Errors and actions that delete."],
+      ["destructiveForeground", "Text on destructive."],
+      ["info", "Neutral notices and tips."],
+      ["infoForeground", "Text on info."],
     ],
   },
-  { title: "Lines and focus", tokens: ["border", "input", "ring"] },
+  {
+    title: "Lines and focus",
+    description: "Hairlines that divide, outlines that must be seen, and the focus ring.",
+    tokens: [
+      ["border", "Dividers and card outlines."],
+      ["input", "Form control outlines, 3:1 on the page."],
+      ["ring", "The keyboard focus ring."],
+    ],
+  },
 ];
 
-function utilityName(token: ThemeColorToken): string {
-  return colorVar(token).replace("--tb-", "");
-}
+const chartHues = ["Blue", "Orange", "Aqua", "Yellow", "Magenta", "Green", "Violet", "Red"];
 
-function Swatch({ token, value }: { token: ThemeColorToken; value: string }) {
-  return (
-    <li className="overflow-hidden rounded-lg border bg-surface text-surface-foreground">
-      <div className="h-16 border-b" style={{ background: `var(${colorVar(token)})` }} />
-      <div className="space-y-0.5 p-3 text-sm">
-        <p className="font-medium">{utilityName(token)}</p>
-        <p className="font-mono text-xs text-muted-foreground">{value}</p>
-      </div>
-    </li>
-  );
-}
+/** The chart colors, read from the charts stylesheet so this page never drifts from it. */
+const chartSwatches: PaletteSwatch[] = parseChartPalette(chartStyles).map((values, index) => ({
+  name: `chart-${index + 1}`,
+  usage: `${chartHues[index] ?? "Series"}, series ${index + 1}.`,
+  ...values,
+}));
 
 function ContrastTable({ mode }: { mode: ResolvedThemeMode }) {
   const { theme } = useTheme();
@@ -127,7 +143,6 @@ function ContrastTable({ mode }: { mode: ResolvedThemeMode }) {
 
 export function ColorsPage() {
   const { theme, resolvedMode } = useTheme();
-  const colors = theme[resolvedMode].colors;
 
   return (
     <DocPage
@@ -137,19 +152,31 @@ export function ColorsPage() {
         <>
           Semantic color roles. Use them through Tailwind utilities such as{" "}
           <InlineCode>bg-primary</InlineCode> and <InlineCode>text-muted-foreground</InlineCode>, or
-          as CSS variables such as <InlineCode>var(--tb-primary)</InlineCode>.
+          as CSS variables such as <InlineCode>var(--tb-primary)</InlineCode>. Select any swatch to
+          copy it as a variable, a Tailwind class, hex or OKLCH.
         </>
       }
     >
-      {groups.map((group) => (
-        <Section key={group.title} title={group.title}>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {group.tokens.map((token) => (
-              <Swatch key={token} token={token} value={colors[token]} />
-            ))}
-          </ul>
+      <PaletteFormatProvider>
+        {groups.map((group) => (
+          <Section key={group.title} title={group.title} description={group.description}>
+            <PaletteGrid
+              swatches={group.tokens.map(([token, usage]) => ({
+                name: kebabCase(token),
+                usage,
+                light: theme.light.colors[token],
+                dark: theme.dark.colors[token],
+              }))}
+            />
+          </Section>
+        ))}
+        <Section
+          title="Charts"
+          description="Eight categorical colors for data, from @tibeb-ui/charts. Dark mode uses its own steps of the same hues."
+        >
+          <PaletteGrid swatches={chartSwatches} />
         </Section>
-      ))}
+      </PaletteFormatProvider>
 
       <Section
         title="Soft and emphasis tones"
@@ -190,7 +217,8 @@ export function ColorsPage() {
 
       <Section title="All tokens">
         <p className="max-w-content text-sm text-muted-foreground">
-          {colorTokens.length} color tokens are defined for both light and dark mode.
+          {colorTokens.length} theme color tokens and {chartSwatches.length} chart colors are
+          defined for both light and dark mode.
         </p>
       </Section>
     </DocPage>

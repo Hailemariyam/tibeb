@@ -86,14 +86,14 @@ export function UserMenu({
         {showName ? (
           <span
             aria-hidden="true"
-            className="hidden max-w-40 truncate font-medium @4xl/dashboard:inline"
+            className="hidden max-w-40 truncate font-medium @6xl/dashboard:inline"
           >
             {user.name}
           </span>
         ) : null}
         <ChevronDown
           aria-hidden="true"
-          className="hidden size-4 text-muted-foreground @4xl/dashboard:block"
+          className="hidden size-4 text-muted-foreground @6xl/dashboard:block"
         />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" container={dashboard?.portalContainer} className="w-60">

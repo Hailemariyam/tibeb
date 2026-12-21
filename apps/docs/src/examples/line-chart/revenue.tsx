@@ -36,7 +36,7 @@ export default function LineChartRevenue() {
       indexLabel="Month"
       config={config}
       valueFormatter={birr}
-      referenceLines={[{ value: 3_000_000, label: "Target" }]}
+      referenceLines={[{ value: 3_000_000, label: "Target", labelPosition: "start" }]}
       endLabels
       locale="en-US"
     />
