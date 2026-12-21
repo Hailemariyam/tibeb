@@ -69,7 +69,7 @@ export function Slider({
             "relative block size-4 shrink-0 rounded-full border-2 border-primary bg-background shadow-sm",
             "after:absolute after:-inset-1.5 after:content-['']",
             "transition-[outline-color] duration-150 motion-reduce:transition-none",
-            "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+            "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
             "data-disabled:pointer-events-none",
           )}
         />

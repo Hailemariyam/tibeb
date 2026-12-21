@@ -195,7 +195,7 @@ export function ArticlePage({
                   <Link
                     unstyled
                     href={tag.href}
-                    className="inline-flex rounded-full border px-3 py-1 text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                    className="inline-flex rounded-full border px-3 py-1 text-sm text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
                   >
                     {tag.label}
                   </Link>

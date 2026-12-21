@@ -528,7 +528,7 @@ export function CsvImportDialog<TRecord = Record<string, unknown>>({
                   // Scrollable regions must be focusable (WCAG 2.1.1).
                   // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex
                   tabIndex={0}
-                  className="overflow-x-auto rounded-lg border outline-none focus-visible:outline-2 focus-visible:outline-ring"
+                  className="overflow-x-auto rounded-lg border outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
                 >
                   <table className="w-full text-sm">
                     <caption

@@ -83,7 +83,7 @@ export function DashboardSplitNav({ className, railBottom }: DashboardSplitNavPr
           <Tabs.Content
             key={group.id}
             value={group.id}
-            className="flex w-sidebar flex-col border-e bg-background outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring data-[state=inactive]:hidden"
+            className="flex w-sidebar flex-col border-e bg-background outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring data-[state=inactive]:hidden"
           >
             <div className="flex h-header shrink-0 items-center border-b px-4 text-sm font-semibold">
               {title}

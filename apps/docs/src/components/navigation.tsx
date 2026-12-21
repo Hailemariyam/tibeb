@@ -30,7 +30,7 @@ export function NavLinks({
                     onClick={onNavigate}
                     className={cn(
                       "flex h-8 items-center rounded-md px-2 text-sm text-foreground/75 transition-colors hover:bg-muted hover:text-foreground",
-                      "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                      "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring",
                       active && "bg-muted font-medium text-foreground",
                     )}
                   >

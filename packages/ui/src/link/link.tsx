@@ -57,7 +57,7 @@ export function Link({ unstyled = false, className, children, ...props }: LinkPr
   const classes = unstyled
     ? className
     : cn(
-        "rounded-xs font-medium text-primary-emphasis underline decoration-primary/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "rounded-xs font-medium text-primary-emphasis underline decoration-primary/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         className,
       );
   const linkProps = classes === undefined ? props : { ...props, className: classes };

@@ -113,7 +113,7 @@ function HelpfulLinks({ title, links }: { title: string; links: readonly Helpful
             <Link
               unstyled
               href={link.href}
-              className="group flex items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+              className="group flex items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-muted/50 focus-visible:bg-muted/50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring"
             >
               <span className="grid flex-1">
                 <span className="font-medium">{link.label}</span>

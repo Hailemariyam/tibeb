@@ -239,7 +239,7 @@ export function ColorPickerPanel({
                 }}
                 className={cn(
                   "relative grid aspect-square min-h-6 place-items-center rounded-md border border-black/15 shadow-xs dark:border-white/20",
-                  "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
                 )}
                 style={{ backgroundColor: hex }}
               >

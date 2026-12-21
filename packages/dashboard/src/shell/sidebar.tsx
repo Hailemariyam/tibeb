@@ -74,7 +74,7 @@ export function DashboardSidebar({
       onClick={() => setSidebarCollapsed(!collapsed)}
       className={cn(
         "flex h-9 items-center gap-2.5 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground",
-        "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         collapsed ? "size-10 justify-center" : "w-full px-2.5",
       )}
     >

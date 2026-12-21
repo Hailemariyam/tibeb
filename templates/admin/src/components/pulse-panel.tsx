@@ -104,7 +104,7 @@ export function PulsePanel() {
               <li>
                 <DashboardLink
                   href="/orders"
-                  className="flex items-center gap-3 rounded-lg border border-warning/30 bg-warning-soft px-3 py-2 text-sm outline-none hover:bg-warning-soft-hover focus-visible:outline-2 focus-visible:outline-ring"
+                  className="flex items-center gap-3 rounded-lg border border-warning/30 bg-warning-soft px-3 py-2 text-sm outline-none hover:bg-warning-soft-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
                 >
                   <TriangleAlert aria-hidden="true" className="size-4 text-warning-emphasis" />
                   <span className="flex-1">
@@ -118,7 +118,7 @@ export function PulsePanel() {
               <li>
                 <DashboardLink
                   href="/products"
-                  className="flex items-center gap-3 rounded-lg border px-3 py-2 text-sm outline-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                  className="flex items-center gap-3 rounded-lg border px-3 py-2 text-sm outline-none hover:bg-muted focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
                 >
                   <TriangleAlert aria-hidden="true" className="size-4 text-destructive" />
                   <span className="flex-1">
@@ -150,7 +150,7 @@ export function PulsePanel() {
                 {event.href ? (
                   <DashboardLink
                     href={event.href}
-                    className="font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-ring"
+                    className="font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
                   >
                     {event.target}
                   </DashboardLink>

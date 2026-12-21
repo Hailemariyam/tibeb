@@ -247,16 +247,28 @@ Stage 1, done:
       and Usage sections, previews with collapsible code, syntax highlighting, self-hosted fonts
 - [x] Home page with a showcase of real components and the reasons to choose TIBEB
 
+Stage 2, done:
+
+- [x] Thirteen components shadcn has and TIBEB lacked: Accordion, Collapsible, Scroll Area,
+      Toggle, Toggle Group, Button Group, Kbd (with a platform-aware `KbdShortcut`), Input Group,
+      Native Select, Item, Table, Hover Card, Menubar. Sheet is TIBEB's Drawer, which already
+      opens from any edge; search finds it as "sheet"
+- [x] Keyboard focus rings fixed library-wide (Tailwind v4's `outline-none` silenced
+      `focus-visible:outline-2`), with an end-to-end check that focus draws an outline
+- [x] Menus: submenus fit small screens, shortcuts keep their key order right to left
+- [x] Components index page (`/components`) with descriptions and a filter
+- [x] Docs for agents: a Markdown version of every page generated from its source, `llms.txt`
+      and `llms-full.txt`, and Copy page / View as Markdown / Open in Claude or ChatGPT on
+      every page; search also matches other libraries' names (sheet, sonner, alert dialog)
+
 Next stages:
 
-- [ ] Components shadcn has and TIBEB lacks: Accordion, Collapsible, Hover Card, Menubar,
-      Resizable, Scroll Area, Carousel, Toggle, Toggle Group, Kbd, Button Group, Input Group,
-      Item, Table, Sheet, Native Select, Sidebar, Code Block
+- [ ] Remaining components: Resizable and Carousel (each needs a new dependency), Sidebar,
+      Code Block
 - [ ] Refine the rest of the catalog in the same language: forms extras, data display, tables,
       charts (chart config and tooltip parity), dashboard, pages, blocks
-- [ ] Components index page, Blocks gallery with a resizable preview and copy command, Charts
-      gallery, Colors page with click-to-copy
-- [ ] Docs for agents: Markdown for every page, `llms.txt`, Copy page, Open in Claude/ChatGPT
+- [ ] Blocks gallery with a resizable preview and copy command, Charts gallery, Colors page
+      with click-to-copy
 - [ ] A shadcn-compatible registry (`npx shadcn add`) alongside the npm packages
 - [ ] AI and chat components (message, prompt input, reasoning, tool call)
 

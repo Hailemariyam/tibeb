@@ -160,7 +160,7 @@ export function SiteHeader({
               aria-current={current ? "page" : undefined}
               onClick={() => setOpen(false)}
               className={cn(
-                "block rounded-md px-3 py-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground",
+                "block rounded-md px-3 py-2 text-sm font-medium text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring aria-[current=page]:bg-muted aria-[current=page]:text-foreground",
                 layout === "column" && "px-3 py-2.5 text-base",
               )}
             >
@@ -302,7 +302,7 @@ export function SiteFooter({
                     <Link
                       unstyled
                       href={link.href}
-                      className="grid size-9 place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4"
+                      className="grid size-9 place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring [&_svg]:size-4"
                     >
                       <span aria-hidden="true" className="contents">
                         {link.icon}
@@ -333,7 +333,7 @@ function FooterColumn({ column }: { column: SiteFooterColumn }) {
             <Link
               unstyled
               href={link.href}
-              className="rounded-xs text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="rounded-xs text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {link.label}
             </Link>

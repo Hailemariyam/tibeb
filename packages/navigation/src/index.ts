@@ -10,6 +10,28 @@ export {
   type BreadcrumbLinkProps,
 } from "./breadcrumb/breadcrumb.js";
 export {
+  Menubar,
+  MenubarCheckboxItem,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarLabel,
+  MenubarMenu,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarSub,
+  MenubarSubContent,
+  MenubarSubTrigger,
+  MenubarTrigger,
+  type MenubarContentProps,
+  type MenubarItemProps,
+  type MenubarLabelProps,
+  type MenubarSubContentProps,
+  type MenubarSubTriggerProps,
+} from "./menubar/menubar.js";
+export {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuIndicator,

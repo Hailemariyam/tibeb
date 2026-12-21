@@ -1,7 +1,12 @@
 import { render, renderHook, screen } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { formatShortcut, matchesShortcut, useKeyboardShortcut } from "./use-keyboard-shortcut.js";
+import {
+  formatShortcut,
+  matchesShortcut,
+  shortcutKeys,
+  useKeyboardShortcut,
+} from "./use-keyboard-shortcut.js";
 
 function key(init: KeyboardEventInit) {
   return new KeyboardEvent("keydown", init);
@@ -31,6 +36,27 @@ describe("formatShortcut", () => {
     expect(formatShortcut("mod+k", false)).toBe("Ctrl+K");
     expect(formatShortcut("mod+shift+p", true)).toBe("⇧⌘P");
     expect(formatShortcut("alt+space", false)).toBe("Alt+Space");
+  });
+});
+
+describe("shortcutKeys", () => {
+  it("lists one key per keycap in platform order, each with a spoken name", () => {
+    expect(shortcutKeys("mod+shift+p", true)).toEqual([
+      { label: "⇧", name: "Shift" },
+      { label: "⌘", name: "Command" },
+      { label: "P", name: "P" },
+    ]);
+    expect(shortcutKeys("mod+shift+p", false)).toEqual([
+      { label: "Ctrl", name: "Control" },
+      { label: "Shift", name: "Shift" },
+      { label: "P", name: "P" },
+    ]);
+    expect(shortcutKeys("ctrl+alt+delete", true).map((key) => key.name)).toEqual([
+      "Control",
+      "Option",
+      "Delete",
+    ]);
+    expect(shortcutKeys("/", false)).toEqual([{ label: "/", name: "/" }]);
   });
 });
 

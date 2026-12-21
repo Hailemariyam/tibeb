@@ -14,7 +14,7 @@ export const checkboxVariants = cva(
     "peer shrink-0 rounded-sm border border-input bg-surface text-primary-foreground shadow-xs",
     expandedHitArea,
     "transition-[background-color,border-color] duration-150 motion-reduce:transition-none",
-    "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
     "data-[state=checked]:border-primary data-[state=checked]:bg-primary",
     "data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary",
     "aria-invalid:border-destructive",

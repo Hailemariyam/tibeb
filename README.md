@@ -38,10 +38,10 @@ landing page, from the hero to pricing, team, portfolio and the closing call to 
 | `@tibeb-ui/utils`        | `cn`, locale-aware formatting (incl. Ethiopian calendar), guards                         | Available |
 | `@tibeb-ui/hooks`        | Controllable state, media queries, disclosure, clipboard, scroll spy                     | Available |
 | `@tibeb-ui/themes`       | Tokens, 11 presets, `createTheme`, `ThemeProvider`, contrast audit                       | Available |
-| `@tibeb-ui/ui`           | Actions, form controls, overlays, data display (24 components)                           | Available |
-| `@tibeb-ui/navigation`   | Tabs, breadcrumbs, pagination, stepper, navigation (mega) menu                           | Available |
+| `@tibeb-ui/ui`           | Actions, form controls, overlays, layout, data display (35 components)                   | Available |
+| `@tibeb-ui/navigation`   | Tabs, breadcrumbs, pagination, stepper, navigation (mega) menu, menubar                  | Available |
 | `@tibeb-ui/feedback`     | Alerts, toasts with a `toast()` API, empty states                                        | Available |
-| `@tibeb-ui/overlays`     | Popover, drawer, confirm dialog, command palette, context menu                           | Available |
+| `@tibeb-ui/overlays`     | Popover, hover card, drawer, confirm dialog, command palette, context menu               | Available |
 | `@tibeb-ui/forms`        | RHF + Zod forms, pickers, combobox, cascading select, color, rating, OTP                 | Available |
 | `@tibeb-ui/editor`       | Rich text editor: self-hosted, themed TinyMCE that joins Field and forms                 | Available |
 | `@tibeb-ui/tables`       | Data tables: server mode, facets, export, CSV import, card grid view                     | Available |

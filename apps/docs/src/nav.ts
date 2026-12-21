@@ -11,6 +11,10 @@ function page<Name extends string>(
 const AreaChartPage = page(() => import("./pages/area-chart.js"), "AreaChartPage");
 const BarChartPage = page(() => import("./pages/bar-chart.js"), "BarChartPage");
 const ChartsPage = page(() => import("./pages/charts.js"), "ChartsPage");
+const ComponentsIndexPage = page(
+  () => import("./pages/components-index.js"),
+  "ComponentsIndexPage",
+);
 const ComposedChartPage = page(() => import("./pages/composed-chart.js"), "ComposedChartPage");
 const CascadingSelectPage = page(
   () => import("./pages/cascading-select.js"),
@@ -72,19 +76,23 @@ const DataTablePage = page(() => import("./pages/data-table.js"), "DataTablePage
 const DirectionPage = page(() => import("./pages/direction.js"), "DirectionPage");
 const DonutChartPage = page(() => import("./pages/donut-chart.js"), "DonutChartPage");
 const KanbanBoardPage = page(() => import("./pages/kanban-board.js"), "KanbanBoardPage");
+const KbdPage = page(() => import("./pages/kbd.js"), "KbdPage");
 const LineChartPage = page(() => import("./pages/line-chart.js"), "LineChartPage");
 const StatCardPage = page(() => import("./pages/stat-card.js"), "StatCardPage");
 const TimePickerPage = page(() => import("./pages/time-picker.js"), "TimePickerPage");
 const TimelinePage = page(() => import("./pages/timeline.js"), "TimelinePage");
+const AccordionPage = page(() => import("./pages/accordion.js"), "AccordionPage");
 const AlertPage = page(() => import("./pages/alert.js"), "AlertPage");
 const AspectRatioPage = page(() => import("./pages/aspect-ratio.js"), "AspectRatioPage");
 const AvatarPage = page(() => import("./pages/avatar.js"), "AvatarPage");
 const BadgePage = page(() => import("./pages/badge.js"), "BadgePage");
 const BreadcrumbPage = page(() => import("./pages/breadcrumb.js"), "BreadcrumbPage");
 const ButtonPage = page(() => import("./pages/button.js"), "ButtonPage");
+const ButtonGroupPage = page(() => import("./pages/button-group.js"), "ButtonGroupPage");
 const CalendarPage = page(() => import("./pages/calendar.js"), "CalendarPage");
 const CardPage = page(() => import("./pages/card.js"), "CardPage");
 const CheckboxPage = page(() => import("./pages/checkbox.js"), "CheckboxPage");
+const CollapsiblePage = page(() => import("./pages/collapsible.js"), "CollapsiblePage");
 const ColorsPage = page(() => import("./pages/colors.js"), "ColorsPage");
 const CommandPage = page(() => import("./pages/command.js"), "CommandPage");
 const ComboboxPage = page(() => import("./pages/combobox.js"), "ComboboxPage");
@@ -96,18 +104,24 @@ const DropdownMenuPage = page(() => import("./pages/dropdown-menu.js"), "Dropdow
 const FileUploaderPage = page(() => import("./pages/file-uploader.js"), "FileUploaderPage");
 const FormPage = page(() => import("./pages/form.js"), "FormPage");
 const HeadingTextPage = page(() => import("./pages/heading-text.js"), "HeadingTextPage");
+const HoverCardPage = page(() => import("./pages/hover-card.js"), "HoverCardPage");
 const IconButtonPage = page(() => import("./pages/icon-button.js"), "IconButtonPage");
+const InputGroupPage = page(() => import("./pages/input-group.js"), "InputGroupPage");
 const InstallationPage = page(() => import("./pages/installation.js"), "InstallationPage");
 const IntroductionPage = page(() => import("./pages/introduction.js"), "IntroductionPage");
+const ItemPage = page(() => import("./pages/item.js"), "ItemPage");
 export const HomePage = page(() => import("./pages/home.js"), "HomePage");
 const LayoutPage = page(() => import("./pages/layout.js"), "LayoutPage");
+const MenubarPage = page(() => import("./pages/menubar.js"), "MenubarPage");
 const MultiStepFormPage = page(() => import("./pages/multi-step-form.js"), "MultiStepFormPage");
 const MultiSelectPage = page(() => import("./pages/multi-select.js"), "MultiSelectPage");
+const NativeSelectPage = page(() => import("./pages/native-select.js"), "NativeSelectPage");
 const OTPInputPage = page(() => import("./pages/otp-input.js"), "OTPInputPage");
 const PaginationPage = page(() => import("./pages/pagination.js"), "PaginationPage");
 const PopoverPage = page(() => import("./pages/popover.js"), "PopoverPage");
 const ProgressPage = page(() => import("./pages/progress.js"), "ProgressPage");
 const RadioGroupPage = page(() => import("./pages/radio-group.js"), "RadioGroupPage");
+const ScrollAreaPage = page(() => import("./pages/scroll-area.js"), "ScrollAreaPage");
 const SegmentedControlPage = page(
   () => import("./pages/segmented-control.js"),
   "SegmentedControlPage",
@@ -121,11 +135,14 @@ const SoundPage = page(() => import("./pages/sound.js"), "SoundPage");
 const SpinnerPage = page(() => import("./pages/spinner.js"), "SpinnerPage");
 const StepperPage = page(() => import("./pages/stepper.js"), "StepperPage");
 const SwitchPage = page(() => import("./pages/switch.js"), "SwitchPage");
+const TablePage = page(() => import("./pages/table.js"), "TablePage");
 const TabsPage = page(() => import("./pages/tabs.js"), "TabsPage");
 const TextFieldPage = page(() => import("./pages/text-field.js"), "TextFieldPage");
 const ThemeBuilderPage = page(() => import("./pages/theme-builder.js"), "ThemeBuilderPage");
 const ThemingPage = page(() => import("./pages/theming.js"), "ThemingPage");
 const ToastPage = page(() => import("./pages/toast.js"), "ToastPage");
+const TogglePage = page(() => import("./pages/toggle.js"), "TogglePage");
+const ToggleGroupPage = page(() => import("./pages/toggle-group.js"), "ToggleGroupPage");
 const TooltipPage = page(() => import("./pages/tooltip.js"), "TooltipPage");
 const TypographyPage = page(() => import("./pages/typography.js"), "TypographyPage");
 
@@ -146,6 +163,7 @@ export const navigation: NavGroup[] = [
     items: [
       { title: "Introduction", path: "/introduction", component: IntroductionPage },
       { title: "Installation", path: "/getting-started/installation", component: InstallationPage },
+      { title: "All components", path: "/components", component: ComponentsIndexPage },
       { title: "Theming", path: "/getting-started/theming", component: ThemingPage },
       {
         title: "Theme builder",
@@ -210,7 +228,10 @@ export const navigation: NavGroup[] = [
     title: "Actions",
     items: [
       { title: "Button", path: "/components/button", component: ButtonPage },
+      { title: "Button group", path: "/components/button-group", component: ButtonGroupPage },
       { title: "Icon button", path: "/components/icon-button", component: IconButtonPage },
+      { title: "Toggle", path: "/components/toggle", component: TogglePage },
+      { title: "Toggle group", path: "/components/toggle-group", component: ToggleGroupPage },
     ],
   },
   {
@@ -234,7 +255,9 @@ export const navigation: NavGroup[] = [
       { title: "Date picker", path: "/components/date-picker", component: DatePickerPage },
       { title: "File uploader", path: "/components/file-uploader", component: FileUploaderPage },
       { title: "Input & Textarea", path: "/components/input", component: TextFieldPage },
+      { title: "Input group", path: "/components/input-group", component: InputGroupPage },
       { title: "Multi-select", path: "/components/multi-select", component: MultiSelectPage },
+      { title: "Native select", path: "/components/native-select", component: NativeSelectPage },
       { title: "OTP input", path: "/components/otp-input", component: OTPInputPage },
       { title: "Password input", path: "/components/password-input", component: PasswordInputPage },
       { title: "Radio group", path: "/components/radio-group", component: RadioGroupPage },
@@ -268,8 +291,11 @@ export const navigation: NavGroup[] = [
         component: HeadingTextPage,
       },
       { title: "Image gallery", path: "/components/image-gallery", component: ImageGalleryPage },
+      { title: "Item", path: "/components/item", component: ItemPage },
       { title: "Kanban board", path: "/components/kanban-board", component: KanbanBoardPage },
+      { title: "Kbd", path: "/components/kbd", component: KbdPage },
       { title: "Stat card", path: "/components/stat-card", component: StatCardPage },
+      { title: "Table", path: "/components/table", component: TablePage },
       { title: "Timeline", path: "/components/timeline", component: TimelinePage },
       { title: "Tree view", path: "/components/tree-view", component: TreeViewPage },
       {
@@ -310,6 +336,7 @@ export const navigation: NavGroup[] = [
       { title: "Dialog", path: "/components/dialog", component: DialogPage },
       { title: "Drawer", path: "/components/drawer", component: DrawerPage },
       { title: "Dropdown menu", path: "/components/dropdown-menu", component: DropdownMenuPage },
+      { title: "Hover card", path: "/components/hover-card", component: HoverCardPage },
       { title: "Popover", path: "/components/popover", component: PopoverPage },
       { title: "Tooltip", path: "/components/tooltip", component: TooltipPage },
     ],
@@ -319,6 +346,7 @@ export const navigation: NavGroup[] = [
     items: [
       { title: "Breadcrumb", path: "/components/breadcrumb", component: BreadcrumbPage },
       { title: "Link", path: "/components/link", component: LinkPage },
+      { title: "Menubar", path: "/components/menubar", component: MenubarPage },
       {
         title: "Navigation menu",
         path: "/components/navigation-menu",
@@ -332,7 +360,10 @@ export const navigation: NavGroup[] = [
   {
     title: "Layout",
     items: [
+      { title: "Accordion", path: "/components/accordion", component: AccordionPage },
       { title: "Aspect ratio", path: "/components/aspect-ratio", component: AspectRatioPage },
+      { title: "Collapsible", path: "/components/collapsible", component: CollapsiblePage },
+      { title: "Scroll area", path: "/components/scroll-area", component: ScrollAreaPage },
       { title: "Separator", path: "/components/separator", component: SeparatorPage },
     ],
   },

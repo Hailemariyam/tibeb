@@ -70,7 +70,7 @@ export function UserMenu({
         aria-label={labels.account(user.name)}
         className={cn(
           "flex h-control-md items-center gap-2 rounded-md px-1 text-sm hover:bg-muted",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
           className,
         )}
       >

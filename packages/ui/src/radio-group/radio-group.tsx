@@ -69,7 +69,7 @@ export function RadioGroupItem({
         "peer aspect-square size-4 shrink-0 rounded-full border border-input bg-surface shadow-xs",
         expandedHitArea,
         "transition-[border-color] duration-150 motion-reduce:transition-none",
-        "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         "data-[state=checked]:border-primary aria-invalid:border-destructive in-aria-invalid:border-destructive",
         "disabled:cursor-not-allowed disabled:opacity-50",
         className,

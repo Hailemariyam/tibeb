@@ -13,7 +13,7 @@ export const buttonVariants = cva(
     "group/button relative inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap select-none",
     "transition-[color,background-color,border-color,box-shadow,opacity,translate] duration-150 motion-reduce:transition-none",
     // A crisp offset ring in the theme ring color, which every preset checks for 3:1 contrast.
-    "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
     // A one-pixel press, except on buttons that open a menu (the menu would jump).
     "active:not-aria-[haspopup]:not-disabled:translate-y-px motion-reduce:active:translate-y-0",
     "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",

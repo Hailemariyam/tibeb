@@ -110,7 +110,7 @@ export function NotificationCenter({
         aria-label={triggerLabel}
         className={cn(
           "relative grid size-control-md place-items-center rounded-md text-foreground hover:bg-muted",
-          "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
           className,
         )}
       >
@@ -228,7 +228,7 @@ function NotificationRow({
   );
   const classes = cn(
     "flex w-full gap-3 px-4 py-3 text-start transition-colors duration-150 hover:bg-muted motion-reduce:transition-none",
-    "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+    "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring",
   );
   return notification.href ? (
     <DashboardLink href={notification.href} className={classes} onClick={onChoose}>

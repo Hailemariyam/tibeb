@@ -5,6 +5,8 @@ import { adjacentPages } from "../nav.js";
 import { href, usePath } from "../router.js";
 import { CodeBlock } from "./code-block.js";
 import { InstallCommand } from "./install-command.js";
+import { packagesIn, stylesheetsFor } from "./packages.js";
+import { PageActions } from "./page-actions.js";
 
 export interface DocPageProps {
   /** The page's group, shown above the title. */
@@ -19,7 +21,7 @@ export function DocPage({ eyebrow, title, description, children }: DocPageProps)
     <article>
       <header className="mb-10 space-y-3">
         {eyebrow ? <p className="text-sm font-medium text-muted-foreground">{eyebrow}</p> : null}
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex flex-wrap items-start justify-between gap-x-4 gap-y-3">
           <h1
             id="page-title"
             tabIndex={-1}
@@ -27,7 +29,10 @@ export function DocPage({ eyebrow, title, description, children }: DocPageProps)
           >
             {title}
           </h1>
-          <PageArrows />
+          <div className="flex items-center gap-2 sm:pt-1.5">
+            <PageActions />
+            <PageArrows />
+          </div>
         </div>
         <div className="max-w-content text-base text-balance text-muted-foreground sm:text-lg">
           {description}
@@ -42,7 +47,7 @@ export function DocPage({ eyebrow, title, description, children }: DocPageProps)
 function PageArrows() {
   const { previous, next } = adjacentPages(usePath());
   return (
-    <nav aria-label="Pages" className="hidden shrink-0 items-center gap-1.5 pt-1.5 sm:flex">
+    <nav aria-label="Pages" className="hidden shrink-0 items-center gap-1.5 sm:flex">
       {previous ? (
         <Button asChild variant="secondary" size="icon-sm">
           <a href={href(previous.path)} aria-label={`Previous: ${previous.title}`}>
@@ -138,48 +143,6 @@ export function Prose({ children }: { children: ReactNode }) {
       {children}
     </div>
   );
-}
-
-/**
- * Packages that ship a stylesheet, with the styled packages their components render. Each
- * stylesheet registers its package's classes with Tailwind, so an app imports the whole chain.
- */
-const STYLE_DEPENDENCIES: Record<string, string[]> = {
-  ui: [],
-  navigation: ["ui"],
-  overlays: ["ui"],
-  feedback: ["ui"],
-  forms: ["ui", "navigation", "overlays"],
-  tables: ["ui"],
-  charts: ["ui"],
-  "data-display": ["ui"],
-  editor: ["ui"],
-  dashboard: ["ui", "navigation", "overlays"],
-  blocks: ["ui"],
-  layouts: ["ui"],
-  pages: ["ui", "navigation", "overlays", "feedback", "forms", "tables", "data-display"],
-};
-const STYLE_ORDER = Object.keys(STYLE_DEPENDENCIES);
-
-/** Stylesheets for the given packages and everything they render, in a safe import order. */
-function stylesheetsFor(packages: string[]): string[] {
-  const needed = new Set<string>();
-  const visit = (name: string) => {
-    const dependencies = STYLE_DEPENDENCIES[name];
-    if (!dependencies || needed.has(name)) return;
-    needed.add(name);
-    dependencies.forEach(visit);
-  };
-  packages.forEach((name) => visit(name.replace("@tibeb-ui/", "")));
-  return STYLE_ORDER.filter((name) => needed.has(name)).map((name) => `@tibeb-ui/${name}`);
-}
-
-function packagesIn(code: string): string[] {
-  const names = new Set<string>();
-  for (const match of code.matchAll(/from\s+"(@tibeb-ui\/[a-z-]+)"/g)) {
-    if (match[1]) names.add(match[1]);
-  }
-  return [...names];
 }
 
 /**

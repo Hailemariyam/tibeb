@@ -255,7 +255,7 @@ export function ProfileCompleteness({
                 <button
                   type="button"
                   onClick={step.onSelect}
-                  className="rounded-xs text-start font-medium text-primary-emphasis underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                  className="rounded-xs text-start font-medium text-primary-emphasis underline underline-offset-4 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
                 >
                   {step.label}
                 </button>

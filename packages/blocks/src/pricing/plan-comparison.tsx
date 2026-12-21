@@ -75,7 +75,7 @@ export function PlanComparison({
           aria-label={labels.region}
           // eslint-disable-next-line jsx-a11y-x/no-noninteractive-tabindex -- focusable scroll region
           tabIndex={0}
-          className="relative min-w-0 overflow-x-auto rounded-2xl border bg-surface text-surface-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="relative min-w-0 overflow-x-auto rounded-2xl border bg-surface text-surface-foreground outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           <table className="w-full min-w-[36rem] border-collapse text-sm">
             <caption className="sr-only">{title}</caption>

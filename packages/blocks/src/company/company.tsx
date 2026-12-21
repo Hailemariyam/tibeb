@@ -86,7 +86,7 @@ export function TeamSection({
                       <Link
                         unstyled
                         href={link.href}
-                        className="grid size-9 place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring [&_svg]:size-4"
+                        className="grid size-9 place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring [&_svg]:size-4"
                       >
                         <span aria-hidden="true" className="contents">
                           {link.icon}

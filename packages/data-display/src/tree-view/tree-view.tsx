@@ -354,7 +354,7 @@ export function TreeView({
         data-slot="tree-item"
         className={cn(
           "group/tree-item flex min-h-8 items-center gap-1.5 rounded-sm pe-2 select-none",
-          "outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+          "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring",
           "aria-selected:bg-primary-soft aria-selected:text-primary-emphasis",
           node.disabled ? "cursor-not-allowed opacity-50" : "cursor-default hover:bg-muted",
         )}

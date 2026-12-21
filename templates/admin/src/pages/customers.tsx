@@ -111,7 +111,7 @@ function NameCell({ customer }: { customer: Customer }) {
         <button
           type="button"
           onClick={(event) => edit(customer, event.currentTarget)}
-          className="rounded-sm text-start font-medium underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="rounded-sm text-start font-medium underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {customer.name}
         </button>
@@ -584,7 +584,7 @@ export function CustomersPage() {
                 }}
                 className={cn(
                   "group relative grid gap-3 overflow-hidden rounded-xl border bg-surface p-5 text-start shadow-sm transition-colors",
-                  "outline-none hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+                  "outline-none hover:border-primary/50 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
                   active &&
                     "border-primary bg-linear-to-br from-primary-soft via-surface to-accent-soft ring-1 ring-primary",
                 )}
@@ -640,7 +640,7 @@ export function CustomersPage() {
                     <button
                       type="button"
                       onClick={() => setSegment(null)}
-                      className="rounded-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                      className="rounded-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
                     >
                       Show everyone
                     </button>

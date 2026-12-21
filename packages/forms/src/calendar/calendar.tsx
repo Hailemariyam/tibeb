@@ -125,7 +125,7 @@ export function CalendarDayButton({ day: _day, modifiers, className, ...props }:
       className={cn(
         "relative inline-flex size-9 items-center justify-center rounded-md text-sm tabular-nums outline-none",
         "transition-colors duration-150 motion-reduce:transition-none",
-        "hover:bg-muted focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring",
+        "hover:bg-muted focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-1 focus-visible:outline-ring",
         "disabled:pointer-events-none disabled:opacity-50",
         modifiers.outside && !modifiers.selected && "text-muted-foreground",
         // Today gets a dot as well as weight, so it is not told apart by color alone.

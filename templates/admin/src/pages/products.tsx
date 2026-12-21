@@ -184,7 +184,7 @@ function ProductNameCell({ product }: { product: Product }) {
         <button
           type="button"
           onClick={(event) => edit(product, event.currentTarget)}
-          className="truncate rounded-sm text-start font-medium underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="truncate rounded-sm text-start font-medium underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {product.name}
         </button>
@@ -562,7 +562,7 @@ function ProductCard({ product }: { product: Product }) {
             <button
               type="button"
               onClick={(event) => edit(product, event.currentTarget)}
-              className="rounded-sm text-start underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              className="rounded-sm text-start underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
             >
               {product.name}
             </button>

@@ -360,7 +360,7 @@ export function KanbanBoard<TItem extends KanbanItemBase>({
         tabIndex={0}
         data-slot="kanban-board"
         className={cn(
-          "flex min-w-0 snap-x gap-4 overflow-x-auto rounded-lg pb-2 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+          "flex min-w-0 snap-x gap-4 overflow-x-auto rounded-lg pb-2 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
           className,
         )}
       >
@@ -542,7 +542,7 @@ function KanbanCard<TItem extends KanbanItemBase>({
         {...attributes}
         {...listeners}
         aria-label={labels?.dragHandle?.(label) ?? `Drag ${label}`}
-        className="-ms-1.5 -mt-0.5 flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring active:cursor-grabbing"
+        className="-ms-1.5 -mt-0.5 flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring active:cursor-grabbing"
       >
         <GripVertical aria-hidden="true" className="size-4" />
       </button>

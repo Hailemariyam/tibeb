@@ -435,7 +435,7 @@ export function AttachmentList({
                       <a
                         href={file.href}
                         download={file.name}
-                        className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
                       >
                         {file.name}
                       </a>
@@ -443,7 +443,7 @@ export function AttachmentList({
                       <button
                         type="button"
                         onClick={() => onOpen(file)}
-                        className="max-w-full truncate rounded-sm text-start underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                        className="max-w-full truncate rounded-sm text-start underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
                       >
                         {file.name}
                       </button>

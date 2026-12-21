@@ -106,7 +106,7 @@ export function TableOfContents({ path }: { path: string }) {
               onClick={(event) => onSelect(event, heading.id)}
               className={cn(
                 "-ms-px block border-s border-transparent py-1 ps-3 text-[0.8125rem] leading-snug text-muted-foreground transition-colors hover:text-foreground",
-                "rounded-e-sm outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                "rounded-e-sm outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring",
                 active === heading.id && "border-foreground font-medium text-foreground",
               )}
             >

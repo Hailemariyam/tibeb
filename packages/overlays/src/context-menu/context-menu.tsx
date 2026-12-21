@@ -39,7 +39,7 @@ export function ContextMenuRadioGroup(props: ComponentProps<typeof MenuPrimitive
 
 const menuContent = [
   popoverSurface,
-  "min-w-48 overflow-x-hidden overflow-y-auto p-1",
+  "min-w-[min(12rem,var(--radix-context-menu-content-available-width))] max-w-(--radix-context-menu-content-available-width) overflow-x-hidden overflow-y-auto p-1",
   "data-[state=open]:animate-scale-in data-[state=closed]:animate-scale-out motion-reduce:animate-none",
 ];
 
@@ -196,7 +196,10 @@ export function ContextMenuShortcut({ className, ...props }: ComponentProps<"spa
   return (
     <span
       data-slot="context-menu-shortcut"
-      className={cn("ms-auto text-xs tracking-widest text-muted-foreground", className)}
+      className={cn(
+        "ms-auto text-xs tracking-widest text-muted-foreground [unicode-bidi:plaintext]",
+        className,
+      )}
       {...props}
     />
   );

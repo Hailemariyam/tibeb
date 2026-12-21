@@ -87,7 +87,7 @@ function QuickAction({
   return (
     <DashboardLink
       href={href}
-      className="inline-flex h-control-sm items-center gap-2 rounded-md border border-primary/25 bg-surface/80 px-3 text-sm font-medium shadow-xs backdrop-blur outline-none transition-colors hover:border-primary/50 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:text-primary"
+      className="inline-flex h-control-sm items-center gap-2 rounded-md border border-primary/25 bg-surface/80 px-3 text-sm font-medium shadow-xs backdrop-blur outline-none transition-colors hover:border-primary/50 hover:bg-surface focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:text-primary"
     >
       {icon}
       {children}
@@ -290,7 +290,7 @@ export function OverviewPage() {
             <CardAction>
               <DashboardLink
                 href="/products"
-                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
               >
                 All products
                 <ArrowUpRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
@@ -358,7 +358,7 @@ export function OverviewPage() {
             <CardAction>
               <DashboardLink
                 href="/orders"
-                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                className="inline-flex items-center gap-1 rounded-sm text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
               >
                 All orders
                 <ArrowUpRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
@@ -375,7 +375,7 @@ export function OverviewPage() {
                   <div className="grid min-w-0">
                     <DashboardLink
                       href={`/orders/${order.id}`}
-                      className="w-fit rounded-sm text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                      className="w-fit rounded-sm text-sm font-medium underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
                     >
                       {order.id}
                     </DashboardLink>

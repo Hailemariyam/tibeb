@@ -48,7 +48,7 @@ export function Switch({
         // Grow the pointer target to 24px tall without changing the visual size (WCAG 2.5.8).
         "after:absolute after:-inset-y-1 after:inset-x-0 after:content-['']",
         "transition-colors duration-150 motion-reduce:transition-none",
-        "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         "data-[state=checked]:bg-primary aria-invalid:outline-2 aria-invalid:outline-offset-2 aria-invalid:outline-destructive",
         "disabled:cursor-not-allowed disabled:opacity-50",
         classes.root,

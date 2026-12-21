@@ -75,7 +75,7 @@ export function FaqSection({
               name={exclusive ? group : undefined}
               className="group/faq [&::-webkit-details-marker]:hidden"
             >
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-2xl px-5 py-4 font-medium outline-none select-none group-not-first/faq:rounded-t-none group-not-last/faq:rounded-b-none hover:text-primary-emphasis focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 rounded-2xl px-5 py-4 font-medium outline-none select-none group-not-first/faq:rounded-t-none group-not-last/faq:rounded-b-none hover:text-primary-emphasis focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
                 <span>{item.question}</span>
                 <Plus
                   aria-hidden="true"

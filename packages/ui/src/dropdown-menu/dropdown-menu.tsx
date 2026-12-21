@@ -35,7 +35,7 @@ export function DropdownMenuRadioGroup(props: ComponentProps<typeof MenuPrimitiv
 
 const menuContent = [
   popoverSurface,
-  "min-w-44 overflow-x-hidden overflow-y-auto p-1",
+  "min-w-[min(11rem,var(--radix-dropdown-menu-content-available-width))] max-w-(--radix-dropdown-menu-content-available-width) overflow-x-hidden overflow-y-auto p-1",
   "data-[state=open]:animate-scale-in data-[state=closed]:animate-scale-out motion-reduce:animate-none",
 ];
 
@@ -203,7 +203,10 @@ export function DropdownMenuShortcut({ className, ...props }: ComponentProps<"sp
   return (
     <span
       data-slot="dropdown-menu-shortcut"
-      className={cn("ms-auto text-xs tracking-widest text-muted-foreground", className)}
+      className={cn(
+        "ms-auto text-xs tracking-widest text-muted-foreground [unicode-bidi:plaintext]",
+        className,
+      )}
       {...props}
     />
   );

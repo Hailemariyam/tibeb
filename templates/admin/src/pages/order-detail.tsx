@@ -342,7 +342,7 @@ function MissingState({ id }: { id: string }) {
         </div>
         <DashboardLink
           href="/orders"
-          className="inline-flex h-control-md items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground outline-none hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          className="inline-flex h-control-md items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground outline-none hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           Back to orders
         </DashboardLink>
@@ -678,7 +678,7 @@ function OrderDetail({ order, onChange }: { order: Order; onChange: (order: Orde
               <li>
                 <a
                   href={`mailto:${order.customerEmail}`}
-                  className="inline-flex items-center gap-2 rounded-sm text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                  className="inline-flex items-center gap-2 rounded-sm text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
                 >
                   <Mail aria-hidden="true" className="size-3.5" />
                   {order.customerEmail}
@@ -688,7 +688,7 @@ function OrderDetail({ order, onChange }: { order: Order; onChange: (order: Orde
                 <li>
                   <a
                     href={`tel:${customer.phone.replace(/\s/g, "")}`}
-                    className="inline-flex items-center gap-2 rounded-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+                    className="inline-flex items-center gap-2 rounded-sm underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
                   >
                     <Phone aria-hidden="true" className="size-3.5 text-muted-foreground" />
                     {customer.phone}
@@ -714,7 +714,7 @@ function OrderDetail({ order, onChange }: { order: Order; onChange: (order: Orde
             ) : null}
             <DashboardLink
               href="/customers"
-              className="w-fit rounded-sm text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-ring"
+              className="w-fit rounded-sm text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring"
             >
               All customers
             </DashboardLink>
