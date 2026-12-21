@@ -18,10 +18,12 @@ const focusRing =
 
 /** Shared look of a navigation row: links, disclosure buttons and flyout triggers. */
 export const navItemClasses = cn(
-  "flex min-h-9 w-full min-w-0 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-start text-sm text-muted-foreground",
+  "flex min-h-control-md w-full min-w-0 items-center gap-2.5 rounded-md px-2.5 py-1.5 text-start text-sm text-muted-foreground",
   "transition-colors duration-150 hover:bg-muted hover:text-foreground motion-reduce:transition-none",
   "aria-[current=page]:bg-primary-soft aria-[current=page]:font-medium aria-[current=page]:text-primary-emphasis",
   "data-trail:font-medium data-trail:text-foreground",
+  // Windows High Contrast drops the fill: outline the current page instead.
+  "forced-colors:aria-[current=page]:outline-1 forced-colors:aria-[current=page]:-outline-offset-1 forced-colors:aria-[current=page]:outline-solid",
   focusRing,
 );
 
@@ -30,6 +32,7 @@ export const miniItemClasses = cn(
   "transition-colors duration-150 hover:bg-muted hover:text-foreground motion-reduce:transition-none",
   "aria-[current=page]:bg-primary-soft aria-[current=page]:text-primary-emphasis",
   "data-trail:bg-muted data-trail:text-foreground",
+  "forced-colors:aria-[current=page]:outline-1 forced-colors:aria-[current=page]:-outline-offset-1 forced-colors:aria-[current=page]:outline-solid",
   focusRing,
 );
 
@@ -66,7 +69,7 @@ export function NavTree({
     <div
       data-slot="dashboard-nav-tree"
       data-variant={variant}
-      className={cn("grid gap-2", className)}
+      className={cn("grid", variant === "mini" ? "gap-2" : "gap-4", className)}
     >
       {groups.map((group, index) => (
         <NavGroupSection
@@ -127,7 +130,7 @@ function NavGroupSection({
     );
   }
 
-  const titleClasses = "px-2.5 pb-1 text-xs font-medium text-muted-foreground";
+  const titleClasses = "flex h-8 items-center px-2.5 text-xs font-medium text-muted-foreground";
   if (group.title && group.collapsible) {
     return (
       <Collapsible.Root
@@ -138,11 +141,7 @@ function NavGroupSection({
       >
         <Collapsible.Trigger
           id={titleId}
-          className={cn(
-            titleClasses,
-            "flex items-center gap-1 rounded-md py-1 hover:text-foreground",
-            focusRing,
-          )}
+          className={cn(titleClasses, "gap-1 rounded-md hover:text-foreground", focusRing)}
         >
           {group.title}
           <ChevronRight
@@ -248,7 +247,7 @@ function NavBranch({ item, depth }: { item: DashboardNavItem; depth: number }) {
           <Collapsible.Trigger
             aria-label={labels.toggleSection(item.label)}
             className={cn(
-              "grid size-9 shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground",
+              "grid size-control-md shrink-0 place-items-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground",
               focusRing,
             )}
           >

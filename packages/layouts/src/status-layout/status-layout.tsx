@@ -37,7 +37,7 @@ export function StatusLayout({
       {...props}
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute start-1/2 top-[-12rem] size-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--tb-primary)_14%,transparent),transparent_65%)] rtl:translate-x-1/2" />
+        <div className="absolute start-1/2 top-[-12rem] size-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--tb-primary)_8%,transparent),transparent_65%)] rtl:translate-x-1/2" />
         <div className="absolute inset-0 bg-[linear-gradient(to_right,color-mix(in_oklab,var(--tb-border)_70%,transparent)_1px,transparent_1px),linear-gradient(to_bottom,color-mix(in_oklab,var(--tb-border)_70%,transparent)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)] bg-size-[48px_48px]" />
       </div>
       {brand ? (

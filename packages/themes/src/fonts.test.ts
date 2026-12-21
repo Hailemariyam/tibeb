@@ -19,5 +19,6 @@ describe("fontStack", () => {
   it("keeps an Ethiopic-capable font in the fallback", () => {
     expect(SANS_FALLBACK).toContain('"Noto Sans Ethiopic"');
     expect(SANS_FALLBACK).toContain('"Noto Sans Ethiopic Variable"');
+    expect(SANS_FALLBACK).toContain('"Noto Sans Arabic"');
   });
 });

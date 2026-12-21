@@ -23,7 +23,7 @@ export function DashboardLayoutsPage() {
     <DocPage
       eyebrow="Dashboard"
       title="Layouts"
-      description="Six layouts from one setting. The navigation, pages and header tools stay the same; layout.type decides where the navigation goes."
+      description="Six arrangements of the same navigation, pages and header tools, chosen with a single layout.type setting."
     >
       <Section
         title="Switching layouts"

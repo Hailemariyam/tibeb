@@ -8,16 +8,22 @@ export function DonutChartPage() {
     <DocPage
       eyebrow="Charts"
       title="Donut & pie chart"
-      description="One whole split into a few parts, read at a glance. The legend lists each part's share; the donut prints the total in the middle."
+      description="Splits one whole into a few parts read at a glance, with each part's share in the legend and the total in the donut's middle."
     >
       <ImportSection
         code={`import { DonutChart, PieChart, type ChartConfig } from "@tibeb-ui/charts";`}
       />
       <Section
-        title="Collections by channel"
-        description="Parts keep the order and color of config whatever the data order. Six parts at most; to compare parts with each other, use a horizontal bar chart."
+        title="Donut"
+        description="Parts keep the order and color of config whatever the data order, drawn clockwise from the top. Six parts at most; to compare parts with each other, use a horizontal bar chart."
       >
         <Example name="donut-chart/channels" />
+      </Section>
+      <Section
+        title="Pie"
+        description="PieChart fills the middle. Use it when the parts matter more than the total; a surface gap separates the slices."
+      >
+        <Example name="donut-chart/savings" />
       </Section>
       <Section title="Props">
         <PropsTable
@@ -63,8 +69,9 @@ export function DonutChartPage() {
       </Section>
       <AccessibilityNotes
         items={[
-          "The chart is a figure named by its title; the plot is focusable and arrow keys move the tooltip through the data.",
-          "Table view lists every value in a real table. Identity never rests on color alone: the legend and tooltip name each series.",
+          "The chart is a figure named by its title. Tab reaches the plot, and arrow keys move the tooltip from part to part; it names the part, its amount and its share.",
+          "Table view switches the plot for a real table with each part's amount and share and a total row; the button reports its pressed state.",
+          "Identity never rests on color alone: the legend names each part beside its key, with its share.",
         ]}
       />
     </DocPage>

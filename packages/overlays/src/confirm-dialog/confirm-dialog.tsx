@@ -165,6 +165,11 @@ export interface ConfirmOptions {
   cancelLabel?: ReactNode;
   /** `destructive` styles the confirm button for irreversible actions. */
   tone?: "default" | "destructive";
+  /**
+   * A decorative icon shown above the title in a tinted circle, such as a trash can for a
+   * deletion. Destructive dialogs tint it with the destructive color.
+   */
+  icon?: ReactNode;
 }
 
 export interface ConfirmDialogProps extends ConfirmOptions {
@@ -214,6 +219,7 @@ export function ConfirmDialog({
   confirmLabel = "Confirm",
   cancelLabel = "Cancel",
   tone = "default",
+  icon,
   onConfirm,
   children,
   errorFallback = "Something went wrong. Try again.",
@@ -296,6 +302,20 @@ export function ConfirmDialog({
           if (pending) event.preventDefault();
         }}
       >
+        {icon ? (
+          <span
+            data-slot="confirm-dialog-icon"
+            aria-hidden="true"
+            className={cn(
+              "grid size-10 place-items-center rounded-full [&_svg]:size-5 [&_svg]:shrink-0",
+              tone === "destructive"
+                ? "bg-destructive-soft text-destructive-emphasis"
+                : "bg-muted text-foreground",
+            )}
+          >
+            {icon}
+          </span>
+        ) : null}
         <AlertDialogHeader>
           <AlertDialogTitle>{title}</AlertDialogTitle>
           {description ? <AlertDialogDescription>{description}</AlertDialogDescription> : null}

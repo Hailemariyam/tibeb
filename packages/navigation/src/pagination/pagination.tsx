@@ -89,7 +89,8 @@ export function Pagination({
         setPage(target);
       }}
       className={cn(
-        buttonVariants({ variant: extra.current ? "soft" : "ghost", size: buttonSize }),
+        // The current page is outlined, so it stands out without relying on color alone.
+        buttonVariants({ variant: extra.current ? "outline" : "ghost", size: buttonSize }),
         extra.className,
       )}
       aria-label={extra.label}
@@ -135,7 +136,7 @@ export function Pagination({
               {control(item.page, false, item.page, {
                 label: labels.page(item.page),
                 current: item.page === page,
-                className: cn(cell, "tabular-nums", item.page === page && "font-semibold"),
+                className: cn(cell, "tabular-nums"),
               })}
             </li>
           ),

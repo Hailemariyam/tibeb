@@ -155,11 +155,15 @@ function ToastItem({ toast, closeLabel }: { toast: ToastRecord; closeLabel: stri
       )}
     >
       {icon ? (
-        <span aria-hidden="true" className="flex h-5 shrink-0 items-center [&_svg]:size-4">
+        <span
+          data-slot="toast-icon"
+          aria-hidden="true"
+          className="flex h-5 shrink-0 items-center [&_svg]:size-4"
+        >
           {icon}
         </span>
       ) : null}
-      <div className="grid min-w-0 flex-1 gap-1">
+      <div data-slot="toast-content" className="grid min-w-0 flex-1 gap-1">
         <ToastPrimitive.Title data-slot="toast-title" className="text-sm leading-5 font-semibold">
           {toast.title}
         </ToastPrimitive.Title>
@@ -174,6 +178,7 @@ function ToastItem({ toast, closeLabel }: { toast: ToastRecord; closeLabel: stri
         {toast.action ? (
           <ToastPrimitive.Action asChild altText={toast.action.altText ?? toast.action.label}>
             <Button
+              data-slot="toast-action"
               size="sm"
               variant="outline"
               className="mt-2 w-fit"

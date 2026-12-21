@@ -101,6 +101,9 @@ export function Stepper({
                   data-slot="stepper-title"
                   className={cn(
                     "text-sm leading-tight font-medium",
+                    // In a row, a title stays on one line while there is room. When the row is
+                    // tight, a long title breaks into two even lines; single words are never cut.
+                    !vertical && "text-balance",
                     status === "upcoming" ? "text-muted-foreground" : "text-foreground",
                   )}
                 >
@@ -136,7 +139,9 @@ export function Stepper({
               aria-current={status === "current" ? "step" : undefined}
               className={cn(
                 "relative",
-                vertical ? "flex pb-6 last:pb-0" : "flex items-start not-last:flex-1",
+                // Steps start from their natural width and share what is left between the
+                // connectors, so a long title gets the room it needs before a short one does.
+                vertical ? "flex pb-6 last:pb-0" : "flex items-start not-last:flex-auto",
               )}
             >
               {selectable ? (

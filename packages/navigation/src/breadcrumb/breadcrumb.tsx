@@ -47,7 +47,8 @@ export function BreadcrumbLink({ className, asChild = false, ...props }: Breadcr
     <Comp
       data-slot="breadcrumb-link"
       className={cn(
-        "rounded-sm underline-offset-4 transition-colors duration-150 hover:text-foreground hover:underline motion-reduce:transition-none",
+        "inline-flex items-center gap-1.5 rounded-sm underline-offset-4 transition-colors duration-150 hover:text-foreground hover:underline motion-reduce:transition-none",
+        "[&_svg]:size-4 [&_svg]:shrink-0",
         "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         className,
       )}
@@ -62,7 +63,10 @@ export function BreadcrumbPage({ className, ...props }: ComponentProps<"span">) 
     <span
       data-slot="breadcrumb-page"
       aria-current="page"
-      className={cn("font-medium text-foreground", className)}
+      className={cn(
+        "inline-flex items-center gap-1.5 font-medium text-foreground [&_svg]:size-4 [&_svg]:shrink-0",
+        className,
+      )}
       {...props}
     />
   );

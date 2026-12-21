@@ -19,6 +19,12 @@ export function PasswordInputPage() {
       >
         <Example name="password-input/sign-up" />
       </Section>
+      <Section
+        title="Signing in"
+        description="Without the meter, PasswordInput is a drop-in for Input: set autoComplete to current-password so password managers fill it. defaultVisible starts with the text shown, for a value meant to be read out."
+      >
+        <Example name="password-input/sign-in" />
+      </Section>
       <Section title="Props">
         <PropsTable
           caption="PasswordInput props"
@@ -80,6 +86,7 @@ export function PasswordInputPage() {
           "The Caps Lock warning appears in a polite live region below the field, and clears when focus leaves it.",
           "The meter is a progressbar whose value is read as a word, such as “Strong”, and each requirement is read as “Done” or “Not yet”, not only shown with color and icons.",
           "Pasting stays allowed, so password managers work.",
+          "Inside a Field the input gets the label, description and error like any Input; the show button keeps its own name.",
         ]}
       />
     </DocPage>

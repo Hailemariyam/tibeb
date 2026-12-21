@@ -50,7 +50,9 @@
     "@tibeb-ui/ui": "workspace:*",
     "@tibeb-ui/utils": "workspace:*",
     "class-variance-authority": "catalog:",
-    "lucide-react": "catalog:"
+    "embla-carousel-react": "catalog:",
+    "lucide-react": "catalog:",
+    "sugar-high": "catalog:"
   },
   "peerDependencies": {
     "react": "^19.0.0",

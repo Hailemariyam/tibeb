@@ -9,3 +9,40 @@
  */
 @source "./src";
 @source not "./src/**/*.test.tsx";
+
+/* CodeBlock: the code surface sits a step off the page background, in every preset and mode. */
+@theme inline {
+  --color-code: color-mix(in oklab, var(--tb-muted) 60%, var(--tb-background));
+}
+
+/*
+ * Syntax colors for CodeBlock (sugar-high tokens), based on GitHub's palettes. Each passes
+ * 4.5:1 on the code surface and on a highlighted line in every preset, light and dark. They sit in
+ * the base layer, so your own --sh-* values on :root or .dark win.
+ */
+@layer base {
+  :root,
+  .light {
+    --sh-keyword: #c4212d;
+    --sh-string: #0a3069;
+    --sh-property: #0550ae;
+    --sh-entity: #6639ba;
+    --sh-class: #953800;
+    --sh-identifier: var(--tb-foreground);
+    --sh-jsxliterals: var(--tb-foreground);
+    --sh-sign: #57606a;
+    --sh-comment: #59636e;
+  }
+
+  .dark {
+    --sh-keyword: #ff7b72;
+    --sh-string: #a5d6ff;
+    --sh-property: #79c0ff;
+    --sh-entity: #d2a8ff;
+    --sh-class: #ffa657;
+    --sh-identifier: var(--tb-foreground);
+    --sh-jsxliterals: var(--tb-foreground);
+    --sh-sign: #9198a1;
+    --sh-comment: #8b949e;
+  }
+}

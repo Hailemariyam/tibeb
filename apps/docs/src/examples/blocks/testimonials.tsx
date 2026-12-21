@@ -3,7 +3,6 @@ import { TestimonialSection } from "@tibeb-ui/blocks";
 export default function TestimonialsExample() {
   return (
     <TestimonialSection
-      className="rounded-lg border"
       eyebrow="Graduates"
       title="Where the 2025 cohort is now"
       testimonials={[
@@ -16,7 +15,7 @@ export default function TestimonialsExample() {
         {
           quote: "The placement turned into a job offer before the program ended.",
           name: "Abel Tadesse",
-          title: "Backend engineer, Abay Bank",
+          title: "Backend engineer, Abol Bank",
           rating: 5,
         },
         {

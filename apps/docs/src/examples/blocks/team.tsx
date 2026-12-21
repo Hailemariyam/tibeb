@@ -7,7 +7,6 @@ export default function TeamExample() {
   return (
     <LinkProvider linkComponent={PreviewLink}>
       <TeamSection
-        className="rounded-lg border"
         eyebrow="Meskel Studio"
         title="A small team, on purpose"
         description="Seven designers and engineers. Every project has a partner from start to finish."

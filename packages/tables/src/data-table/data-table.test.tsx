@@ -159,6 +159,52 @@ describe("DataTable", () => {
     expect(screen.getByRole("status")).toHaveTextContent("25 results");
   });
 
+  it("clears the search with its button or Escape, keeping focus in the field", async () => {
+    const user = userEvent.setup();
+    renderTable({ searchable: true });
+    const search = screen.getByRole("searchbox", { name: "Search" });
+    expect(screen.queryByRole("button", { name: "Clear search" })).not.toBeInTheDocument();
+    await user.type(search, "tana");
+    expect(bodyRows()).toHaveLength(5);
+
+    await user.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(search).toHaveValue("");
+    expect(search).toHaveFocus();
+    expect(bodyRows()).toHaveLength(10);
+
+    await user.type(search, "harar{Escape}");
+    expect(search).toHaveValue("");
+    expect(bodyRows()).toHaveLength(10);
+  });
+
+  it("names chosen facet values on the button and clears them from the menu", async () => {
+    const user = userEvent.setup();
+    renderTable({
+      facets: [
+        {
+          columnId: "status",
+          title: "Status",
+          options: [
+            { label: "Paid", value: "paid" },
+            { label: "Pending", value: "pending" },
+            { label: "Overdue", value: "overdue" },
+          ],
+        },
+      ],
+    });
+    await user.click(screen.getByRole("button", { name: "Status", expanded: false }));
+    expect(screen.queryByRole("menuitem", { name: "Clear filter" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("menuitemcheckbox", { name: /Overdue/ }));
+    await user.keyboard("{Escape}");
+
+    const trigger = screen.getByRole("button", { name: "Status, 1 chosen" });
+    expect(trigger).toHaveTextContent("Overdue");
+    await user.click(trigger);
+    await user.click(screen.getByRole("menuitem", { name: "Clear filter" }));
+    expect(screen.getByRole("button", { name: "Status", expanded: false })).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("25 results");
+  });
+
   it("selects rows and passes them to bulk actions", async () => {
     const user = userEvent.setup();
     const remind = vi.fn<(rows: Invoice[]) => void>();

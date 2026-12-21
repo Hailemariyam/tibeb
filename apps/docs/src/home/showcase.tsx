@@ -103,7 +103,7 @@ function CreateAccountCard() {
       <CardContent className="grid gap-4">
         <div className="grid gap-2">
           <Label htmlFor="home-email">Email</Label>
-          <Input id="home-email" type="email" placeholder="selam@abol.et" autoComplete="off" />
+          <Input id="home-email" type="email" placeholder="selam@abol.example" autoComplete="off" />
         </div>
         <div className="grid gap-2">
           <Label htmlFor="home-password">Password</Label>
@@ -121,9 +121,9 @@ function CreateAccountCard() {
 }
 
 const members = [
-  { name: "Selam Bekele", email: "selam@abol.et", role: "owner" },
-  { name: "Dawit Alemu", email: "dawit@abol.et", role: "editor" },
-  { name: "Hanna Tesfaye", email: "hanna@abol.et", role: "viewer" },
+  { name: "Selam Bekele", email: "selam@abol.example", role: "owner" },
+  { name: "Dawit Alemu", email: "dawit@abol.example", role: "editor" },
+  { name: "Hanna Tesfaye", email: "hanna@abol.example", role: "viewer" },
 ];
 
 function TeamCard() {

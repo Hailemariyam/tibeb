@@ -16,7 +16,10 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
   IconButton,
-  Input,
+  InputGroup,
+  InputGroupAddon,
+  InputGroupButton,
+  InputGroupInput,
   Select,
   SelectContent,
   SelectItem,
@@ -56,12 +59,14 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
+  CirclePlus,
   Download,
+  Inbox,
   LayoutGrid,
-  ListFilter,
   RotateCcw,
   Rows3,
   Search,
+  SearchX,
   Settings2,
   TriangleAlert,
   X,
@@ -71,6 +76,7 @@ import {
   useEffectEvent,
   useId,
   useMemo,
+  useRef,
   useState,
   type MouseEvent,
   type ReactNode,
@@ -186,6 +192,12 @@ export interface DataTableLabels {
   /** Accessible name of the search field. Defaults to "Search". */
   search?: string;
   searchPlaceholder?: string;
+  /** The button that empties the search field. Defaults to "Clear search". */
+  clearSearch?: string;
+  /** The last item in a facet menu, shown while it has choices. Defaults to "Clear filter". */
+  clearFilter?: string;
+  /** A facet button with more choices than it can list. Defaults to "3 selected". */
+  facetSelected?: (count: number) => string;
   /** The column visibility menu. Defaults to "Columns". */
   columns?: string;
   rowsPerPage?: string;
@@ -208,6 +220,11 @@ export interface DataTableLabels {
   resetFilters?: string;
   /** Shown when no rows match. */
   empty?: ReactNode;
+  /**
+   * Shown under `empty` while a search or filter is on. Defaults to "Try a different search,
+   * or reset the filters to see every row."
+   */
+  emptyFiltered?: ReactNode;
   loading?: string;
   /** The export menu. Defaults to "Export". */
   export?: string;
@@ -327,6 +344,9 @@ const densityRow: Record<DataTableDensity, string> = {
   comfortable: "h-12",
   spacious: "h-16",
 };
+
+/** Placeholder bar lengths, varied so loading rows read as text rather than a grid. */
+const SKELETON_WIDTHS = ["w-3/4", "w-1/2", "w-2/3", "w-2/5"];
 
 /** Matches rows whose value is one of the chosen facet values. */
 const facetFilter: FilterFn<unknown> = (row, columnId, chosen: unknown) => {
@@ -457,6 +477,7 @@ export function DataTable<TData>({
   const id = useId();
   const captionId = `${id}-caption`;
   const [setScroller, edges] = useScrollEdges<HTMLDivElement>();
+  const searchInput = useRef<HTMLInputElement>(null);
   const { play } = useSound();
   const [sorting, setSorting] = useState<SortingState>(initialSorting);
   const [searchText, setSearchText] = useState("");
@@ -506,6 +527,7 @@ export function DataTable<TData>({
       comfortable: "Comfortable",
       spacious: "Spacious",
     },
+    facetSelected: labels?.facetSelected ?? ((n: number) => `${count(n)} selected`),
     sortedBy: labels?.sortedBy ?? ((column: string) => `Sort: ${column}`),
     sortAscending: labels?.sortAscending ?? ((column: string) => `${column}, ascending`),
     sortDescending: labels?.sortDescending ?? ((column: string) => `${column}, descending`),
@@ -739,7 +761,12 @@ export function DataTable<TData>({
 
   const errorContent = (
     <div role="alert" className="grid justify-items-center gap-3">
-      <TriangleAlert aria-hidden="true" className="size-6 text-destructive" />
+      <span
+        aria-hidden="true"
+        className="grid size-10 place-items-center rounded-lg bg-destructive-soft text-destructive-emphasis [&_svg]:size-5"
+      >
+        <TriangleAlert />
+      </span>
       <p className="max-w-md text-sm">
         {typeof error === "string" || typeof error === "number"
           ? error
@@ -755,15 +782,28 @@ export function DataTable<TData>({
     </div>
   );
   const emptyContent = (
-    <div className="grid justify-items-center gap-3">
-      <div className="text-sm text-muted-foreground">{labels?.empty ?? "No rows match."}</div>
+    <div data-slot="data-table-empty" className="grid justify-items-center gap-1 text-sm">
+      <span
+        aria-hidden="true"
+        className="mb-2 grid size-10 place-items-center rounded-lg border bg-surface text-muted-foreground shadow-xs [&_svg]:size-5"
+      >
+        {filtering ? <SearchX /> : <Inbox />}
+      </span>
+      <div className="font-medium text-foreground">{labels?.empty ?? "No rows match."}</div>
       {filtering ? (
-        <Button variant="outline" size="sm" onClick={resetFilters}>
-          {labels?.resetFilters ?? "Reset filters"}
-        </Button>
+        <>
+          <div className="max-w-xs text-muted-foreground">
+            {labels?.emptyFiltered ??
+              "Try a different search, or reset the filters to see every row."}
+          </div>
+          <Button variant="outline" size="sm" className="mt-3" onClick={resetFilters}>
+            {labels?.resetFilters ?? "Reset filters"}
+          </Button>
+        </>
       ) : null}
     </div>
   );
+  const hasFilterTools = searchable || facets.length > 0 || sortable.length > 0 || filtering;
   const showRowsDimmed = loading && pageRows.length > 0 && Boolean(server);
   const showSkeleton = loading && !showRowsDimmed;
 
@@ -775,134 +815,210 @@ export function DataTable<TData>({
       toolbar ||
       exportOptions ||
       renderCard ? (
-        <div data-slot="data-table-toolbar" className="flex flex-wrap items-center gap-2">
-          {searchable ? (
-            <div className="relative w-full sm:w-64">
-              <Search
-                aria-hidden="true"
-                className="pointer-events-none absolute start-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-              />
-              <Input
-                type="search"
-                aria-label={labels?.search ?? "Search"}
-                placeholder={labels?.searchPlaceholder ?? "Search…"}
-                value={searchText}
-                onChange={(event) => setSearchText(event.target.value)}
-                className="ps-8"
-              />
-            </div>
-          ) : null}
-          {facets.map((facet) => {
-            const column = table.getColumn(facet.columnId);
-            if (!column) return null;
-            const chosen = (column.getFilterValue() as string[] | undefined) ?? [];
-            const counts = server ? null : column.getFacetedUniqueValues();
-            return (
-              <DropdownMenu key={facet.columnId}>
-                <DropdownMenuTrigger asChild>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    startIcon={<ListFilter />}
-                    aria-label={
-                      chosen.length > 0
-                        ? `${facet.title}, ${count(chosen.length)} chosen`
-                        : undefined
-                    }
-                  >
-                    {facet.title}
-                    {chosen.length > 0 ? (
-                      <Badge tone="primary" appearance="soft" size="sm" aria-hidden="true">
-                        {count(chosen.length)}
-                      </Badge>
-                    ) : null}
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent className="min-w-52">
-                  <DropdownMenuLabel>{facet.title}</DropdownMenuLabel>
-                  {facet.options.map((option) => {
-                    const optionCount = counts ? (counts.get(option.value) ?? 0) : option.count;
-                    return (
-                      <DropdownMenuCheckboxItem
-                        key={option.value}
-                        checked={chosen.includes(option.value)}
-                        // Keep the menu open to choose several.
-                        onSelect={(event) => event.preventDefault()}
-                        onCheckedChange={(checked) => {
-                          const next = checked
-                            ? [...chosen, option.value]
-                            : chosen.filter((value) => value !== option.value);
-                          announceResults(() =>
-                            column.setFilterValue(next.length > 0 ? next : undefined),
-                          );
+        <div data-slot="data-table-toolbar" className="flex flex-wrap items-start gap-2">
+          {hasFilterTools ? (
+            // Search and filters wrap among themselves, so the actions keep their place.
+            <div className="flex min-w-0 flex-[1_1_20rem] flex-wrap items-center gap-2">
+              {searchable ? (
+                <InputGroup size="sm" className="w-full sm:w-60 lg:w-64">
+                  <InputGroupAddon>
+                    <Search aria-hidden="true" />
+                  </InputGroupAddon>
+                  <InputGroupInput
+                    ref={searchInput}
+                    type="search"
+                    aria-label={labels?.search ?? "Search"}
+                    placeholder={labels?.searchPlaceholder ?? "Search…"}
+                    value={searchText}
+                    onChange={(event) => setSearchText(event.target.value)}
+                    // Escape empties the field in every browser, not only those that do it natively.
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape" && searchText) {
+                        event.preventDefault();
+                        setSearchText("");
+                      }
+                    }}
+                    // The clear button below replaces the browser's own.
+                    className="[&::-webkit-search-cancel-button]:appearance-none"
+                  />
+                  {searchText ? (
+                    <InputGroupAddon align="inline-end">
+                      <InputGroupButton
+                        size="icon-xs"
+                        aria-label={labels?.clearSearch ?? "Clear search"}
+                        onClick={() => {
+                          setSearchText("");
+                          searchInput.current?.focus();
                         }}
                       >
-                        {option.icon ? (
-                          <span aria-hidden="true" className="flex">
-                            {option.icon}
+                        <X />
+                      </InputGroupButton>
+                    </InputGroupAddon>
+                  ) : null}
+                </InputGroup>
+              ) : null}
+              {facets.map((facet) => {
+                const column = table.getColumn(facet.columnId);
+                if (!column) return null;
+                const chosen = (column.getFilterValue() as string[] | undefined) ?? [];
+                const counts = server ? null : column.getFacetedUniqueValues();
+                const chosenOptions = facet.options.filter((option) =>
+                  chosen.includes(option.value),
+                );
+                const chip = "rounded-sm bg-foreground/8 px-1.5 font-normal";
+                return (
+                  <DropdownMenu key={facet.columnId}>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        startIcon={<CirclePlus />}
+                        aria-label={
+                          chosen.length > 0
+                            ? `${facet.title}, ${count(chosen.length)} chosen`
+                            : undefined
+                        }
+                        // A dashed border marks a filter chip, as distinct from an action.
+                        className="border-dashed"
+                      >
+                        {facet.title}
+                        {chosen.length > 0 ? (
+                          <span aria-hidden="true" className="flex items-center gap-1">
+                            <span className="mx-1 h-4 w-px bg-border" />
+                            {/* Phones show a count; wider screens name up to two choices. */}
+                            <Badge size="sm" className={cn(chip, "sm:hidden")}>
+                              {count(chosen.length)}
+                            </Badge>
+                            {chosenOptions.length > 2 ? (
+                              <Badge size="sm" className={cn(chip, "max-sm:hidden")}>
+                                {text.facetSelected(chosen.length)}
+                              </Badge>
+                            ) : (
+                              chosenOptions.map((option) => (
+                                <Badge
+                                  key={option.value}
+                                  size="sm"
+                                  className={cn(chip, "max-sm:hidden")}
+                                >
+                                  {option.label}
+                                </Badge>
+                              ))
+                            )}
                           </span>
                         ) : null}
-                        <span className="flex-1">{option.label}</span>
-                        {optionCount === undefined ? null : (
-                          <span className="text-xs text-muted-foreground tabular-nums">
-                            {count(optionCount)}
-                          </span>
-                        )}
-                      </DropdownMenuCheckboxItem>
-                    );
-                  })}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            );
-          })}
-          {sortable.length > 0 ? (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  startIcon={
-                    currentSort ? currentSort.desc ? <ArrowDown /> : <ArrowUp /> : <ArrowUpDown />
-                  }
-                  // The arrow shows the direction; the name says it, after the visible text.
-                  aria-label={
-                    sortedColumn
-                      ? `${text.sortedBy(columnTitle(sortedColumn))}, ${currentSort?.desc ? "descending" : "ascending"}`
-                      : undefined
-                  }
-                >
-                  {sortedColumn
-                    ? text.sortedBy(columnTitle(sortedColumn))
-                    : (labels?.sort ?? "Sort")}
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="min-w-52">
+                      <DropdownMenuLabel>{facet.title}</DropdownMenuLabel>
+                      {facet.options.map((option) => {
+                        const optionCount = counts ? (counts.get(option.value) ?? 0) : option.count;
+                        return (
+                          <DropdownMenuCheckboxItem
+                            key={option.value}
+                            checked={chosen.includes(option.value)}
+                            // Keep the menu open to choose several.
+                            onSelect={(event) => event.preventDefault()}
+                            onCheckedChange={(checked) => {
+                              const next = checked
+                                ? [...chosen, option.value]
+                                : chosen.filter((value) => value !== option.value);
+                              announceResults(() =>
+                                column.setFilterValue(next.length > 0 ? next : undefined),
+                              );
+                            }}
+                          >
+                            {option.icon ? (
+                              <span aria-hidden="true" className="flex text-muted-foreground">
+                                {option.icon}
+                              </span>
+                            ) : null}
+                            <span className="flex-1">{option.label}</span>
+                            {optionCount === undefined ? null : (
+                              <span className="ms-4 font-mono text-xs text-muted-foreground tabular-nums">
+                                {count(optionCount)}
+                              </span>
+                            )}
+                          </DropdownMenuCheckboxItem>
+                        );
+                      })}
+                      {chosen.length > 0 ? (
+                        <>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem
+                            className="justify-center"
+                            onSelect={() => announceResults(() => column.setFilterValue(undefined))}
+                          >
+                            {labels?.clearFilter ?? "Clear filter"}
+                          </DropdownMenuItem>
+                        </>
+                      ) : null}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                );
+              })}
+              {sortable.length > 0 ? (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      startIcon={
+                        currentSort ? (
+                          currentSort.desc ? (
+                            <ArrowDown />
+                          ) : (
+                            <ArrowUp />
+                          )
+                        ) : (
+                          <ArrowUpDown />
+                        )
+                      }
+                      // The arrow shows the direction; the name says it, after the visible text.
+                      aria-label={
+                        sortedColumn
+                          ? `${text.sortedBy(columnTitle(sortedColumn))}, ${currentSort?.desc ? "descending" : "ascending"}`
+                          : undefined
+                      }
+                    >
+                      {sortedColumn
+                        ? text.sortedBy(columnTitle(sortedColumn))
+                        : (labels?.sort ?? "Sort")}
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent className="min-w-56">
+                    <DropdownMenuLabel>{labels?.sort ?? "Sort"}</DropdownMenuLabel>
+                    <DropdownMenuRadioGroup
+                      value={
+                        currentSort
+                          ? `${currentSort.id}:${currentSort.desc ? "desc" : "asc"}`
+                          : "none"
+                      }
+                      onValueChange={sortFromMenu}
+                    >
+                      <DropdownMenuRadioItem value="none">
+                        {labels?.unsorted ?? "Default order"}
+                      </DropdownMenuRadioItem>
+                      {sortable.flatMap((column) => [
+                        <DropdownMenuRadioItem key={`${column.id}:asc`} value={`${column.id}:asc`}>
+                          {text.sortAscending(columnTitle(column))}
+                        </DropdownMenuRadioItem>,
+                        <DropdownMenuRadioItem
+                          key={`${column.id}:desc`}
+                          value={`${column.id}:desc`}
+                        >
+                          {text.sortDescending(columnTitle(column))}
+                        </DropdownMenuRadioItem>,
+                      ])}
+                    </DropdownMenuRadioGroup>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : null}
+              {filtering ? (
+                <Button variant="ghost" size="sm" endIcon={<X />} onClick={resetFilters}>
+                  {labels?.resetFilters ?? "Reset"}
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="min-w-56">
-                <DropdownMenuLabel>{labels?.sort ?? "Sort"}</DropdownMenuLabel>
-                <DropdownMenuRadioGroup
-                  value={
-                    currentSort ? `${currentSort.id}:${currentSort.desc ? "desc" : "asc"}` : "none"
-                  }
-                  onValueChange={sortFromMenu}
-                >
-                  <DropdownMenuRadioItem value="none">
-                    {labels?.unsorted ?? "Default order"}
-                  </DropdownMenuRadioItem>
-                  {sortable.flatMap((column) => [
-                    <DropdownMenuRadioItem key={`${column.id}:asc`} value={`${column.id}:asc`}>
-                      {text.sortAscending(columnTitle(column))}
-                    </DropdownMenuRadioItem>,
-                    <DropdownMenuRadioItem key={`${column.id}:desc`} value={`${column.id}:desc`}>
-                      {text.sortDescending(columnTitle(column))}
-                    </DropdownMenuRadioItem>,
-                  ])}
-                </DropdownMenuRadioGroup>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          ) : null}
-          {filtering ? (
-            <Button variant="ghost" size="sm" endIcon={<X />} onClick={resetFilters}>
-              {labels?.resetFilters ?? "Reset"}
-            </Button>
+              ) : null}
+            </div>
           ) : null}
           <div className="ms-auto flex flex-wrap items-center gap-2">
             {toolbar}
@@ -1039,15 +1155,27 @@ export function DataTable<TData>({
       {selectable && selectedRows.length > 0 ? (
         <div
           data-slot="data-table-bulk-actions"
-          className="flex flex-wrap items-center gap-2 rounded-lg border border-primary/30 bg-primary-soft px-3 py-2"
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border bg-surface py-1.5 ps-3 pe-1.5 shadow-xs animate-fade-in motion-reduce:animate-none"
         >
-          <p className="text-sm font-medium text-primary-emphasis">
+          <p className="flex items-center gap-2 text-sm font-medium tabular-nums">
+            <span aria-hidden="true" className="size-2 rounded-full bg-primary" />
             {text.selected(selectedRows.length, server ? server.rowCount : data.length)}
           </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {bulkActions?.(selectedRows, clearSelection)}
-          </div>
-          <Button variant="ghost" size="sm" className="ms-auto" onClick={clearSelection}>
+          {bulkActions ? (
+            <>
+              <span aria-hidden="true" className="h-5 w-px bg-border max-sm:hidden" />
+              <div className="flex flex-wrap items-center gap-2">
+                {bulkActions(selectedRows, clearSelection)}
+              </div>
+            </>
+          ) : null}
+          <Button
+            variant="ghost"
+            size="sm"
+            endIcon={<X />}
+            className="ms-auto text-muted-foreground"
+            onClick={clearSelection}
+          >
             {labels?.clearSelection ?? "Clear selection"}
           </Button>
         </div>
@@ -1272,11 +1400,29 @@ export function DataTable<TData>({
                 ) : showSkeleton ? (
                   Array.from({ length: pagination.pageSize }, (_, index) => (
                     <tr key={index} className="border-b last:border-b-0">
-                      {Array.from({ length: visibleColumns }, (_, cell) => (
-                        <td key={cell} className={cn(densityRow[density], "px-3")}>
-                          <Skeleton className="h-4 w-full max-w-40" />
-                        </td>
-                      ))}
+                      {table.getVisibleLeafColumns().map((column, cell) => {
+                        const meta = column.columnDef.meta;
+                        return (
+                          <td
+                            key={column.id}
+                            className={cn(densityRow[density], "px-3", meta?.className)}
+                          >
+                            {column.id === "select" ? (
+                              <Skeleton className="size-4 rounded-sm" />
+                            ) : column.accessorFn ? (
+                              // Bars of varied length, aligned like the column's values.
+                              <Skeleton
+                                className={cn(
+                                  "h-3.5",
+                                  SKELETON_WIDTHS[(index + cell) % SKELETON_WIDTHS.length],
+                                  meta?.align === "end" && "ms-auto",
+                                  meta?.align === "center" && "mx-auto",
+                                )}
+                              />
+                            ) : null}
+                          </td>
+                        );
+                      })}
                     </tr>
                   ))
                 ) : pageRows.length === 0 ? (
@@ -1304,7 +1450,8 @@ export function DataTable<TData>({
                             key={cell.id}
                             className={cn(
                               densityRow[density],
-                              "px-3 align-middle",
+                              // Cells keep to one line; a wide table scrolls sideways instead.
+                              "px-3 align-middle whitespace-nowrap",
                               alignClass(meta?.align),
                               meta?.className,
                             )}
@@ -1356,7 +1503,7 @@ export function DataTable<TData>({
           {paginate ? (
             <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
               <div className="flex items-center gap-2">
-                <span id={`${id}-page-size`} className="text-muted-foreground">
+                <span id={`${id}-page-size`} className="whitespace-nowrap text-muted-foreground">
                   {labels?.rowsPerPage ?? "Rows per page"}
                 </span>
                 <Select
@@ -1378,48 +1525,51 @@ export function DataTable<TData>({
                   </SelectContent>
                 </Select>
               </div>
-              <p className="font-medium tabular-nums">
-                {text.page(pagination.pageIndex + 1, pageCount)}
-              </p>
-              <div className="flex items-center gap-1">
-                <IconButton
-                  variant="outline"
-                  size="sm"
-                  label={labels?.firstPage ?? "First page"}
-                  disabled={!table.getCanPreviousPage()}
-                  onClick={() => table.firstPage()}
-                  className="max-sm:hidden"
-                >
-                  <ChevronsLeft className="rtl:rotate-180" />
-                </IconButton>
-                <IconButton
-                  variant="outline"
-                  size="sm"
-                  label={labels?.previousPage ?? "Previous page"}
-                  disabled={!table.getCanPreviousPage()}
-                  onClick={() => table.previousPage()}
-                >
-                  <ChevronLeft className="rtl:rotate-180" />
-                </IconButton>
-                <IconButton
-                  variant="outline"
-                  size="sm"
-                  label={labels?.nextPage ?? "Next page"}
-                  disabled={!table.getCanNextPage()}
-                  onClick={() => table.nextPage()}
-                >
-                  <ChevronRight className="rtl:rotate-180" />
-                </IconButton>
-                <IconButton
-                  variant="outline"
-                  size="sm"
-                  label={labels?.lastPage ?? "Last page"}
-                  disabled={!table.getCanNextPage()}
-                  onClick={() => table.lastPage()}
-                  className="max-sm:hidden"
-                >
-                  <ChevronsRight className="rtl:rotate-180" />
-                </IconButton>
+              {/* The page number stays beside its buttons when the bar wraps. */}
+              <div className="flex items-center gap-3">
+                <p className="font-medium whitespace-nowrap tabular-nums">
+                  {text.page(pagination.pageIndex + 1, pageCount)}
+                </p>
+                <div className="flex items-center gap-1">
+                  <IconButton
+                    variant="outline"
+                    size="sm"
+                    label={labels?.firstPage ?? "First page"}
+                    disabled={!table.getCanPreviousPage()}
+                    onClick={() => table.firstPage()}
+                    className="max-sm:hidden"
+                  >
+                    <ChevronsLeft className="rtl:rotate-180" />
+                  </IconButton>
+                  <IconButton
+                    variant="outline"
+                    size="sm"
+                    label={labels?.previousPage ?? "Previous page"}
+                    disabled={!table.getCanPreviousPage()}
+                    onClick={() => table.previousPage()}
+                  >
+                    <ChevronLeft className="rtl:rotate-180" />
+                  </IconButton>
+                  <IconButton
+                    variant="outline"
+                    size="sm"
+                    label={labels?.nextPage ?? "Next page"}
+                    disabled={!table.getCanNextPage()}
+                    onClick={() => table.nextPage()}
+                  >
+                    <ChevronRight className="rtl:rotate-180" />
+                  </IconButton>
+                  <IconButton
+                    variant="outline"
+                    size="sm"
+                    label={labels?.lastPage ?? "Last page"}
+                    disabled={!table.getCanNextPage()}
+                    onClick={() => table.lastPage()}
+                    className="max-sm:hidden"
+                  >
+                    <ChevronsRight className="rtl:rotate-180" />
+                  </IconButton>
+                </div>
               </div>
             </div>
           ) : null}

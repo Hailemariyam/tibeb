@@ -16,6 +16,8 @@ export function ContextMenuPage() {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuCheckboxItem,
+  ContextMenuRadioGroup,
+  ContextMenuRadioItem,
   ContextMenuSub,
   ContextMenuSubTrigger,
   ContextMenuSubContent,
@@ -30,7 +32,13 @@ export function ContextMenuPage() {
       >
         <Example name="context-menu/invoice-rows" />
       </Section>
-      <Section title="Parts">
+      <Section
+        title="Checkable items and submenus"
+        description="Checkbox items toggle a setting, and radio items in a submenu pick one option. Make the trigger focusable so Shift+F10 or the Menu key opens the menu from the keyboard."
+      >
+        <Example name="context-menu/photo" />
+      </Section>
+      <Section title="Parts" description="The parts also accept the Radix ContextMenu props.">
         <PropsTable
           caption="ContextMenu parts"
           rows={[
@@ -39,6 +47,12 @@ export function ContextMenuPage() {
               type: "asChild?",
               description:
                 "The area that opens the menu. Use asChild to keep the row's own element.",
+            },
+            {
+              name: "ContextMenuContent",
+              type: "container?: HTMLElement | null",
+              description:
+                "The menu, opened at the pointer. It flips to stay on screen and never grows wider than it.",
             },
             {
               name: "ContextMenuItem",

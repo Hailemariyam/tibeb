@@ -4,7 +4,6 @@ import { BookOpen, Briefcase, Code2, GraduationCap, Laptop, Users } from "lucide
 export default function FeaturesExample() {
   return (
     <FeatureSection
-      className="rounded-lg border"
       eyebrow="The program"
       title="Built around the job, not the textbook"
       description="Every week ends with something shipped, reviewed by an engineer who does it for a living."

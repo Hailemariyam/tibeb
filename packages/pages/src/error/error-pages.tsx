@@ -67,9 +67,9 @@ export function ErrorPage({
       ) : icon ? (
         <span
           aria-hidden="true"
-          className="relative grid size-20 place-items-center rounded-3xl bg-primary-soft text-primary-emphasis shadow-sm ring-1 ring-primary/15 [&_svg]:size-9"
+          className="relative grid size-16 place-items-center rounded-2xl bg-primary-soft text-primary-emphasis shadow-xs ring-1 ring-primary/15 [&_svg]:size-7"
         >
-          <span className="absolute inset-0 -z-10 animate-pulse rounded-3xl bg-primary/10 blur-xl motion-reduce:animate-none" />
+          <span className="absolute inset-0 -z-10 animate-pulse rounded-2xl bg-primary/10 blur-xl motion-reduce:animate-none" />
           {icon}
         </span>
       ) : null}

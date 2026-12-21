@@ -1,5 +1,6 @@
 import { AreaChart } from "@tibeb-ui/charts";
 import { formatDate } from "@tibeb-ui/utils";
+import { TrendingUp } from "lucide-react";
 
 // Weekly active mobile banking customers over the last 12 weeks.
 const weeks = [
@@ -17,13 +18,21 @@ export default function AreaChartCustomers() {
     <AreaChart
       className="w-full"
       title="Weekly active mobile banking customers"
-      description="Up 27% in 12 weeks, after the telebirr integration launched."
+      description="Customers who signed in to the app at least once that week."
       data={weeks}
       index="week"
       indexLabel="Week starting"
       indexFormatter={shortDate}
       config={{ customers: { label: "Active customers" } }}
       valueDomain={["auto", "auto"]}
+      footer={
+        <>
+          <p className="flex items-center gap-1.5 font-medium text-foreground">
+            Up 27% in 12 weeks <TrendingUp aria-hidden="true" className="size-4" />
+          </p>
+          <p>21 September to 7 December 2026, since the telebirr integration launched.</p>
+        </>
+      }
       locale="en-US"
     />
   );

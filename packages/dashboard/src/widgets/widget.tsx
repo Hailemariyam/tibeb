@@ -74,7 +74,12 @@ export function DashboardWidget({
   } else if (status === "error") {
     body = (
       <div role="alert" className="grid justify-items-center gap-3 py-6 text-center text-sm">
-        <CircleAlert aria-hidden="true" className="size-6 text-destructive-emphasis" />
+        <span
+          aria-hidden="true"
+          className="grid size-10 place-items-center rounded-full bg-destructive-soft text-destructive-emphasis"
+        >
+          <CircleAlert className="size-5" />
+        </span>
         <p className="text-foreground">{error ?? labels.error}</p>
         {onRetry ? (
           <Button variant="outline" size="sm" startIcon={<RotateCw />} onClick={onRetry}>
@@ -86,7 +91,9 @@ export function DashboardWidget({
   } else if (status === "empty") {
     body = (
       <div className="grid justify-items-center gap-2 py-6 text-center text-sm text-muted-foreground">
-        <Inbox aria-hidden="true" className="size-6" />
+        <span aria-hidden="true" className="grid size-10 place-items-center rounded-full bg-muted">
+          <Inbox className="size-5" />
+        </span>
         {empty ?? labels.empty}
       </div>
     );

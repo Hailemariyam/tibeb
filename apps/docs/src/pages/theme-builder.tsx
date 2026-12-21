@@ -169,7 +169,7 @@ function PreviewApp() {
       <div className="grid gap-4 rounded-lg border bg-surface p-card text-surface-foreground shadow-sm backdrop-surface">
         <Field>
           <FieldLabel>Billing email</FieldLabel>
-          <Input type="email" defaultValue="finance@abyssinia-coffee.et" />
+          <Input type="email" defaultValue="finance@abyssinia-coffee.example" />
           <FieldDescription>Receipts and reminders go to this address.</FieldDescription>
         </Field>
         <div className="flex items-center justify-between gap-4">

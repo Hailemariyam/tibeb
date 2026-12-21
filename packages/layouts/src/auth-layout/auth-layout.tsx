@@ -33,7 +33,7 @@ export interface AuthLayoutProps extends Omit<ComponentProps<"div">, "children">
 function Backdrop() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-      <div className="absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--tb-primary)_16%,transparent),transparent_70%)]" />
+      <div className="absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(ellipse_at_top,color-mix(in_oklab,var(--tb-primary)_10%,transparent),transparent_70%)]" />
       <div className="absolute inset-0 bg-[radial-gradient(color-mix(in_oklab,var(--tb-muted-foreground)_22%,transparent)_1px,transparent_1.5px)] [mask-image:radial-gradient(ellipse_at_top,black,transparent_65%)] bg-size-[22px_22px]" />
     </div>
   );
@@ -131,7 +131,7 @@ export function AuthLayout({
             <div
               data-slot="auth-layout-aside"
               className={cn(
-                "relative isolate hidden overflow-hidden rounded-3xl bg-primary text-primary-foreground shadow-xl",
+                "relative isolate hidden overflow-hidden rounded-2xl bg-primary text-primary-foreground shadow-sm",
                 "@3xl/auth:m-3 @3xl/auth:flex @3xl/auth:flex-col @3xl/auth:justify-end @3xl/auth:p-8 @5xl/auth:p-12",
                 asidePosition === "start" && "@3xl/auth:order-first",
               )}
@@ -160,7 +160,7 @@ export function AuthLayout({
       {header}
       <Main data-slot="auth-layout-main" className={cn("mx-auto my-auto w-full", narrow)}>
         {variant === "centered" ? (
-          <div className="rounded-2xl border bg-surface p-6 text-surface-foreground shadow-xl @md/auth:p-10">
+          <div className="rounded-2xl border bg-surface p-6 text-surface-foreground shadow-sm @md/auth:p-10">
             {children}
           </div>
         ) : (

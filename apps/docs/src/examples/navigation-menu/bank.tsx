@@ -105,7 +105,7 @@ export default function NavigationMenuBank() {
           <NavigationMenuItem>
             <NavigationMenuTrigger>Personal</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className="grid w-[min(36rem,calc(100vw-3rem))] gap-1 sm:grid-cols-2">
+              <ul className="grid w-[min(36rem,calc(100vw-5rem))] gap-1 sm:grid-cols-2">
                 {personal.map((destination) => (
                   <DestinationLink key={destination.title} destination={destination} />
                 ))}
@@ -115,7 +115,7 @@ export default function NavigationMenuBank() {
           <NavigationMenuItem>
             <NavigationMenuTrigger>Loans</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <div className="grid w-[min(40rem,calc(100vw-3rem))] gap-2 sm:grid-cols-[1fr_12rem]">
+              <div className="grid w-[min(40rem,calc(100vw-5rem))] gap-2 sm:grid-cols-[1fr_12rem]">
                 <ul className="grid gap-1">
                   {loans.map((destination) => (
                     <DestinationLink key={destination.title} destination={destination} />
@@ -123,7 +123,7 @@ export default function NavigationMenuBank() {
                 </ul>
                 <NavigationMenuLink
                   href="#/components/navigation-menu"
-                  className="justify-end gap-2 rounded-md bg-primary-soft p-4 text-primary-emphasis hover:bg-primary-soft-hover"
+                  className="justify-end gap-2 rounded-md bg-linear-to-b from-primary-soft/40 to-primary-soft p-4 text-primary-emphasis hover:to-primary-soft-hover"
                 >
                   <HandCoins aria-hidden="true" className="size-6 text-primary-emphasis!" />
                   <span className="font-heading text-base font-semibold">Loan calculator</span>

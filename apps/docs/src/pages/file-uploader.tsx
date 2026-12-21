@@ -8,16 +8,22 @@ export function FileUploaderPage() {
     <DocPage
       eyebrow="Forms"
       title="File uploader"
-      description="Attach files by dragging them in or browsing. Files are checked against type, size and count, rejected files are explained, and upload progress shows per file."
+      description="A drop zone and file list for attaching documents, with checks for type, size and count, a clear reason for every rejected file, and progress per upload."
     >
       <ImportSection
         code={`import { FileUploader, getFileKey, type FileRejection } from "@tibeb-ui/forms";`}
       />
       <Section
         title="Uploading with progress"
-        description="Report progress and errors per file, keyed by getFileKey(file). This example simulates the upload."
+        description="Drop files on the zone or press Browse files. Report progress and errors per file, keyed by getFileKey(file); this example simulates the upload, and a file named “blurry” fails."
       >
         <Example name="file-uploader/receipts" />
+      </Section>
+      <Section
+        title="Files already attached"
+        description="Pass files as value to show them in the list. A file at 100 shows Uploaded, one below 100 shows its progress bar, and an entry in fileErrors replaces both with the reason."
+      >
+        <Example name="file-uploader/attached" />
       </Section>
       <Section
         title="In a form"
@@ -67,6 +73,25 @@ export function FileUploaderPage() {
               name: "name",
               type: "string",
               description: "Submits the files with a native form, including dropped ones.",
+            },
+            {
+              name: "disabled / invalid",
+              type: "boolean",
+              default: "false",
+              description:
+                "Disable the zone and every remove button; mark it invalid. Inside a Field these come from the Field.",
+            },
+            {
+              name: "labels",
+              type: "FileUploaderLabels",
+              description:
+                "Every text in the uploader, from the drop zone to the rejection messages, for translation.",
+            },
+            {
+              name: "ref",
+              type: "Ref<FileUploaderHandle>",
+              description:
+                "focus() moves focus to the browse button, as React Hook Form does on error.",
             },
           ]}
         />

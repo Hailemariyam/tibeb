@@ -126,7 +126,7 @@ export function NavigationMenuContent({
         "top-0 left-0 w-full p-2 sm:absolute sm:w-auto",
         "data-[motion^=from-]:animate-fade-in data-[motion^=to-]:animate-fade-out motion-reduce:animate-none",
         // Without the shared viewport, each panel is its own floating surface.
-        "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-1.5 group-data-[viewport=false]/navigation-menu:rounded-md group-data-[viewport=false]/navigation-menu:border group-data-[viewport=false]/navigation-menu:bg-surface group-data-[viewport=false]/navigation-menu:text-surface-foreground group-data-[viewport=false]/navigation-menu:shadow-lg",
+        "group-data-[viewport=false]/navigation-menu:top-full group-data-[viewport=false]/navigation-menu:mt-1.5 group-data-[viewport=false]/navigation-menu:rounded-lg group-data-[viewport=false]/navigation-menu:border group-data-[viewport=false]/navigation-menu:bg-surface group-data-[viewport=false]/navigation-menu:text-surface-foreground group-data-[viewport=false]/navigation-menu:shadow-lg",
         className,
       )}
       {...props}
@@ -145,7 +145,7 @@ export function NavigationMenuViewport({
         data-slot="navigation-menu-viewport"
         className={cn(
           "relative mt-1.5 h-(--radix-navigation-menu-viewport-height) w-full overflow-hidden",
-          "rounded-md border bg-surface text-surface-foreground shadow-lg backdrop-surface",
+          "rounded-lg border bg-surface text-surface-foreground shadow-lg backdrop-surface",
           "origin-top sm:w-(--radix-navigation-menu-viewport-width)",
           "transition-[width,height] duration-200 motion-reduce:transition-none",
           "data-[state=open]:animate-scale-in data-[state=closed]:animate-scale-out motion-reduce:animate-none",
@@ -173,7 +173,7 @@ export function NavigationMenuLink({ className, ...props }: NavigationMenuLinkPr
     <NavigationMenuPrimitive.Link
       data-slot="navigation-menu-link"
       className={cn(
-        "flex flex-col gap-1 rounded-sm p-2 text-sm text-foreground",
+        "flex flex-col gap-1 rounded-md p-2 text-sm text-foreground",
         "transition-colors duration-150 motion-reduce:transition-none hover:bg-muted",
         "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:-outline-offset-2 focus-visible:outline-ring",
         "data-active:bg-primary-soft data-active:text-primary-emphasis",

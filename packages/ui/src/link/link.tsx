@@ -57,7 +57,10 @@ export function Link({ unstyled = false, className, children, ...props }: LinkPr
   const classes = unstyled
     ? className
     : cn(
-        "rounded-xs font-medium text-primary-emphasis underline decoration-primary/40 underline-offset-4 outline-none transition-colors hover:decoration-current focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
+        "rounded-xs font-medium text-primary-emphasis underline decoration-primary/40 underline-offset-4 transition-colors hover:decoration-current motion-reduce:transition-none",
+        "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
+        // An icon, such as the external-link arrow, sits on the text line at the text's size.
+        "[&_svg]:inline [&_svg]:align-[-0.125em] [&_svg:not([class*='size-'])]:size-[1em]",
         className,
       );
   const linkProps = classes === undefined ? props : { ...props, className: classes };

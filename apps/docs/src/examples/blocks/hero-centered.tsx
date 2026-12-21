@@ -24,7 +24,6 @@ export default function HeroCentered() {
   return (
     <LinkProvider linkComponent={PreviewLink}>
       <HeroSection
-        className="rounded-lg border"
         eyebrow={
           <HeroBadge label="2026 intake">Applications for the September cohort are open</HeroBadge>
         }

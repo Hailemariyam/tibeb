@@ -1,0 +1,9 @@
+{
+  "extends": "@tibeb-ui/tsconfig/react-library.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "customConditions": ["@tibeb-ui/source"],
+    "types": []
+  },
+  "include": ["src"]
+}

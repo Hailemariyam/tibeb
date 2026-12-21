@@ -63,7 +63,7 @@ export default function SearchExample() {
 
   return (
     // Header tools adapt to the dashboard's width; outside a shell, name that container yourself.
-    <div className="@container/dashboard grid w-full max-w-3xl justify-items-start gap-3">
+    <div className="@container/dashboard grid w-full max-w-3xl gap-3">
       <DashboardProvider
         dashboard={dashboard}
         currentPath={path}
@@ -73,9 +73,19 @@ export default function SearchExample() {
         }}
         access={{ permissions: ["fees:remind"] }}
       >
-        <DashboardSearch commands={commands} shortcut={false} />
+        <header className="flex h-14 items-center gap-3 rounded-xl border bg-background px-4 shadow-xs">
+          <span className="flex min-w-0 items-center gap-2 text-sm font-semibold">
+            <span className="grid size-7 shrink-0 place-items-center rounded-md bg-primary text-xs text-primary-foreground">
+              A
+            </span>
+            <span className="truncate">Abay Academy</span>
+          </span>
+          <div className="ms-auto">
+            <DashboardSearch commands={commands} shortcut={false} />
+          </div>
+        </header>
       </DashboardProvider>
-      <p role="status" className="text-sm text-muted-foreground">
+      <p role="status" className="px-1 text-sm text-muted-foreground">
         {status || `Current page: ${path}`}
       </p>
     </div>

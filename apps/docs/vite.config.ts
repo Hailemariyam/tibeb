@@ -3,6 +3,9 @@ import { getThemeScript } from "@tibeb-ui/themes";
 import react from "@vitejs/plugin-react";
 import { defaultClientConditions, defineConfig, type Plugin } from "vite";
 import { pageMeta } from "./plugins/page-meta.js";
+import { registry } from "./plugins/registry.js";
+
+const SITE_URL = "https://hailemariyam.github.io/tibeb/";
 
 /** Applies the stored light/dark preference before the first paint (no flash of the wrong mode). */
 function tibebThemeScript(): Plugin {
@@ -24,7 +27,8 @@ export default defineConfig({
     react(),
     tailwindcss(),
     tibebThemeScript(),
-    pageMeta({ siteUrl: "https://hailemariyam.github.io/tibeb/" }),
+    pageMeta({ siteUrl: SITE_URL }),
+    registry({ siteUrl: SITE_URL }),
   ],
   resolve: {
     // Use TIBEB package sources directly for instant HMR across the monorepo.

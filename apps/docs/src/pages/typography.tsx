@@ -48,7 +48,7 @@ export function TypographyPage() {
     <DocPage
       eyebrow="Foundations"
       title="Typography"
-      description="Font families, the type scale, weights, letter spacing and line height come from the theme. Fallback stacks include Ethiopic-capable fonts so Amharic text renders everywhere."
+      description="Font families, the type scale, weights, letter spacing and line height, all set by the theme, with Ethiopic-capable fallbacks so Amharic renders everywhere."
     >
       <Section title="Font families">
         <div className="grid gap-3">

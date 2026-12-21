@@ -405,7 +405,7 @@ export function RichTextEditor({
       ) : failed ? (
         <div
           role="alert"
-          className="flex h-(--rich-text-height) flex-col items-center justify-center gap-3 rounded-md border border-dashed border-input p-4 text-center text-sm text-muted-foreground"
+          className="flex h-(--rich-text-height) flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-input p-4 text-center text-sm text-muted-foreground"
         >
           <p>{labels.loadError}</p>
           <Button
@@ -422,7 +422,7 @@ export function RichTextEditor({
       ) : (
         <div
           aria-busy="true"
-          className="grid h-(--rich-text-height) grid-rows-[auto_1fr] overflow-hidden rounded-md border border-input bg-surface"
+          className="grid h-(--rich-text-height) grid-rows-[auto_1fr] overflow-hidden rounded-lg border border-input bg-surface shadow-xs"
         >
           <span className="sr-only">{labels.loading}</span>
           <div className="flex gap-2 border-b border-border p-2">

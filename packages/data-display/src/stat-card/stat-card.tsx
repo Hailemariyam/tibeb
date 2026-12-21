@@ -191,13 +191,13 @@ export function StatCard({
       aria-busy={loading || undefined}
       data-slot="stat-card"
       className={cn(
-        "grid min-w-0 content-start gap-3 rounded-xl border bg-surface p-card text-surface-foreground",
+        "@container/stat-card grid min-w-0 content-start gap-3 rounded-xl border bg-surface p-card text-surface-foreground shadow-xs backdrop-surface",
         className,
       )}
       {...props}
     >
       <div className="flex items-center justify-between gap-3">
-        <p id={labelId} className="text-sm font-medium text-muted-foreground">
+        <p id={labelId} className="min-w-0 text-sm font-medium text-muted-foreground">
           {label}
         </p>
         {icon ? (
@@ -212,10 +212,11 @@ export function StatCard({
           <Skeleton className="h-4 w-40" />
         </div>
       ) : (
-        // The sparkline moves under the figure when the card is narrow.
-        <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
+        // The sparkline sits under the figure in a narrow card and beside it in a wider one.
+        <div className="grid gap-3 @xs/stat-card:flex @xs/stat-card:items-end @xs/stat-card:justify-between @xs/stat-card:gap-4">
           <div className="grid min-w-0 gap-1">
-            <p className="text-3xl leading-none font-semibold tracking-tight text-foreground">
+            {/* The figure steps down a size in narrow cards, such as four in a row. */}
+            <p className="text-2xl leading-none font-semibold tracking-tight text-foreground tabular-nums @3xs/stat-card:text-3xl">
               {value}
             </p>
             {delta ? (

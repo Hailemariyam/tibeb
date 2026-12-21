@@ -12,16 +12,22 @@ export function StepperPage() {
     >
       <ImportSection code={`import { Stepper } from "@tibeb-ui/navigation";`} />
       <Section
-        title="Horizontal"
-        description="Completed steps become buttons when onStepSelect is set. When the stepper is narrow only the markers show, so display the current title nearby. It responds to its own width, not the screen."
+        title="Sign-up flow"
+        description="Above a form, the stepper shows how far along people are. With onStepSelect, completed steps become buttons that go back; moving forward stays with your Next button, so each step can be checked first."
       >
         <Example name="stepper/horizontal" />
       </Section>
       <Section
         title="Vertical"
-        description="Fits a sidebar or a tracking timeline with longer descriptions."
+        description="Fits a sidebar or a tracking timeline, with room for longer descriptions under each step."
       >
         <Example name="stepper/vertical" />
+      </Section>
+      <Section
+        title="Narrow"
+        description="The stepper responds to its own width, not the screen: below 32rem only the markers show, and below 56rem the descriptions hide. Show the current step's title nearby."
+      >
+        <Example name="stepper/compact" />
       </Section>
       <Section title="Props">
         <PropsTable

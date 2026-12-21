@@ -3,7 +3,7 @@ import { Info } from "lucide-react";
 
 export default function TooltipExample() {
   return (
-    <>
+    <div className="flex flex-wrap items-center justify-center gap-6">
       <Tooltip>
         <TooltipTrigger asChild>
           <Button variant="outline">Export</Button>
@@ -39,6 +39,6 @@ export default function TooltipExample() {
           Waiting for the bank to confirm the transfer
         </TooltipContent>
       </Tooltip>
-    </>
+    </div>
   );
 }

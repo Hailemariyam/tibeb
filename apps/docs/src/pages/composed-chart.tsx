@@ -13,7 +13,7 @@ export function ComposedChartPage() {
       <ImportSection code={`import { ComposedChart, type ChartConfig } from "@tibeb-ui/charts";`} />
       <Section
         title="Shipments with an average"
-        description="Set each series' type in config. Lines draw above bars. Never add a second value axis: put a measure on another scale in its own chart."
+        description="Set each series' type in config: areas draw first, then bars, then lines on top. Everything shares one value axis; give a measure on another scale its own chart."
       >
         <Example name="composed-chart/sales" />
       </Section>
@@ -41,8 +41,9 @@ export function ComposedChartPage() {
       </Section>
       <AccessibilityNotes
         items={[
-          "The chart is a figure named by its title; the plot is focusable and arrow keys move the tooltip through the data.",
-          "Table view lists every value in a real table. Identity never rests on color alone: the legend and tooltip name each series.",
+          "The chart is a figure named by its title. Tab reaches the plot, and Left and Right arrow keys move the tooltip from week to week; it lists every series at that point.",
+          "Table view switches the plot for a real table, with reference lines listed underneath; the button reports its pressed state.",
+          "Identity never rests on color alone: the legend and tooltip keys mirror each mark, a square for bars and a line for lines.",
         ]}
       />
     </DocPage>

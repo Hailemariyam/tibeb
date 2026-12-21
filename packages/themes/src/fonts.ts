@@ -1,6 +1,6 @@
-/** Fallback stacks appended to custom font families. They include Ethiopic-capable fonts. */
+/** Fallback stacks appended to custom font families. They include Ethiopic and Arabic UI fonts. */
 export const SANS_FALLBACK =
-  'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Ethiopic", "Noto Sans Ethiopic Variable", "Nyala", "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"';
+  'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Ethiopic", "Noto Sans Ethiopic Variable", "Nyala", "Noto Sans Arabic", "Noto Naskh Arabic UI", "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"';
 
 export const SERIF_FALLBACK =
   'ui-serif, Georgia, Cambria, "Times New Roman", "Noto Serif Ethiopic", serif';

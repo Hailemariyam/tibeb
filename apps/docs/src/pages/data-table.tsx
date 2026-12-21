@@ -8,32 +8,32 @@ export function DataTablePage() {
     <DocPage
       eyebrow="Tables"
       title="Data table"
-      description="A table of records people sort, search, filter, page through, rearrange, export and act on in bulk, from rows in memory or pages loaded from your API. Columns are plain TanStack Table column definitions."
+      description="A TanStack-powered table that people sort, search, filter, page, rearrange, export and act on in bulk, from rows in memory or pages served by your API."
     >
       <ImportSection
         code={`import { DataTable, CsvImportDialog, createColumnHelper } from "@tibeb-ui/tables";`}
       />
       <Section
         title="Search, filters and bulk actions"
-        description="Click a column header to sort. Search covers text and number columns; facet menus filter by status or city and show how many rows match each value. Choose rows to act on them together. Export the selection, the page or every matching row as CSV or JSON, and use Columns to hide, reorder or change row density."
+        description="Sort from the column headers, search text and number columns, and narrow by status or city: each facet lists how many rows match a value and names its choices on the button. Choosing rows opens a bar of bulk actions; Export and Columns cover CSV or JSON downloads, hidden or reordered columns and row density."
       >
         <Example name="data-table/invoices" />
       </Section>
       <Section
         title="Server data, export and import"
-        description="With server, paging, sorting, search and filters become one query for your API; search waits for typing to pause. The table keeps the current rows dimmed while the next page loads, shows errors with a retry button, and exports every matching row through fetchAll. Import walks through upload, column matching and review."
+        description="With server, paging, sorting, search and filters become one query for your API, and search waits for typing to pause. The current rows stay in place, dimmed, while the next page loads; a failed request shows a retry button, and fetchAll lets Export include every matching row. Import walks through upload, column matching and review."
       >
         <Example name="data-table/server" />
       </Section>
       <Section
         title="Grid view"
-        description="With renderCard the table can show its rows as cards. A Table/Grid switch joins the toolbar, and in grid view a Sort menu replaces the column headers. Search, filters, selection, paging and export work the same in both views; place the selection checkbox from the card context in each card."
+        description="With renderCard the rows can also show as cards. A Table/Grid switch joins the toolbar and a Sort menu stands in for the column headers; search, filters, selection, paging and export work the same in both views."
       >
         <Example name="data-table/books" />
       </Section>
       <Section
         title="Loading and empty"
-        description="While data loads the table keeps its shape with placeholder rows. When nothing matches it says so and offers to reset filters."
+        description="While data loads, placeholder rows keep the table's shape and follow each column's alignment. An empty table says so in your words; when a search or filter hides every row, it offers to reset them."
       >
         <Example name="data-table/team" />
       </Section>
@@ -85,6 +85,13 @@ export function DataTablePage() {
               name: "selectable / bulkActions",
               type: "boolean · (rows, clear) => ReactNode",
               description: "A checkbox column, and actions shown while rows are chosen.",
+            },
+            {
+              name: "pagination",
+              type: "boolean",
+              default: "true",
+              description:
+                "Split rows into pages. Turn it off for short report tables that show every row. Server tables always page.",
             },
             {
               name: "pageSize / pageSizeOptions",
@@ -154,6 +161,12 @@ export function DataTablePage() {
               name: "toolbar",
               type: "ReactNode",
               description: "Extra toolbar content, such as a “New invoice” button.",
+            },
+            {
+              name: "gridClassName",
+              type: "string",
+              description:
+                "Classes for the grid of cards, for example to change the number of columns.",
             },
             {
               name: "labels / locale",
@@ -244,6 +257,7 @@ export function DataTablePage() {
             headers.
           </>,
           "Sorting, searching and filtering are announced politely, e.g. “Sorted by Amount, descending” and “12 results”.",
+          "The search field clears with Escape or its Clear search button, and focus stays in the field. A facet button with choices is named like “Status, 2 chosen”, and its menu ends with Clear filter.",
           "Checkboxes are named after their row; the header checkbox is mixed when some rows on the page are chosen.",
           "Wide tables scroll inside a focusable region named after the caption, so keyboard users can scroll sideways. Rows fade out at an edge that hides more columns, on the correct side in right-to-left layouts too.",
           "Give icon-only actions in cells a label that names the row, such as “Actions for INV-1042”.",

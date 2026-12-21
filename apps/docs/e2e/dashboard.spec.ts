@@ -117,7 +117,7 @@ test("user menu and workspace switcher work from the keyboard", async ({ page })
   await account.focus();
   await page.keyboard.press("Enter");
   const menu = page.getByRole("menu");
-  await expect(menu.getByText("hana.tesfaye@kaleb.et")).toBeVisible();
+  await expect(menu.getByText("hana.tesfaye@kaleb.example")).toBeVisible();
   expect(await scan(page, { include: "[role=menu]" })).toEqual([]);
   await menu.getByRole("menuitem", { name: "Profile" }).click();
   // A hidden navigation item: not in the sidebar, but named in the breadcrumbs.

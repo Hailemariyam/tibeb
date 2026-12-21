@@ -3,7 +3,7 @@ import { Button } from "@tibeb-ui/ui";
 
 export default function ToastExample() {
   return (
-    <>
+    <div className="flex flex-wrap justify-center gap-2">
       <Button
         variant="outline"
         onClick={() =>
@@ -16,6 +16,16 @@ export default function ToastExample() {
       </Button>
       <Button variant="outline" onClick={() => toast.info("Exports are ready to download")}>
         Info
+      </Button>
+      <Button
+        variant="outline"
+        onClick={() =>
+          toast.warning("Stock is running low", {
+            description: "Only 4 bags of Yirgacheffe are left in Bole.",
+          })
+        }
+      >
+        Warning
       </Button>
       <Button
         variant="outline"
@@ -42,6 +52,6 @@ export default function ToastExample() {
       >
         With action
       </Button>
-    </>
+    </div>
   );
 }

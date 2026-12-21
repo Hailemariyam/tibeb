@@ -82,6 +82,10 @@ const StatCardPage = page(() => import("./pages/stat-card.js"), "StatCardPage");
 const TimePickerPage = page(() => import("./pages/time-picker.js"), "TimePickerPage");
 const TimelinePage = page(() => import("./pages/timeline.js"), "TimelinePage");
 const AccordionPage = page(() => import("./pages/accordion.js"), "AccordionPage");
+const AiChatPage = page(() => import("./pages/ai-chat.js"), "AiChatPage");
+const AiMessagePage = page(() => import("./pages/ai-message.js"), "AiMessagePage");
+const AiPromptInputPage = page(() => import("./pages/ai-prompt-input.js"), "AiPromptInputPage");
+const AiReasoningPage = page(() => import("./pages/ai-reasoning.js"), "AiReasoningPage");
 const AlertPage = page(() => import("./pages/alert.js"), "AlertPage");
 const AspectRatioPage = page(() => import("./pages/aspect-ratio.js"), "AspectRatioPage");
 const AvatarPage = page(() => import("./pages/avatar.js"), "AvatarPage");
@@ -91,7 +95,9 @@ const ButtonPage = page(() => import("./pages/button.js"), "ButtonPage");
 const ButtonGroupPage = page(() => import("./pages/button-group.js"), "ButtonGroupPage");
 const CalendarPage = page(() => import("./pages/calendar.js"), "CalendarPage");
 const CardPage = page(() => import("./pages/card.js"), "CardPage");
+const CarouselPage = page(() => import("./pages/carousel.js"), "CarouselPage");
 const CheckboxPage = page(() => import("./pages/checkbox.js"), "CheckboxPage");
+const CodeBlockPage = page(() => import("./pages/code-block.js"), "CodeBlockPage");
 const CollapsiblePage = page(() => import("./pages/collapsible.js"), "CollapsiblePage");
 const ColorsPage = page(() => import("./pages/colors.js"), "ColorsPage");
 const CommandPage = page(() => import("./pages/command.js"), "CommandPage");
@@ -121,6 +127,7 @@ const PaginationPage = page(() => import("./pages/pagination.js"), "PaginationPa
 const PopoverPage = page(() => import("./pages/popover.js"), "PopoverPage");
 const ProgressPage = page(() => import("./pages/progress.js"), "ProgressPage");
 const RadioGroupPage = page(() => import("./pages/radio-group.js"), "RadioGroupPage");
+const ResizablePage = page(() => import("./pages/resizable.js"), "ResizablePage");
 const ScrollAreaPage = page(() => import("./pages/scroll-area.js"), "ScrollAreaPage");
 const SegmentedControlPage = page(
   () => import("./pages/segmented-control.js"),
@@ -129,6 +136,7 @@ const SegmentedControlPage = page(
 const SelectPage = page(() => import("./pages/select.js"), "SelectPage");
 const SeparatorPage = page(() => import("./pages/separator.js"), "SeparatorPage");
 const ShapePage = page(() => import("./pages/shape.js"), "ShapePage");
+const SidebarPage = page(() => import("./pages/sidebar.js"), "SidebarPage");
 const SkeletonPage = page(() => import("./pages/skeleton.js"), "SkeletonPage");
 const SliderPage = page(() => import("./pages/slider.js"), "SliderPage");
 const SoundPage = page(() => import("./pages/sound.js"), "SoundPage");
@@ -284,6 +292,8 @@ export const navigation: NavGroup[] = [
       { title: "Avatar", path: "/components/avatar", component: AvatarPage },
       { title: "Badge", path: "/components/badge", component: BadgePage },
       { title: "Card", path: "/components/card", component: CardPage },
+      { title: "Carousel", path: "/components/carousel", component: CarouselPage },
+      { title: "Code block", path: "/components/code-block", component: CodeBlockPage },
       { title: "Data table", path: "/components/data-table", component: DataTablePage },
       {
         title: "Heading, Text & Prose",
@@ -314,6 +324,15 @@ export const navigation: NavGroup[] = [
       { title: "Composed chart", path: "/charts/composed", component: ComposedChartPage },
       { title: "Donut & pie", path: "/charts/donut", component: DonutChartPage },
       { title: "Line chart", path: "/charts/line", component: LineChartPage },
+    ],
+  },
+  {
+    title: "AI",
+    items: [
+      { title: "Chat", path: "/ai/chat", component: AiChatPage },
+      { title: "Message & response", path: "/ai/message", component: AiMessagePage },
+      { title: "Prompt input", path: "/ai/prompt-input", component: AiPromptInputPage },
+      { title: "Reasoning, tools & sources", path: "/ai/reasoning", component: AiReasoningPage },
     ],
   },
   {
@@ -353,6 +372,7 @@ export const navigation: NavGroup[] = [
         component: NavigationMenuPage,
       },
       { title: "Pagination", path: "/components/pagination", component: PaginationPage },
+      { title: "Sidebar", path: "/components/sidebar", component: SidebarPage },
       { title: "Stepper", path: "/components/stepper", component: StepperPage },
       { title: "Tabs", path: "/components/tabs", component: TabsPage },
     ],
@@ -363,6 +383,7 @@ export const navigation: NavGroup[] = [
       { title: "Accordion", path: "/components/accordion", component: AccordionPage },
       { title: "Aspect ratio", path: "/components/aspect-ratio", component: AspectRatioPage },
       { title: "Collapsible", path: "/components/collapsible", component: CollapsiblePage },
+      { title: "Resizable", path: "/components/resizable", component: ResizablePage },
       { title: "Scroll area", path: "/components/scroll-area", component: ScrollAreaPage },
       { title: "Separator", path: "/components/separator", component: SeparatorPage },
     ],

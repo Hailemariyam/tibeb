@@ -8,18 +8,18 @@ export function BarChartPage() {
     <DocPage
       eyebrow="Charts"
       title="Bar chart"
-      description="Compare amounts across categories. Bars are thin, rounded at the data end and grow from one baseline."
+      description="Compares amounts across categories with thin bars that grow from one baseline and round at the data end."
     >
       <ImportSection code={`import { BarChart, type ChartConfig } from "@tibeb-ui/charts";`} />
       <Section
         title="Ranked bars"
-        description="Horizontal bars suit long names. Rank them, and print each value at the bar's end."
+        description="Horizontal bars suit long names. Rank them, and with valueLabels each value prints at the bar's end."
       >
         <Example name="bar-chart/branches" />
       </Section>
       <Section
         title="Grouped and stacked"
-        description="Grouped bars compare channels within a quarter; stacked bars show the total, separated by a surface gap."
+        description="Grouped bars compare channels within a quarter; stacked bars show the total, with a surface gap between segments and a total in the tooltip. The layout switch sits in the chart's actions."
       >
         <Example name="bar-chart/channels" />
       </Section>
@@ -52,8 +52,9 @@ export function BarChartPage() {
       </Section>
       <AccessibilityNotes
         items={[
-          "The chart is a figure named by its title; the plot is focusable and arrow keys move the tooltip through the data.",
-          "Table view lists every value in a real table. Identity never rests on color alone: the legend and tooltip name each series.",
+          "The chart is a figure named by its title. Tab reaches the plot, and Left and Right arrow keys move the tooltip from bar to bar; it lists every series in that category, with the total when stacked.",
+          "Table view switches the plot for a real table with a row per category and a column per series; the button reports its pressed state.",
+          "Identity never rests on color alone: the legend and tooltip name each series beside its key.",
         ]}
       />
     </DocPage>

@@ -8,18 +8,24 @@ export function TimePickerPage() {
     <DocPage
       eyebrow="Forms"
       title="Time picker"
-      description="Choose a time of day from a list at a regular step, or type one. The value is always “HH:mm” in 24-hour form, whatever clock the locale shows."
+      description="A field for a time of day: choose from times at a regular step, or type one such as “930” or “2:15 pm”. The value is always “HH:mm” in 24-hour form, whatever clock the locale shows."
     >
       <ImportSection code={`import { TimePicker } from "@tibeb-ui/forms";`} />
       <Section
         title="Business hours"
-        description="Limit the list with minTime and maxTime. Typing filters the list and accepts forms such as “930”, “9.30”, “14:30” or “2:15 pm”; a typed time between steps is offered as its own option."
+        description="minTime and maxTime limit the list, and step sets the gap between times. Typing filters the list and reads forms such as “930”, “9.30”, “14:30” or “2:15 pm”; a typed time between steps is offered as its own option."
       >
         <Example name="time-picker/appointment" />
       </Section>
       <Section
+        title="With a date"
+        description="Pair it with DatePicker for a moment in time. timeToMinutes and minutesToTime do the arithmetic, here a 30-minute pickup window."
+      >
+        <Example name="time-picker/date-time" />
+      </Section>
+      <Section
         title="24-hour clock"
-        description="Force a clock with hourCycle. With allowCustom={false} only listed times can be chosen. name submits the value with a native form."
+        description="hourCycle forces a clock whatever the locale. With allowCustom={false} only listed times can be chosen, and name submits the value with a native form."
       >
         <Example name="time-picker/shift" />
       </Section>
@@ -30,7 +36,7 @@ export function TimePickerPage() {
             {
               name: "value / defaultValue",
               type: "string | null",
-              description: '"HH:mm" in 24-hour form.',
+              description: '"HH:mm" in 24-hour form, or null for none.',
             },
             {
               name: "onValueChange",
@@ -72,9 +78,32 @@ export function TimePickerPage() {
               description: "Text of the typed-time option.",
             },
             {
-              name: "searchLabel",
+              name: "placeholder",
               type: "string",
-              description: "Accessible name of the search field.",
+              default: '"Pick a time"',
+              description: "Shown in the field when no time is chosen.",
+            },
+            {
+              name: "searchPlaceholder / searchLabel",
+              type: "string",
+              default: '"Type a time, like 9:30"  ·  "Search times"',
+              description: "Placeholder and accessible name of the search field.",
+            },
+            {
+              name: "emptyText",
+              type: "ReactNode",
+              default: '"No time matches. Type it like 9:30 or 14:30."',
+              description: "Shown when nothing matches what was typed.",
+            },
+            {
+              name: "name",
+              type: "string",
+              description: "Submits the HH:mm value with a native form.",
+            },
+            {
+              name: "size / invalid / disabled / open / onOpenChange",
+              type: "as in Combobox",
+              description: "The other Combobox props, except options and icon.",
             },
           ]}
         />
@@ -110,7 +139,8 @@ export function TimePickerPage() {
             <InlineCode>searchLabel</InlineCode> and say in the description which forms can be
             typed.
           </>,
-          "Times are listed in the locale's own words and digits, and searchable in either clock.",
+          "When the list opens, the chosen time is highlighted and scrolled to the middle, with the times around it in view.",
+          "Times are listed in the locale's own words and digits, and can be searched in either clock: “14:30”, “2:30” and “1430” all find 2:30 PM.",
         ]}
       />
     </DocPage>

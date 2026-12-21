@@ -129,6 +129,57 @@ describe("LineChart", () => {
     );
   });
 
+  it("keeps actions beside the title and shows the footer in both views", async () => {
+    const user = userEvent.setup();
+    render(
+      <LineChart
+        title="Monthly revenue"
+        data={months}
+        index="month"
+        config={config}
+        actions={<button type="button">Export</button>}
+        footer="Up 31% since July."
+        animate={false}
+      />,
+    );
+    const figure = screen.getByRole("figure", { name: "Monthly revenue" });
+    const actions = figure.querySelector("[data-slot=chart-actions]");
+    expect(actions?.parentElement).toHaveAttribute("data-slot", "chart-header");
+    expect(within(actions as HTMLElement).getByRole("button", { name: "Export" })).toBeVisible();
+    expect(figure.querySelector("[data-slot=chart-footer]")).toHaveTextContent(
+      "Up 31% since July.",
+    );
+
+    await user.click(screen.getByRole("button", { name: "Table view" }));
+    expect(screen.getByRole("button", { name: "Table view" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(figure.querySelector("[data-slot=chart-footer]")).toHaveTextContent(
+      "Up 31% since July.",
+    );
+  });
+
+  it("adds a total to the tooltip of a stacked chart", async () => {
+    const user = userEvent.setup();
+    render(
+      <AreaChart
+        title="Monthly revenue"
+        data={months}
+        index="month"
+        config={config}
+        stacked
+        valueFormatter={birr}
+        animate={false}
+      />,
+    );
+    await user.tab();
+    await user.tab();
+    await user.keyboard("{ArrowRight}");
+    const total = () => document.querySelector("[data-slot=chart-tooltip-total]");
+    await waitFor(() => expect(total()).toHaveTextContent(/^TotalETB\s346,600$/));
+  });
+
   it("names a single series in the title and draws no legend", () => {
     render(
       <AreaChart

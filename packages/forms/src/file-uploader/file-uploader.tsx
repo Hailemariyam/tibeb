@@ -284,18 +284,18 @@ export function FileUploader({
           addFiles(Array.from(event.dataTransfer.files));
         }}
         className={cn(
-          "flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-input bg-surface px-4 py-6 text-center text-surface-foreground",
+          "flex flex-col items-center justify-center gap-2 rounded-lg border border-dashed border-input bg-surface px-4 py-8 text-center text-surface-foreground",
           "transition-colors duration-150 motion-reduce:transition-none",
-          "data-dragging:border-primary data-dragging:bg-primary-soft",
-          "data-invalid:border-destructive",
+          "data-dragging:border-solid data-dragging:border-primary data-dragging:bg-primary-soft/60",
+          "data-invalid:border-destructive data-invalid:bg-destructive-soft/30",
           isDisabled && "cursor-not-allowed opacity-50",
         )}
       >
         <span
           aria-hidden="true"
-          className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground"
+          className="mb-1 flex size-10 items-center justify-center rounded-lg border bg-background text-muted-foreground shadow-xs"
         >
-          <Upload className="size-5" />
+          <Upload className="size-4" />
         </span>
         <p className="text-sm text-muted-foreground">
           {dragging
@@ -344,7 +344,7 @@ export function FileUploader({
         <div
           role="alert"
           data-slot="file-rejections"
-          className="rounded-md border border-destructive/40 bg-destructive-soft px-3 py-2 text-sm text-destructive-emphasis"
+          className="rounded-lg border border-destructive/40 bg-destructive-soft px-3 py-2 text-sm text-destructive-emphasis"
         >
           <ul className="grid gap-1">
             {rejections.map((rejection) => (
@@ -366,9 +366,14 @@ export function FileUploader({
               <li
                 key={key}
                 data-slot="file-item"
-                className="flex items-center gap-3 rounded-md border bg-surface p-3 text-surface-foreground"
+                className="flex items-center gap-3 rounded-lg border bg-surface p-2.5 pe-2 text-surface-foreground shadow-xs"
               >
-                <Icon aria-hidden="true" className="size-5 shrink-0 text-muted-foreground" />
+                <span
+                  aria-hidden="true"
+                  className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground"
+                >
+                  <Icon className="size-4" />
+                </span>
                 <div className="grid min-w-0 flex-1 gap-1">
                   <div className="flex items-baseline justify-between gap-3">
                     <span className="truncate text-sm font-medium">{file.name}</span>

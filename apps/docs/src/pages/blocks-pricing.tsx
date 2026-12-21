@@ -1,6 +1,12 @@
+import { BlockPreview } from "../components/block-preview.js";
 import { CodeBlock } from "../components/code-block.js";
-import { AccessibilityNotes, DocPage, ImportSection, Section } from "../components/doc-page.js";
-import { Example } from "../components/example.js";
+import {
+  AccessibilityNotes,
+  DocPage,
+  ImportSection,
+  Prose,
+  Section,
+} from "../components/doc-page.js";
 import { PropsTable } from "../components/props-table.js";
 
 const planCode = `const plans: PricingPlan[] = [
@@ -23,27 +29,32 @@ export function PricingBlocksPage() {
       title="Pricing"
       description="Plans side by side with a billing-period switch, and a full comparison table. Prices come from your data and are formatted for the currency and locale you give."
     >
+      <Prose>
+        <p>
+          Plans, prices and a feature-by-feature comparison, all from your own data. Switch a
+          preview to Phone, or drag the handle beside it, to watch the plans stack into one column
+          and the comparison table become a scroll area.
+        </p>
+      </Prose>
       <ImportSection
         code={`import { PlanComparison, PricingSection, type PricingPlan } from "@tibeb-ui/blocks";`}
       />
-      <Section
+      <BlockPreview
+        name="blocks/pricing"
         title="Plans"
         description="Four plans in dollars with a controlled billing period. Free, custom and highlighted plans, links and a callback action."
-      >
-        <Example name="blocks/pricing" className="block p-0 sm:p-0" />
-      </Section>
+      />
       <Section
         title="Plan data"
         description="Each plan has a price per billing period. Periods are yours to define: monthly and yearly by default, or quarterly, per seat, per term."
       >
         <CodeBlock code={planCode} label="A plan" />
       </Section>
-      <Section
+      <BlockPreview
+        name="blocks/plan-comparison"
         title="Comparison table"
         description="Every feature by plan. true and false show a check or a dash with spoken text; anything else is shown as written."
-      >
-        <Example name="blocks/plan-comparison" className="block p-0 sm:p-0" />
-      </Section>
+      />
       <Section title="Props">
         <PropsTable
           caption="PricingSection props"

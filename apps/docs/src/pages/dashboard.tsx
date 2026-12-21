@@ -68,7 +68,7 @@ export function DashboardOverviewPage() {
     <DocPage
       eyebrow="Dashboard"
       title="Dashboard engine"
-      description="A complete application shell from one configuration: navigation in any of six layouts, a header with search, notifications, theme and account menus, breadcrumbs, a drawer on small screens and customizable widgets. The same engine runs any number of applications; only the configuration changes."
+      description="A complete application shell (navigation in six layouts, header tools, breadcrumbs, a mobile drawer and customizable widgets) built from one configuration object."
     >
       <ImportSection
         code={`import { createDashboard, DashboardShell, DashboardPage, DashboardWidget } from "@tibeb-ui/dashboard";

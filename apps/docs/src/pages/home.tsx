@@ -1,13 +1,5 @@
 import { Badge, Button } from "@tibeb-ui/ui";
-import {
-  ArrowRight,
-  Blocks,
-  Contrast,
-  Languages,
-  LayoutTemplate,
-  Package,
-  Palette,
-} from "lucide-react";
+import { ArrowRight, Blocks, Bot, Contrast, Languages, Package, Palette } from "lucide-react";
 import { Showcase } from "../home/showcase.js";
 import { href } from "../router.js";
 
@@ -26,9 +18,9 @@ const reasons = [
   },
   {
     icon: Package,
-    title: "Install, don't copy",
+    title: "Install, or copy the source",
     detail:
-      "Eighteen versioned npm packages. Take only what you need and get fixes with a version bump.",
+      "Nineteen versioned npm packages that get fixes with a version bump, and every example also installs with npx shadcn add.",
   },
   {
     icon: Palette,
@@ -40,13 +32,13 @@ const reasons = [
     icon: Blocks,
     title: "Beyond primitives",
     detail:
-      "Data tables, charts, kanban, rich text, date pickers with the Ethiopian calendar, and more.",
+      "Data tables, charts, kanban, rich text and Ethiopian-calendar pickers, plus ready pages and a complete admin template.",
   },
   {
-    icon: LayoutTemplate,
-    title: "Pages and templates",
+    icon: Bot,
+    title: "Ready for AI",
     detail:
-      "Authentication, settings, analytics, CRUD and marketing pages, plus a complete admin template.",
+      "Chat components that stream Markdown safely, and llms.txt plus a Markdown copy of every page for your coding assistant.",
   },
 ];
 
@@ -61,8 +53,8 @@ export function HomePage() {
           size="lg"
           className="h-auto min-h-7 max-w-full gap-1.5 py-1 text-center font-medium whitespace-normal"
         >
-          <a href={href("/getting-started/theme-builder")}>
-            New: the Neutral theme and refreshed components
+          <a href={href("/ai/chat")}>
+            New: AI chat components, Sidebar and npx shadcn add
             <ArrowRight aria-hidden="true" className="rtl:rotate-180" />
           </a>
         </Badge>
@@ -82,7 +74,7 @@ export function HomePage() {
             <a href={href("/getting-started/installation")}>Get started</a>
           </Button>
           <Button asChild size="lg" variant="secondary">
-            <a href={href("/components/button")}>Browse components</a>
+            <a href={href("/components")}>Browse components</a>
           </Button>
         </div>
       </section>

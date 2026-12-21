@@ -368,7 +368,16 @@ export function CascadingSelect({
                         data-checked={isSelected || undefined}
                         onSelect={() => commit(entry.path)}
                       >
-                        <span className="min-w-0 flex-1 truncate">{text}</span>
+                        <span className="min-w-0 flex-1 truncate">
+                          {/* The parents are dimmed so the option itself stands out. */}
+                          <span className="text-muted-foreground">
+                            {entry.options
+                              .slice(0, -1)
+                              .map((option) => option.label + separator)
+                              .join("")}
+                          </span>
+                          {entry.options.at(-1)?.label}
+                        </span>
                         <Check
                           aria-hidden="true"
                           className={cn("text-primary", isSelected ? "opacity-100" : "opacity-0")}

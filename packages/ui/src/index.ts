@@ -104,12 +104,18 @@ export {
   FieldControl,
   FieldDescription,
   FieldError,
+  FieldGroup,
   FieldLabel,
+  FieldLegend,
+  FieldSet,
   useField,
   useFieldControlProps,
   type FieldControlOptions,
   type FieldControlProps,
+  type FieldGroupProps,
+  type FieldLegendProps,
   type FieldProps,
+  type FieldSetProps,
 } from "./field/field.js";
 export { IconButton, type IconButtonProps } from "./icon-button/icon-button.js";
 export {

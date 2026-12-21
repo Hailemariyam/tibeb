@@ -119,7 +119,8 @@ export function DashboardPage({
           <DashboardBreadcrumbs items={breadcrumbs} />
         ) : null}
         <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
-          <div className="grid min-w-0 gap-1">
+          {/* Grows first, so actions stay beside the title until the title needs the row. */}
+          <div className="grid min-w-0 flex-1 basis-64 gap-1">
             <Heading level={1} size="lg">
               {title}
             </Heading>

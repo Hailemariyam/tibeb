@@ -22,4 +22,21 @@ describe("EmptyState", () => {
       "border-dashed",
     );
   });
+
+  it("marks each part with a data-slot and merges className", () => {
+    render(
+      <EmptyState
+        icon={<svg />}
+        title="No invoices yet"
+        description="Create the first one."
+        actions={<button type="button">New invoice</button>}
+        className="min-h-64"
+      />,
+    );
+    const root = screen.getByRole("heading", { level: 2 }).closest("[data-slot=empty-state]");
+    expect(root).toHaveClass("min-h-64");
+    for (const part of ["icon", "title", "description", "actions"]) {
+      expect(root?.querySelector(`[data-slot=empty-state-${part}]`)).not.toBeNull();
+    }
+  });
 });

@@ -264,6 +264,9 @@ catalogs:
     date-fns:
       specifier: 4.4.0
       version: 4.4.0
+    embla-carousel-react:
+      specifier: 8.6.0
+      version: 8.6.0
     eslint:
       specifier: 10.17.0
       version: 10.17.0
@@ -300,6 +303,9 @@ catalogs:
     react-hook-form:
       specifier: 7.93.0
       version: 7.93.0
+    react-resizable-panels:
+      specifier: 4.27.1
+      version: 4.27.1
     recharts:
       specifier: 3.11.3
       version: 3.11.3
@@ -359,6 +365,9 @@ importers:
       '@fontsource-variable/noto-sans-ethiopic':
         specifier: 'catalog:'
         version: 5.3.1
+      '@tibeb-ui/ai':
+        specifier: workspace:*
+        version: link:../../packages/ai
       '@tibeb-ui/blocks':
         specifier: workspace:*
         version: link:../../packages/blocks
@@ -480,6 +489,85 @@ importers:
       vite:
         specifier: 'catalog:'
         version: 8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)
+
+  packages/ai:
+    dependencies:
+      '@tibeb-ui/core':
+        specifier: workspace:*
+        version: link:../core
+      '@tibeb-ui/data-display':
+        specifier: workspace:*
+        version: link:../data-display
+      '@tibeb-ui/hooks':
+        specifier: workspace:*
+        version: link:../hooks
+      '@tibeb-ui/sound':
+        specifier: workspace:*
+        version: link:../sound
+      '@tibeb-ui/ui':
+        specifier: workspace:*
+        version: link:../ui
+      '@tibeb-ui/utils':
+        specifier: workspace:*
+        version: link:../utils
+      class-variance-authority:
+        specifier: 'catalog:'
+        version: 0.7.1
+      lucide-react:
+        specifier: 'catalog:'
+        version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
+      radix-ui:
+        specifier: 'catalog:'
+        version: 1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+    devDependencies:
+      '@testing-library/dom':
+        specifier: 'catalog:'
+        version: 10.4.2
+      '@testing-library/jest-dom':
+        specifier: 'catalog:'
+        version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2(@types/node@26.6.12)(jsdom@31.2.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1)))
+      '@testing-library/react':
+        specifier: 'catalog:'
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@testing-library/user-event':
+        specifier: 'catalog:'
+        version: 14.6.15(@testing-library/dom@10.4.2)
+      '@tibeb-ui/eslint-config':
+        specifier: workspace:*
+        version: link:../../tooling/eslint
+      '@tibeb-ui/themes':
+        specifier: workspace:*
+        version: link:../themes
+      '@tibeb-ui/tsconfig':
+        specifier: workspace:*
+        version: link:../../tooling/typescript
+      '@tibeb-ui/vitest-config':
+        specifier: workspace:*
+        version: link:../../tooling/testing
+      '@types/react':
+        specifier: 'catalog:'
+        version: 19.3.3
+      '@types/react-dom':
+        specifier: 'catalog:'
+        version: 19.3.0(@types/react@19.3.3)
+      eslint:
+        specifier: 'catalog:'
+        version: 10.17.0(jiti@2.7.0)
+      jsdom:
+        specifier: 'catalog:'
+        version: 31.2.0
+      react:
+        specifier: 'catalog:'
+        version: 19.3.1
+      react-dom:
+        specifier: 'catalog:'
+        version: 19.3.1(react@19.3.1)
+      typescript:
+        specifier: 'catalog:'
+        version: 6.0.3
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@types/node@26.6.12)(jsdom@31.2.0)(vite@8.4.2(@types/node@26.6.12)(jiti@2.7.0)(yaml@2.9.1))
 
   packages/blocks:
     dependencies:
@@ -747,9 +835,15 @@ importers:
       class-variance-authority:
         specifier: 'catalog:'
         version: 0.7.1
+      embla-carousel-react:
+        specifier: 'catalog:'
+        version: 8.6.0(react@19.3.1)
       lucide-react:
         specifier: 'catalog:'
         version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
+      sugar-high:
+        specifier: 'catalog:'
+        version: 2.8.0
     devDependencies:
       '@testing-library/dom':
         specifier: 'catalog:'
@@ -1096,15 +1190,27 @@ importers:
 
   packages/layouts:
     dependencies:
+      '@tibeb-ui/hooks':
+        specifier: workspace:*
+        version: link:../hooks
       '@tibeb-ui/ui':
         specifier: workspace:*
         version: link:../ui
       '@tibeb-ui/utils':
         specifier: workspace:*
         version: link:../utils
+      class-variance-authority:
+        specifier: 'catalog:'
+        version: 0.7.1
       lucide-react:
         specifier: 'catalog:'
         version: 1.91.0(@types/react@19.3.3)(react@19.3.1)
+      radix-ui:
+        specifier: 'catalog:'
+        version: 1.8.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react-resizable-panels:
+        specifier: 'catalog:'
+        version: 4.27.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@testing-library/dom':
         specifier: 'catalog:'
@@ -3600,6 +3706,19 @@ packages:
   electron-to-chromium@1.5.506:
     resolution: {integrity: sha512-JhFskueBono6E/zOUXtRaCigBZ/jMcHXk5xhm3yIoQxTTSjmtff89uj8JbI7xUxRYuTJ5FhArUlfqF1MkD+wjw==}
 
+  embla-carousel-react@8.6.0:
+    resolution: {integrity: sha512-0/PjqU7geVmo6F734pmPqpyHqiM99olvyecY7zdweCw+6tKEXnrE90pBiBbMMU8s5tICemzpQ3hi5EpxzGW+JA==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.1 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+
+  embla-carousel-reactive-utils@8.6.0:
+    resolution: {integrity: sha512-fMVUDUEx0/uIEDM0Mz3dHznDhfX+znCCDCeIophYb1QGVM7YThSWX+wz11zlYwWFOr74b4QLGg0hrGPJeG2s4A==}
+    peerDependencies:
+      embla-carousel: 8.6.0
+
+  embla-carousel@8.6.0:
+    resolution: {integrity: sha512-SjWyZBHJPbqxHOzckOfo8lHisEaJWmwd23XppYFYVh10bU66/Pn5tkVkbkCMZVdbUE5eTCI2nD8OyIP4Z+uwkA==}
+
   enhanced-resolve@5.27.2:
     resolution: {integrity: sha512-Cpp3nuaI7ZdgEsvVP6zzk08uxrfGTSUnDwijv6PZfe8qHjcUYv5X9bJF71WTt5HwOeaeVandf9zACK4jcWroNw==}
     engines: {node: '>=10.13.0'}
@@ -4172,6 +4291,16 @@ packages:
     peerDependencies:
       '@types/react': '*'
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  react-resizable-panels@4.27.1:
+    resolution: {integrity: sha512-lH1EodqMELEJkzdsTCqxS+6M4XmIOGWRwNN0kHb5TeRSVzrp+hIYRYhDri6iGN769eoHIo7AQiSi0OF1qz8+3A==}
+    peerDependencies:
+      '@types/react': ^18.2.6 || ^19.0.0
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -6236,6 +6365,18 @@ snapshots:
 
   electron-to-chromium@1.5.506: {}
 
+  embla-carousel-react@8.6.0(react@19.3.1):
+    dependencies:
+      embla-carousel: 8.6.0
+      embla-carousel-reactive-utils: 8.6.0(embla-carousel@8.6.0)
+      react: 19.3.1
+
+  embla-carousel-reactive-utils@8.6.0(embla-carousel@8.6.0):
+    dependencies:
+      embla-carousel: 8.6.0
+
+  embla-carousel@8.6.0: {}
+
   enhanced-resolve@5.27.2:
     dependencies:
       graceful-fs: 4.2.12
@@ -6791,6 +6932,13 @@ snapshots:
       tslib: 2.9.1
       use-callback-ref: 1.3.3(@types/react@19.3.3)(react@19.3.1)
       use-sidecar: 1.1.3(@types/react@19.3.3)(react@19.3.1)
+    optionalDependencies:
+      '@types/react': 19.3.3
+
+  react-resizable-panels@4.27.1(@types/react@19.3.3)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
     optionalDependencies:
       '@types/react': 19.3.3
 

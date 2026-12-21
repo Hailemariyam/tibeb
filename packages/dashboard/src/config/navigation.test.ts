@@ -63,8 +63,8 @@ describe("paths", () => {
       "./a",
       "#/a",
       "?page=2",
-      "https://x.et",
-      "mailto:a@b.et",
+      "https://x.example",
+      "mailto:a@b.example",
       "tel:+251911000000",
     ]) {
       expect(isSafeHref(href), href).toBe(true);

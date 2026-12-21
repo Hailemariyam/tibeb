@@ -46,12 +46,13 @@ landing page, from the hero to pricing, team, portfolio and the closing call to 
 | `@tibeb-ui/editor`       | Rich text editor: self-hosted, themed TinyMCE that joins Field and forms                 | Available |
 | `@tibeb-ui/tables`       | Data tables: server mode, facets, export, CSV import, card grid view                     | Available |
 | `@tibeb-ui/charts`       | Line, area, bar, composed and donut charts with table views                              | Available |
-| `@tibeb-ui/data-display` | Tree view, virtualized list, image gallery, kanban, timeline, stat card                  | Available |
+| `@tibeb-ui/data-display` | Carousel, code block, tree view, virtualized list, image gallery, kanban, timeline       | Available |
 | `@tibeb-ui/sound`        | Synthesized interface sounds with a user mute preference (opt-in)                        | Available |
-| `@tibeb-ui/dashboard`    | App shells from configuration: layouts, navigation, header, widgets                      | Available |
-| `@tibeb-ui/layouts`      | Page frames outside the app shell: website, auth (split, centered), status               | Available |
+| `@tibeb-ui/dashboard`    | Composable sidebar, app shells from configuration: layouts, navigation, header, widgets  | Available |
+| `@tibeb-ui/layouts`      | Resizable panels; page frames: website, auth (split, centered), status                   | Available |
 | `@tibeb-ui/pages`        | Ready pages on typed callbacks: auth, error, website, CRUD, analytics, settings, profile | Available |
 | `@tibeb-ui/blocks`       | Website sections: hero, features, pricing, team, portfolio, FAQ, CTA                     | Available |
+| `@tibeb-ui/ai`           | Chat: conversation, messages, streaming Markdown, prompt input, reasoning, tool calls    | Available |
 | `templates/admin`        | Aksum Atelier admin template (`pnpm --filter @tibeb-ui/template-admin dev`)              | Available |
 | `apps/docs`              | Documentation and live component gallery                                                 | Available |
 
@@ -117,6 +118,22 @@ export function App() {
 ```
 
 The docs site covers Vite and Next.js setup, flash-free dark mode and CSS-only usage.
+
+### With the shadcn CLI
+
+Every example in the docs is also a [shadcn registry](https://ui.shadcn.com/docs/registry) item.
+The CLI copies the example into your project, installs the TIBEB packages it uses and adds their
+stylesheets to your CSS. Each theme preset is a shadcn theme too.
+
+```sh
+npx shadcn@latest add https://hailemariyam.github.io/tibeb/r/accordion-faq.json
+npx shadcn@latest add https://hailemariyam.github.io/tibeb/r/theme-luxury.json
+```
+
+Add `"registries": { "@tibeb": "https://hailemariyam.github.io/tibeb/r/{name}.json" }` to
+`components.json` to use short names such as `npx shadcn@latest add @tibeb/accordion-faq`.
+AI assistants can read the whole documentation as Markdown from
+[llms.txt](https://hailemariyam.github.io/tibeb/llms.txt).
 
 ## Repository layout
 

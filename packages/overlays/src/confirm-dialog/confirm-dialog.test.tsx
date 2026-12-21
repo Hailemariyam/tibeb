@@ -43,6 +43,25 @@ describe("ConfirmDialog", () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
+  it("shows a decorative icon tinted for the tone", async () => {
+    const user = userEvent.setup();
+    render(
+      <ConfirmDialog
+        trigger={<Button>Archive</Button>}
+        title="Archive project?"
+        tone="destructive"
+        icon={<svg data-testid="icon" />}
+        onConfirm={vi.fn()}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Archive" }));
+    const icon = screen.getByTestId("icon").parentElement!;
+    expect(icon).toHaveAttribute("data-slot", "confirm-dialog-icon");
+    expect(icon).toHaveAttribute("aria-hidden", "true");
+    expect(icon).toHaveClass("bg-destructive-soft");
+    expect(screen.getByRole("alertdialog", { name: "Archive project?" })).toContainElement(icon);
+  });
+
   it("confirms and closes for a synchronous action", async () => {
     const user = userEvent.setup();
     const onConfirm = vi.fn();

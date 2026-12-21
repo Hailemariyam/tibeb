@@ -1,6 +1,7 @@
 import { toast } from "@tibeb-ui/feedback";
 import { FormErrorSummary, FormField, MultiStepForm, useZodForm } from "@tibeb-ui/forms";
 import {
+  Button,
   Input,
   Select,
   SelectContent,
@@ -9,6 +10,7 @@ import {
   SelectValue,
   Switch,
 } from "@tibeb-ui/ui";
+import { CircleCheck } from "lucide-react";
 import { useState } from "react";
 import { useWatch, type Control } from "react-hook-form";
 import { z } from "zod";
@@ -77,20 +79,24 @@ export default function MultiStepOnboarding() {
 
   if (done) {
     return (
-      <div className="grid justify-items-center gap-3 text-center">
+      <div className="grid w-full max-w-2xl justify-items-center gap-3 rounded-xl border bg-surface p-8 text-center shadow-sm">
+        <span className="flex size-10 items-center justify-center rounded-full bg-success-soft text-success-emphasis">
+          <CircleCheck aria-hidden="true" className="size-5" />
+        </span>
         <p role="status" className="font-medium">
           {done} is ready to accept payments.
         </p>
-        <button
-          type="button"
-          className="text-sm text-primary-emphasis underline underline-offset-2"
+        <p className="text-sm text-muted-foreground">Payouts start after your first sale.</p>
+        <Button
+          variant="outline"
+          size="sm"
           onClick={() => {
             form.reset();
             setDone(null);
           }}
         >
           Start again
-        </button>
+        </Button>
       </div>
     );
   }
@@ -99,7 +105,7 @@ export default function MultiStepOnboarding() {
     <MultiStepForm
       form={form}
       aria-label="Merchant onboarding"
-      className="w-full max-w-xl"
+      className="w-full max-w-2xl rounded-xl border bg-surface p-5 shadow-sm sm:p-8"
       labels={{ submit: "Create merchant account" }}
       footer={<FormErrorSummary />}
       onSubmit={async (values) => {

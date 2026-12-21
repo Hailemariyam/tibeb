@@ -83,7 +83,7 @@ export function AvatarGroup({ className, ...props }: ComponentProps<"div">) {
 }
 
 /**
- * Up to two initials from a name: "Abebe Bikila" → "AB", "Tigist" → "T". Works with any script,
+ * Up to two initials from a name: "Abebe Kassa" → "AK", "Tigist" → "T". Works with any script,
  * including Ge'ez: "ሰላም ተስፋዬ" → "ሰተ".
  */
 export function getInitials(name: string): string {

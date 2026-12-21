@@ -33,6 +33,7 @@
   --tox-private-color-tint: var(--tb-primary);
   --tox-private-color-error: var(--tb-destructive);
   --tox-private-dialog-body-link-color: var(--tb-primary);
+  --tox-private-toolbar-button-bespoke-background-color: var(--tb-muted);
   --tox-private-toggled-background-color: color-mix(in oklab, var(--tb-primary) 22%, transparent);
   --tox-private-keyboard-focus-outline-color: var(--tb-ring);
   --tox-private-field-focus-box-shadow: 0 0 0 1px var(--tb-ring);
@@ -48,13 +49,27 @@
 
 [data-slot="rich-text-editor"] .tox.tox-tinymce {
   border: 1px solid var(--tb-input);
-  border-radius: calc(var(--tb-radius) * 0.75);
+  border-radius: var(--tb-radius);
   background-color: var(--tb-surface);
   box-shadow: var(--tb-shadow-xs);
+  transition:
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+/* Focus in the text area: the frame takes the ring color and a soft halo, like a focused Input. */
+[data-slot="rich-text-editor"] .tox.tox-tinymce.tox-edit-focus {
+  border-color: var(--tb-ring);
+  box-shadow:
+    var(--tb-shadow-xs),
+    0 0 0 3px color-mix(in oklab, var(--tb-ring) 20%, transparent);
 }
 
 [data-slot="rich-text-editor"][data-invalid] .tox.tox-tinymce {
   border-color: var(--tb-destructive);
+  box-shadow:
+    var(--tb-shadow-xs),
+    0 0 0 3px color-mix(in oklab, var(--tb-destructive) 20%, transparent);
 }
 
 [data-slot="rich-text-editor"][data-disabled] .tox.tox-tinymce {
@@ -62,22 +77,46 @@
   opacity: 0.5;
 }
 
+/*
+ * A hairline under the toolbar instead of TinyMCE's drop shadow. The header and the status bar
+ * have fixed colors in the dark skin, so they take the theme's here.
+ */
+[data-slot="rich-text-editor"] .tox:not(.tox-tinymce-inline) .tox-editor-header {
+  border-bottom: 1px solid var(--tb-border);
+  background-color: var(--tb-surface);
+  box-shadow: none;
+}
+
+[data-slot="rich-text-editor"] .tox .tox-statusbar {
+  border-top: 1px solid var(--tb-border);
+  background-color: var(--tb-surface);
+  color: var(--tb-muted-foreground);
+}
+
+[data-slot="rich-text-editor"] .tox .tox-statusbar a,
+[data-slot="rich-text-editor"] .tox .tox-statusbar__wordcount {
+  color: var(--tb-muted-foreground);
+}
+
 [data-slot="rich-text-editor"] .tox .tox-edit-area__iframe {
   background-color: var(--tb-surface);
 }
 
-/* The focus ring of the text area, in the theme's ring color. */
-[data-slot="rich-text-editor"] .tox .tox-edit-area::before {
-  border-color: var(--tb-ring);
-  border-radius: 0 0 calc(var(--tb-radius) * 0.75) calc(var(--tb-radius) * 0.75);
+/* TinyMCE's inner focus border is replaced by the frame's ring above. */
+[data-slot="rich-text-editor"] .tox.tox-edit-focus .tox-edit-area::before {
+  opacity: 0;
 }
 
-[data-slot="rich-text-editor"][data-invalid] .tox .tox-edit-area::before {
-  border-color: var(--tb-destructive);
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="rich-text-editor"] .tox.tox-tinymce {
+    transition: none;
+  }
 }
 
+/* Forced colors drop the halo, so the inner border shows focus there. */
 @media (forced-colors: active) {
-  [data-slot="rich-text-editor"] .tox .tox-edit-area::before {
+  [data-slot="rich-text-editor"] .tox.tox-edit-focus .tox-edit-area::before {
     border-color: Highlight;
+    opacity: 1;
   }
 }

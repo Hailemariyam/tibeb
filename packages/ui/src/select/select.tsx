@@ -43,6 +43,8 @@ export const selectTriggerVariants = cva(
   [
     ...controlSurface,
     "flex items-center justify-between gap-2 text-start whitespace-nowrap",
+    // The value fills the space, so an icon placed before it stays at the start.
+    "[&>[data-slot=select-value]]:flex-1",
     "data-placeholder:text-muted-foreground",
     "[&>span]:line-clamp-1 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   ],

@@ -14,9 +14,21 @@ export function RichTextEditorPage() {
     <DocPage
       eyebrow="Forms"
       title="Rich text editor"
-      description="Formatted text, lists, links and tables, edited in a self-hosted TinyMCE that follows the TIBEB theme in light and dark mode and joins Field and native forms."
+      description="A self-hosted TinyMCE editor for formatted text, lists, links and tables that follows the TIBEB theme in light and dark mode and joins Field and native forms."
     >
       <ImportSection code={`import { RichTextEditor } from "@tibeb-ui/editor";`} />
+      <Section
+        title="In a form"
+        description="Inside a Field the label names the editor and the description and error describe it. name submits the HTML with the form. maxLength shows a counter and marks the editor invalid past the limit without blocking typing, so pasted text is never cut silently; check the limit on submit."
+      >
+        <Example name="rich-text-editor/credit-memo" />
+      </Section>
+      <Section
+        title="Toolbars and read-only"
+        description="toolbar takes a layout (minimal, standard or full) or any TinyMCE toolbar string. readOnly shows the content with the toolbar disabled."
+      >
+        <Example name="rich-text-editor/toolbars" />
+      </Section>
       <Section title="License">
         <Prose>
           <p>
@@ -32,18 +44,6 @@ export function RichTextEditorPage() {
             time an editor renders, with a skeleton in the meantime.
           </p>
         </Prose>
-      </Section>
-      <Section
-        title="In a form"
-        description="Inside a Field the label names the editor and the description and error describe it. name submits the HTML with the form. maxLength shows a counter and marks the editor invalid past the limit without blocking typing, so pasted text is never cut silently; check the limit on submit."
-      >
-        <Example name="rich-text-editor/credit-memo" />
-      </Section>
-      <Section
-        title="Toolbars and read-only"
-        description="toolbar takes a layout (minimal, standard or full) or any TinyMCE toolbar string. readOnly shows the content with the toolbar disabled."
-      >
-        <Example name="rich-text-editor/toolbars" />
       </Section>
       <Section title="Props">
         <PropsTable

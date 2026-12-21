@@ -8,14 +8,20 @@ export function LineChartPage() {
     <DocPage
       eyebrow="Charts"
       title="Line chart"
-      description="Trends over time for one or several series. Name lines at their ends when the ends sit apart, and mark targets with a reference line."
+      description="Shows trends over time for one or more series, with end labels, dashed comparisons and reference lines for targets."
     >
       <ImportSection code={`import { LineChart, type ChartConfig } from "@tibeb-ui/charts";`} />
       <Section
         title="Revenue against a target"
-        description="Hover or focus the chart and use the arrow keys: the tooltip lists every series at that month. Switch to the table view for every value."
+        description="endLabels names each line at its last point when the ends sit apart, so no legend lookup is needed. A reference line marks the target, and its name and value are listed under the table view too."
       >
         <Example name="line-chart/revenue" />
+      </Section>
+      <Section
+        title="Against last year"
+        description="A dashed series in a muted color reads as the comparison, and its legend and tooltip keys are dashed too, so the two years differ by more than color. dots marks every point when there are only a few."
+      >
+        <Example name="line-chart/comparison" />
       </Section>
       <Section title="Props">
         <PropsTable
@@ -46,8 +52,9 @@ export function LineChartPage() {
       </Section>
       <AccessibilityNotes
         items={[
-          "The chart is a figure named by its title; the plot is focusable and arrow keys move the tooltip through the data.",
-          "Table view lists every value in a real table. Identity never rests on color alone: the legend and tooltip name each series.",
+          "The chart is a figure named by its title. Tab reaches the plot, and Left and Right arrow keys move the tooltip from point to point; it lists every series at that point.",
+          "Table view switches the plot for a real table with a row per point and a column per series, and lists reference lines underneath; the button reports its pressed state.",
+          "Identity never rests on color alone: end labels, the legend and the tooltip name each series, and comparison series are dashed.",
         ]}
       />
     </DocPage>

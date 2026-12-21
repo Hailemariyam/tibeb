@@ -17,7 +17,7 @@ import {
 import { useField } from "@tibeb-ui/ui";
 import { cn } from "@tibeb-ui/utils";
 import { Check, ChevronsUpDown } from "lucide-react";
-import { useState, type ReactNode, type Ref } from "react";
+import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { PickerTrigger, type PickerTriggerProps } from "../internal/picker-trigger.js";
 import { usePickerPopover } from "../internal/use-picker-popover.js";
 
@@ -90,6 +90,19 @@ export interface ComboboxProps extends ListPickerProps {
   name?: string;
 }
 
+/** The chosen option in a picker field: its icon, if any, then its label. */
+export function OptionValue({ option }: { option: ComboboxOption }) {
+  if (!option.icon) return option.label;
+  return (
+    <span className="flex min-w-0 items-center gap-2">
+      <span aria-hidden="true" className="flex shrink-0 items-center">
+        {option.icon}
+      </span>
+      <span className="truncate">{option.label}</span>
+    </span>
+  );
+}
+
 export function OptionContent({ option }: { option: ComboboxOption }) {
   return (
     <>
@@ -140,6 +153,22 @@ export function OptionList({
   footer?: ReactNode;
   inputRef?: Ref<HTMLInputElement>;
 }) {
+  const listRef = useRef<HTMLDivElement>(null);
+  // cmdk scrolls the highlighted option only just into view, which leaves the current choice
+  // on the bottom edge of a long list. Center it once on open so its neighbours show too. An
+  // option that was in view without scrolling stays where it is.
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const list = listRef.current;
+      const item = list?.querySelector('[cmdk-item][aria-selected="true"]');
+      if (!list || !item || list.scrollTop === 0) return;
+      const listBox = list.getBoundingClientRect();
+      const itemBox = item.getBoundingClientRect();
+      list.scrollTop += itemBox.top - listBox.top - (listBox.height - itemBox.height) / 2;
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
   return (
     <Command
       // cmdk names the search field with this label, rendered visually hidden.
@@ -149,7 +178,7 @@ export function OptionList({
       className="rounded-md bg-transparent"
     >
       <CommandInput ref={inputRef} placeholder={searchPlaceholder} onValueChange={onSearchChange} />
-      <CommandList aria-multiselectable={multiple || undefined} className="max-h-72">
+      <CommandList ref={listRef} aria-multiselectable={multiple || undefined} className="max-h-72">
         {loading ? (
           <CommandLoading>
             <div className="px-2 py-6 text-center text-sm text-muted-foreground">{loadingText}</div>
@@ -237,7 +266,7 @@ export function Combobox({
             onBlur={handleBlur}
             {...props}
           >
-            {current?.label}
+            {current ? <OptionValue option={current} /> : null}
           </PickerTrigger>
         </PopoverTrigger>
         <PopoverContent

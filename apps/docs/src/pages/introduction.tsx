@@ -61,19 +61,24 @@ const packages = [
   { name: "@tibeb-ui/charts", purpose: "Line, area, bar, composed and donut charts", phase: 3 },
   {
     name: "@tibeb-ui/data-display",
-    purpose: "Tree view, virtualized list, image gallery, kanban board, timeline and stat cards",
+    purpose: "Carousel, code block, tree view, virtualized list, gallery, kanban and timeline",
     phase: 3,
   },
   { name: "@tibeb-ui/sound", purpose: "Opt-in interface sounds with a mute preference", phase: 3 },
   {
     name: "@tibeb-ui/dashboard",
-    purpose: "App shells from configuration: six layouts, navigation, header tools and widgets",
+    purpose: "A composable sidebar, and app shells from configuration with header and widgets",
     phase: 5,
   },
   {
     name: "@tibeb-ui/layouts · pages · blocks",
     purpose:
       "Website, auth and status frames; authentication, error and landing pages; website sections",
+    phase: 6,
+  },
+  {
+    name: "@tibeb-ui/ai",
+    purpose: "Chat: conversation, streaming Markdown, prompt input, reasoning and tool calls",
     phase: 6,
   },
   { name: "templates/*", purpose: "E-commerce, SaaS, ERP, CRM, restaurant and more", phase: 7 },
@@ -189,7 +194,7 @@ export function IntroductionPage() {
                   </th>
                   <td className="px-4 py-3">{pkg.purpose}</td>
                   <td className="px-4 py-3 whitespace-nowrap">
-                    {pkg.phase <= 5 ? (
+                    {pkg.phase <= 6 ? (
                       <Badge tone="success">Available</Badge>
                     ) : (
                       <Badge>Phase {pkg.phase}</Badge>

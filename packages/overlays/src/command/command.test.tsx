@@ -40,6 +40,22 @@ function Items({ onSelect }: { onSelect: (value: string) => void }) {
 }
 
 describe("Command", () => {
+  it("draws separators without a role inside the listbox and hides them while searching", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <Command>
+        <Items onSelect={() => {}} />
+      </Command>,
+    );
+    expect(screen.queryByRole("separator")).not.toBeInTheDocument();
+    expect(container.querySelector("[data-slot=command-separator]")).toHaveAttribute(
+      "role",
+      "none",
+    );
+    await user.type(screen.getByRole("combobox"), "inv");
+    expect(container.querySelector("[data-slot=command-separator]")).toBeNull();
+  });
+
   it("names the search field and filters items as you type", async () => {
     const user = userEvent.setup();
     render(

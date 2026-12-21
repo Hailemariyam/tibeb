@@ -144,18 +144,18 @@ export function DetailPanel({
       data-slot="detail-panel"
       aria-labelledby={titleId}
       className={cn(
-        "@container/panel rounded-xl border bg-surface text-surface-foreground",
+        "@container/panel rounded-xl border bg-surface text-surface-foreground shadow-xs",
         className,
       )}
       {...props}
     >
-      <div className="flex min-h-12 items-center justify-between gap-3 border-b px-4 py-2.5">
+      <div className="flex min-h-9 items-center justify-between gap-3 px-4 pt-4">
         <Heading id={titleId} className="font-heading text-base font-semibold">
           {title}
         </Heading>
         {action}
       </div>
-      <div className="grid grid-cols-1 gap-4 p-4">
+      <div className="grid grid-cols-1 gap-4 p-4 pt-3">
         {fields && fields.length > 0 ? (
           <DetailFieldList fields={fields} columns={columns} labels={labels} />
         ) : null}

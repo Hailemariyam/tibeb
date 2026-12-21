@@ -261,16 +261,19 @@ Stage 2, done:
       and `llms-full.txt`, and Copy page / View as Markdown / Open in Claude or ChatGPT on
       every page; search also matches other libraries' names (sheet, sonner, alert dialog)
 
-Next stages:
+Stage 3, done:
 
-- [ ] Remaining components: Resizable and Carousel (each needs a new dependency), Sidebar,
-      Code Block
-- [ ] Refine the rest of the catalog in the same language: forms extras, data display, tables,
-      charts (chart config and tooltip parity), dashboard, pages, blocks
-- [ ] Blocks gallery with a resizable preview and copy command, Charts gallery, Colors page
-      with click-to-copy
-- [ ] A shadcn-compatible registry (`npx shadcn add`) alongside the npm packages
-- [ ] AI and chat components (message, prompt input, reasoning, tool call)
+- [x] Resizable (react-resizable-panels) and Carousel (Embla), a composable Sidebar that
+      collapses to icons or off-canvas and becomes a drawer on phones, and a Code Block with
+      tabs, line numbers and highlighted lines
+- [x] New package `@tibeb-ui/ai`: conversation log, messages, streaming-safe Markdown, prompt
+      input with attachments and stop/retry, reasoning, tool calls, sources, suggestions
+- [x] Galleries: Blocks with a resizable device preview, a Charts gallery, a Colors page that
+      copies any token as a variable, Tailwind class, hex or OKLCH
+- [x] A shadcn registry: every docs example installs with `npx shadcn add`, and every preset is
+      a shadcn theme (`r/registry.json`, `@tibeb` namespace)
+- [x] The rest of the catalog refined in the same language: forms extras and basic controls,
+      data display, tables, charts, feedback, overlays, navigation, dashboard, pages
 
 ## Deferred from earlier phases
 

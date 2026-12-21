@@ -10,12 +10,12 @@ import { Avatar, AvatarFallback, getInitials } from "@tibeb-ui/ui";
 import { Check } from "lucide-react";
 import { useState } from "react";
 
-const drivers = [
+const drivers: { name: string; area: string; lang?: string }[] = [
   { name: "Abebe Kebede", area: "Bole" },
   { name: "Hana Girma", area: "Piassa" },
   { name: "Yonas Alemu", area: "Megenagna" },
   { name: "Meron Tadesse", area: "Kality" },
-  { name: "ሰላም ተስፋዬ", area: "Sarbet" },
+  { name: "ሰላም ተስፋዬ", area: "Sarbet", lang: "am" },
 ];
 
 export default function CommandInline() {
@@ -39,7 +39,7 @@ export default function CommandInline() {
                   <AvatarFallback>{getInitials(driver.name)}</AvatarFallback>
                 </Avatar>
                 <span className="grid">
-                  <span>{driver.name}</span>
+                  <span lang={driver.lang}>{driver.name}</span>
                   <span className="text-xs text-muted-foreground">{driver.area}</span>
                 </span>
                 {assigned === driver.name ? (

@@ -8,7 +8,7 @@ export function MultiStepFormPage() {
     <DocPage
       eyebrow="Forms"
       title="Multi-step form"
-      description="Splits a long form into steps. Each step is validated before moving on, values persist across steps, and the last step submits everything."
+      description="A long form split into steps with a stepper, where each step is validated before moving on, values are kept across steps, and the last step submits everything."
     >
       <ImportSection code={`import { MultiStepForm, useZodForm } from "@tibeb-ui/forms";`} />
       <Section
@@ -17,7 +17,10 @@ export function MultiStepFormPage() {
       >
         <Example name="multi-step-form/onboarding" />
       </Section>
-      <Section title="Defining steps">
+      <Section
+        title="Defining steps"
+        description="Each step lists the fields that Continue validates; a review step lists none. labels.submit names the button on the last step."
+      >
         <CodeBlock
           label="Steps"
           code={`<MultiStepForm

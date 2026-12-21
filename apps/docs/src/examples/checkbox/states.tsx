@@ -1,23 +1,29 @@
-import { Checkbox, Label } from "@tibeb-ui/ui";
+import { Checkbox, Field, FieldDescription, FieldError, FieldLabel } from "@tibeb-ui/ui";
+import { useState } from "react";
 
 export default function CheckboxStates() {
+  const [accepted, setAccepted] = useState(false);
+
   return (
-    <div className="grid gap-4">
-      <div className="flex items-center gap-2.5">
-        <Checkbox id="terms" invalid aria-describedby="terms-error" />
-        <Label htmlFor="terms">I accept the merchant agreement</Label>
-      </div>
-      <p id="terms-error" className="-mt-2 ps-6.5 text-sm text-destructive">
-        Accept the agreement to continue.
-      </p>
-      <div className="flex items-center gap-2.5">
-        <Checkbox id="locked" defaultChecked disabled />
-        <Label htmlFor="locked">Two-factor authentication (required by your admin)</Label>
-      </div>
-      <div className="flex items-center gap-2.5">
-        <Checkbox id="large" size="md" defaultChecked />
-        <Label htmlFor="large">Larger size</Label>
-      </div>
+    <div className="grid w-full max-w-sm gap-6">
+      <Field
+        orientation="horizontal"
+        required
+        error={accepted ? undefined : "Accept the agreement to activate payouts."}
+      >
+        <Checkbox checked={accepted} onCheckedChange={(checked) => setAccepted(checked === true)} />
+        <FieldLabel>I accept the merchant agreement</FieldLabel>
+        <FieldError />
+      </Field>
+      <Field orientation="horizontal" disabled>
+        <Checkbox defaultChecked />
+        <FieldLabel>Two-step verification</FieldLabel>
+        <FieldDescription>Required by your administrator.</FieldDescription>
+      </Field>
+      <Field orientation="horizontal">
+        <Checkbox size="md" defaultChecked />
+        <FieldLabel className="text-base">Larger box, for touch screens</FieldLabel>
+      </Field>
     </div>
   );
 }

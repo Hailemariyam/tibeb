@@ -6,7 +6,7 @@ import { useId } from "react";
 
 export default function PopoverShare() {
   const titleId = useId();
-  const link = "https://pay.tibeb.et/i/INV-1042";
+  const link = "https://pay.tibeb.example/i/INV-1042";
 
   return (
     <Popover>
@@ -44,7 +44,7 @@ export default function PopoverShare() {
         <Field orientation="horizontal">
           <Switch defaultChecked />
           <FieldLabel>Send a reminder after 7 days</FieldLabel>
-          <FieldDescription>Reminders go to finance@abyssinia.et.</FieldDescription>
+          <FieldDescription>Reminders go to finance@abyssinia.example.</FieldDescription>
         </Field>
       </PopoverContent>
     </Popover>

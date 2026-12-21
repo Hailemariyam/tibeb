@@ -12,7 +12,7 @@ import { useZodForm } from "./use-zod-form.js";
 
 const schema = z.object({
   name: z.string().trim().min(1, "Enter the business name"),
-  email: z.email("Enter an email like name@company.et"),
+  email: z.email("Enter an email like name@company.example"),
   terms: z.boolean().refine((value) => value, "Accept the terms to continue"),
 });
 
@@ -90,7 +90,7 @@ describe("Form and FormField", () => {
     expect(name).toHaveAttribute("aria-invalid", "true");
     expect(name).toHaveAccessibleDescription("Enter the business name");
     expect(screen.getByRole("textbox", { name: "Work email" })).toHaveAccessibleDescription(
-      "Invoices are sent here. Enter an email like name@company.et",
+      "Invoices are sent here. Enter an email like name@company.example",
     );
     expect(screen.getByRole("checkbox")).toHaveAccessibleDescription(
       "Accept the terms to continue",
@@ -120,14 +120,17 @@ describe("Form and FormField", () => {
       screen.getByRole("textbox", { name: /Business name/ }),
       "  Abyssinia Logistics ",
     );
-    await user.type(screen.getByRole("textbox", { name: "Work email" }), "tigist@abyssinia.et");
+    await user.type(
+      screen.getByRole("textbox", { name: "Work email" }),
+      "tigist@abyssinia.example",
+    );
     await user.click(screen.getByRole("checkbox"));
     await user.click(screen.getByRole("button", { name: "Register" }));
 
     await waitFor(() => expect(onSubmit).toHaveBeenCalledOnce());
     expect(onSubmit.mock.calls[0]?.[0]).toEqual({
       name: "Abyssinia Logistics",
-      email: "tigist@abyssinia.et",
+      email: "tigist@abyssinia.example",
       terms: true,
     });
   });
@@ -138,7 +141,10 @@ describe("Form and FormField", () => {
     const onSubmit = vi.fn(() => new Promise((_, rej) => (reject = rej)));
     render(<SignupForm onSubmit={onSubmit} summary />);
     await user.type(screen.getByRole("textbox", { name: /Business name/ }), "Abyssinia Logistics");
-    await user.type(screen.getByRole("textbox", { name: "Work email" }), "tigist@abyssinia.et");
+    await user.type(
+      screen.getByRole("textbox", { name: "Work email" }),
+      "tigist@abyssinia.example",
+    );
     await user.click(screen.getByRole("checkbox"));
     await user.click(screen.getByRole("button", { name: "Register" }));
 
@@ -174,14 +180,14 @@ describe("FormErrorSummary", () => {
     await waitFor(() => expect(summary).toHaveFocus());
     expect(summary).toHaveAccessibleName("There is a problem");
 
-    const link = screen.getByRole("link", { name: "Enter an email like name@company.et" });
+    const link = screen.getByRole("link", { name: "Enter an email like name@company.example" });
     const email = screen.getByRole("textbox", { name: "Work email" });
     expect(link).toHaveAttribute("href", `#${email.id}`);
     await user.click(link);
     expect(email).toHaveFocus();
 
     // Fixing a field updates the list without moving focus.
-    await user.type(email, "tigist@abyssinia.et");
+    await user.type(email, "tigist@abyssinia.example");
     await waitFor(() =>
       expect(screen.queryByRole("link", { name: /Enter an email/ })).not.toBeInTheDocument(),
     );
@@ -227,7 +233,10 @@ describe("form sounds", () => {
 
     engine.play.mockClear();
     await user.type(screen.getByRole("textbox", { name: /Business name/ }), "Abyssinia Logistics");
-    await user.type(screen.getByRole("textbox", { name: "Work email" }), "tigist@abyssinia.et");
+    await user.type(
+      screen.getByRole("textbox", { name: "Work email" }),
+      "tigist@abyssinia.example",
+    );
     await user.click(screen.getByRole("checkbox"));
     engine.play.mockClear();
     await user.click(screen.getByRole("button", { name: "Register" }));

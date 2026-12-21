@@ -382,7 +382,8 @@ export function KanbanBoard<TItem extends KanbanItemBase>({
       </div>
       <DragOverlay>
         {activeItem ? (
-          <div className="rounded-lg border bg-surface p-3 text-sm shadow-lg ring-2 ring-ring motion-safe:rotate-1">
+          // Padded like a card's content, which sits between the drag handle and the Move button.
+          <div className="rounded-lg border bg-surface py-3 ps-8.5 pe-10.5 text-sm text-surface-foreground shadow-xl ring-2 ring-ring/40 motion-safe:rotate-1">
             {renderItem(activeItem)}
           </div>
         ) : null}
@@ -429,9 +430,9 @@ function KanbanColumnView<TItem extends KanbanItemBase>({
       aria-labelledby={headingId}
       data-slot="kanban-column"
       data-column={column.id}
-      className="flex w-72 shrink-0 snap-start flex-col gap-3 rounded-xl bg-muted/60 p-3"
+      className="flex w-72 shrink-0 snap-start flex-col gap-2 rounded-xl border bg-muted/50 p-2"
     >
-      <header className="flex items-center gap-2 px-1">
+      <header className="flex min-h-8 items-center gap-2 px-1.5">
         <h3 id={headingId} className="text-sm font-semibold text-foreground">
           {column.title}
         </h3>
@@ -461,8 +462,10 @@ function KanbanColumnView<TItem extends KanbanItemBase>({
           ref={setNodeRef}
           aria-label={listLabel(column.title, items.length, column.limit)}
           className={cn(
-            "grid min-h-24 content-start gap-2 rounded-lg p-0.5 transition-colors motion-reduce:transition-none",
-            isOver && "bg-primary-soft",
+            "grid min-h-24 flex-1 content-start gap-2 rounded-lg transition-colors motion-reduce:transition-none",
+            // The column a dragged card would land in.
+            isOver &&
+              "bg-primary-soft/60 outline-2 outline-offset-2 outline-primary/30 outline-dashed",
           )}
         >
           {items.map((item, index) => (
@@ -481,7 +484,7 @@ function KanbanColumnView<TItem extends KanbanItemBase>({
             </KanbanCard>
           ))}
           {items.length === 0 ? (
-            <li className="flex min-h-20 items-center justify-center rounded-lg border border-dashed text-xs text-muted-foreground">
+            <li className="flex min-h-20 items-center justify-center rounded-lg border border-dashed bg-surface/40 text-xs text-muted-foreground">
               {labels?.empty ?? "No cards"}
             </li>
           ) : null}
@@ -532,7 +535,8 @@ function KanbanCard<TItem extends KanbanItemBase>({
       data-dragging={isDragging || undefined}
       style={{ transform: CSS.Translate.toString(transform), transition }}
       className={cn(
-        "group flex items-start gap-1 rounded-lg border bg-surface p-3 text-sm text-surface-foreground shadow-xs",
+        "group/kanban-card flex items-start gap-1 rounded-lg border bg-surface p-3 text-sm text-surface-foreground shadow-xs",
+        "transition-[border-color,box-shadow] duration-150 hover:border-ring/40 motion-reduce:transition-none",
         isDragging && "border-dashed opacity-50 shadow-none",
       )}
     >
@@ -542,7 +546,7 @@ function KanbanCard<TItem extends KanbanItemBase>({
         {...attributes}
         {...listeners}
         aria-label={labels?.dragHandle?.(label) ?? `Drag ${label}`}
-        className="-ms-1.5 -mt-0.5 flex size-7 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring active:cursor-grabbing"
+        className="-ms-1.5 -mt-1 flex h-7 w-6 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-muted-foreground/70 outline-none hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-ring active:cursor-grabbing"
       >
         <GripVertical aria-hidden="true" className="size-4" />
       </button>
@@ -554,7 +558,11 @@ function KanbanCard<TItem extends KanbanItemBase>({
             variant="ghost"
             label={labels?.moveMenu?.(label) ?? `Move ${label}`}
             data-slot="kanban-move-menu"
-            className="-me-1.5 -mt-1 shrink-0 text-muted-foreground"
+            // Quiet until the card is hovered or focused; always shown on touch screens.
+            className={cn(
+              "-me-1.5 -mt-1 shrink-0 text-muted-foreground transition-opacity motion-reduce:transition-none",
+              "opacity-0 group-hover/kanban-card:opacity-100 group-focus-within/kanban-card:opacity-100 aria-expanded:opacity-100 pointer-coarse:opacity-100",
+            )}
           >
             <ArrowRightLeft />
           </IconButton>

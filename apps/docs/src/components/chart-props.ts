@@ -27,7 +27,18 @@ export const chartFrameRows: PropDoc[] = [
     default: '"chart"',
     description: "Start in the table view.",
   },
-  { name: "actions", type: "ReactNode", description: "Header content such as an export button." },
+  {
+    name: "actions",
+    type: "ReactNode",
+    description:
+      "Header content beside the Table view button, such as a period or layout switch. A long title wraps beside it.",
+  },
+  {
+    name: "footer",
+    type: "ReactNode",
+    description:
+      "A line or two under the chart in both views: the takeaway, or the source and period of the data.",
+  },
   {
     name: "labels / locale",
     type: "ChartLabels · string",
@@ -57,8 +68,9 @@ export const cartesianRows: PropDoc[] = [
   },
   {
     name: "referenceLines",
-    type: "{ value, label }[]",
-    description: "Dashed lines for targets and limits; listed under the table view too.",
+    type: '{ value, label, labelPosition?: "start" | "end" }[]',
+    description:
+      "Dashed lines for targets and limits, labelled at the end the data leaves clear; listed under the table view too.",
   },
   {
     name: "valueDomain",

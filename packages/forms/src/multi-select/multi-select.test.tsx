@@ -86,6 +86,23 @@ describe("MultiSelect", () => {
     expect(screen.getByText("You can choose up to 2.")).toBeInTheDocument();
   });
 
+  it("counts the choices in the footer, with a translatable label", async () => {
+    const user = userEvent.setup();
+    render(
+      <MultiSelect
+        aria-label="Delivery regions"
+        options={regions}
+        defaultValue={["amhara"]}
+        maxSelected={3}
+        labels={{ selected: (count, max) => `${count}/${max} ተመርጧል` }}
+      />,
+    );
+    await user.click(screen.getByRole("combobox", { name: "Delivery regions" }));
+    expect(screen.getByText("1/3 ተመርጧል")).toBeInTheDocument();
+    await user.click(screen.getByRole("option", { name: "Sidama" }));
+    expect(screen.getByText("2/3 ተመርጧል")).toHaveAttribute("aria-live", "polite");
+  });
+
   it("clears everything and keeps focus in the list", async () => {
     const user = userEvent.setup();
     function Controlled() {

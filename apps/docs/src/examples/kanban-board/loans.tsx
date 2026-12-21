@@ -1,15 +1,22 @@
 import { KanbanBoard, type KanbanColumn } from "@tibeb-ui/data-display";
-import { Badge } from "@tibeb-ui/ui";
+import { Avatar, AvatarFallback, Badge, Button } from "@tibeb-ui/ui";
 import { formatCurrency } from "@tibeb-ui/utils";
+import { Clock, Plus } from "lucide-react";
 import { useState } from "react";
+
+type Product = "SME" | "Agriculture" | "Housing" | "Personal";
 
 interface LoanApplication {
   id: string;
   columnId: string;
   reference: string;
   applicant: string;
-  product: "SME" | "Agriculture" | "Housing" | "Personal";
+  product: Product;
   amount: number;
+  /** Initials of the loan officer handling it. */
+  officer: string;
+  /** Days in the current stage. */
+  days: number;
 }
 
 const stages: KanbanColumn[] = [
@@ -19,80 +26,23 @@ const stages: KanbanColumn[] = [
   { id: "approved", title: "Approved" },
 ];
 
-const initialApplications: LoanApplication[] = [
-  {
-    id: "a1",
-    columnId: "submitted",
-    reference: "LA-2047",
-    applicant: "Abebe Kebede",
-    product: "SME",
-    amount: 850_000,
-  },
-  {
-    id: "a2",
-    columnId: "submitted",
-    reference: "LA-2048",
-    applicant: "Tigist Haile",
-    product: "Housing",
-    amount: 2_400_000,
-  },
-  {
-    id: "a3",
-    columnId: "submitted",
-    reference: "LA-2049",
-    applicant: "Kebede Farmers Union",
-    product: "Agriculture",
-    amount: 1_200_000,
-  },
-  {
-    id: "a4",
-    columnId: "documents",
-    reference: "LA-2041",
-    applicant: "Meron Tesfaye",
-    product: "Personal",
-    amount: 120_000,
-  },
-  {
-    id: "a5",
-    columnId: "documents",
-    reference: "LA-2043",
-    applicant: "Sidama Highland Coffee",
-    product: "SME",
-    amount: 3_150_000,
-  },
-  {
-    id: "a6",
-    columnId: "review",
-    reference: "LA-2038",
-    applicant: "Hana Girma",
-    product: "Housing",
-    amount: 1_875_000,
-  },
-  {
-    id: "a7",
-    columnId: "review",
-    reference: "LA-2039",
-    applicant: "Dawit Alemu",
-    product: "Personal",
-    amount: 95_000,
-  },
-  {
-    id: "a8",
-    columnId: "review",
-    reference: "LA-2040",
-    applicant: "Adama Agro Supplies",
-    product: "Agriculture",
-    amount: 640_000,
-  },
-  {
-    id: "a9",
-    columnId: "approved",
-    reference: "LA-2036",
-    applicant: "Liya Mulugeta",
-    product: "SME",
-    amount: 500_000,
-  },
+const rows: Array<[string, string, string, Product, number, string, number]> = [
+  ["submitted", "LA-2047", "Abebe Kebede", "SME", 850_000, "HG", 1],
+  ["submitted", "LA-2048", "Tigist Haile", "Housing", 2_400_000, "DA", 2],
+  ["submitted", "LA-2049", "Kebede Farmers Union", "Agriculture", 1_200_000, "MT", 4],
+  ["documents", "LA-2041", "Meron Tesfaye", "Personal", 120_000, "HG", 3],
+  ["documents", "LA-2043", "Sidama Highland Coffee", "SME", 3_150_000, "YB", 6],
+  ["review", "LA-2038", "Hana Girma", "Housing", 1_875_000, "DA", 2],
+  ["review", "LA-2039", "Dawit Alemu", "Personal", 95_000, "MT", 5],
+  ["review", "LA-2040", "Adama Agro Supplies", "Agriculture", 640_000, "YB", 8],
+  ["approved", "LA-2036", "Liya Mulugeta", "SME", 500_000, "HG", 1],
 ];
+const initialApplications: LoanApplication[] = rows.map(
+  ([columnId, reference, applicant, product, amount, officer, days], index) => ({
+    id: `a${index + 1}`,
+    ...{ columnId, reference, applicant, product, amount, officer, days },
+  }),
+);
 
 const productTone = {
   SME: "primary",
@@ -100,9 +50,27 @@ const productTone = {
   Housing: "info",
   Personal: "neutral",
 } as const;
+const birr = (value: number) =>
+  formatCurrency(value, "ETB", { locale: "en-US", maximumFractionDigits: 0 });
 
 export default function KanbanBoardLoans() {
   const [applications, setApplications] = useState(initialApplications);
+
+  // New cards land at the bottom of the column, as a draft for the officer to fill in.
+  const add = (columnId: string) =>
+    setApplications((current) => [
+      ...current,
+      {
+        id: `a${current.length + 1}`,
+        columnId,
+        reference: `LA-${2050 + current.length}`,
+        applicant: "New applicant",
+        product: "Personal",
+        amount: 0,
+        officer: "HG",
+        days: 0,
+      },
+    ]);
 
   return (
     <KanbanBoard
@@ -114,18 +82,40 @@ export default function KanbanBoardLoans() {
       getItemLabel={(loan) => loan.reference}
       locale="en-US"
       renderItem={(loan) => (
-        <div className="grid gap-1.5">
+        <div className="grid gap-2">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-medium">{loan.reference}</p>
+            <p className="text-xs text-muted-foreground tabular-nums">{loan.reference}</p>
             <Badge tone={productTone[loan.product]} appearance="soft" size="sm">
               {loan.product}
             </Badge>
           </div>
-          <p className="truncate text-muted-foreground">{loan.applicant}</p>
-          <p className="font-medium tabular-nums">
-            {formatCurrency(loan.amount, "ETB", { locale: "en-US", maximumFractionDigits: 0 })}
-          </p>
+          <div className="grid gap-0.5">
+            <p className="truncate font-medium">{loan.applicant}</p>
+            <p className="text-muted-foreground tabular-nums">{birr(loan.amount)}</p>
+          </div>
+          <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <Clock aria-hidden="true" className="size-3.5" />
+              {loan.days === 0
+                ? "New today"
+                : `${loan.days} ${loan.days === 1 ? "day" : "days"} in stage`}
+            </span>
+            <Avatar size="xs" role="img" aria-label={`Loan officer ${loan.officer}`}>
+              <AvatarFallback>{loan.officer}</AvatarFallback>
+            </Avatar>
+          </div>
         </div>
+      )}
+      renderColumnFooter={(column) => (
+        <Button
+          variant="ghost"
+          size="sm"
+          startIcon={<Plus />}
+          className="justify-start text-muted-foreground"
+          onClick={() => add(column.id)}
+        >
+          Add application
+        </Button>
       )}
     />
   );

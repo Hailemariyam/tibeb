@@ -4,7 +4,8 @@ import { writeFileSync } from "node:fs";
 import { createTheme } from "../dist/create-theme.js";
 import { themeToCss } from "../dist/css.js";
 
-const header = `/* @tibeb-ui/themes — default theme (Modern SaaS). Generated at build time; do not edit. */\n\n`;
+const theme = createTheme();
+const header = `/* @tibeb-ui/themes — default theme (${theme.name}). Generated at build time; do not edit. */\n\n`;
 const target = new URL("../dist/tokens.css", import.meta.url);
-writeFileSync(target, header + themeToCss(createTheme()) + "\n");
+writeFileSync(target, header + themeToCss(theme) + "\n");
 console.log("Wrote dist/tokens.css");

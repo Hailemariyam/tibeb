@@ -4,7 +4,7 @@ import { useControllableState, useKeyboardShortcut } from "@tibeb-ui/hooks";
 import { useSound, type SoundName } from "@tibeb-ui/sound";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@tibeb-ui/ui";
 import { cn } from "@tibeb-ui/utils";
-import { Command as CommandPrimitive } from "cmdk";
+import { Command as CommandPrimitive, useCommandState } from "cmdk";
 import { Search } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
 import { useReturnFocus } from "../internal/use-return-focus.js";
@@ -100,13 +100,23 @@ export function CommandGroup({
   );
 }
 
+/**
+ * A line between groups, hidden while a search is typed unless `alwaysRender` is set. It is
+ * drawn without a separator role: a listbox may only contain options and groups.
+ */
 export function CommandSeparator({
   className,
+  alwaysRender = false,
+  asChild: _asChild,
   ...props
 }: ComponentProps<typeof CommandPrimitive.Separator>) {
+  const searching = useCommandState((state: { search: string }) => state.search !== "");
+  if (searching && !alwaysRender) return null;
   return (
-    <CommandPrimitive.Separator
+    <div
       data-slot="command-separator"
+      cmdk-separator=""
+      role="none"
       className={cn("-mx-1 my-1 h-px bg-border", className)}
       {...props}
     />
@@ -125,7 +135,7 @@ export function CommandItem({ className, onSelect, sound = "select", ...props }:
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "relative flex cursor-default items-center gap-2 rounded-sm px-2 py-1.5 text-sm outline-none select-none",
+        "relative flex cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden select-none",
         // cmdk writes data-selected and data-disabled as "true"/"false" on every item, so match
         // the value: the presence-based variants used by Radix menus would match "false" too.
         "data-[selected=true]:bg-muted data-[selected=true]:text-foreground",
@@ -147,7 +157,10 @@ export function CommandShortcut({ className, ...props }: ComponentProps<"span">)
   return (
     <span
       data-slot="command-shortcut"
-      className={cn("ms-auto text-xs tracking-widest text-muted-foreground", className)}
+      className={cn(
+        "ms-auto text-xs tracking-widest text-muted-foreground [unicode-bidi:plaintext]",
+        className,
+      )}
       {...props}
     />
   );

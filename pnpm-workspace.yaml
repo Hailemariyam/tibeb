@@ -34,6 +34,7 @@ catalog:
   clsx: ^2.1.1
   cmdk: 1.1.1
   date-fns: 4.4.0
+  embla-carousel-react: 8.6.0
   eslint: 10.17.0
   eslint-plugin-jsx-a11y-x: 0.2.1
   eslint-plugin-react-hooks: 7.1.1
@@ -46,6 +47,7 @@ catalog:
   react-day-picker: 10.0.2
   react-dom: 19.3.1
   react-hook-form: 7.93.0
+  react-resizable-panels: 4.27.1
   recharts: 3.11.3
   sugar-high: 2.8.0
   tailwind-merge: ^3.7.3

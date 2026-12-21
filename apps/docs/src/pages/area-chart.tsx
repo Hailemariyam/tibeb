@@ -8,18 +8,18 @@ export function AreaChartPage() {
     <DocPage
       eyebrow="Charts"
       title="Area chart"
-      description="One trend with a light wash under the line, or stacked series whose top edge is the total."
+      description="A trend with a light wash under its line, or stacked series whose top edge is the total."
     >
       <ImportSection code={`import { AreaChart, type ChartConfig } from "@tibeb-ui/charts";`} />
       <Section
         title="Single series"
-        description="The title names the series, so there is no legend. valueDomain lets the axis start above zero."
+        description="The title names the one series, so there is no legend, and the footer carries the takeaway. valueDomain lets the axis start above zero when the change is the story."
       >
         <Example name="area-chart/customers" />
       </Section>
       <Section
         title="Stacked"
-        description="Parts of a total over time. The top edge is the whole portfolio."
+        description="Parts of a total over time: the top edge is the whole portfolio, and the tooltip lists each part with their sum."
       >
         <Example name="area-chart/portfolio" />
       </Section>
@@ -46,8 +46,9 @@ export function AreaChartPage() {
       </Section>
       <AccessibilityNotes
         items={[
-          "The chart is a figure named by its title; the plot is focusable and arrow keys move the tooltip through the data.",
-          "Table view lists every value in a real table. Identity never rests on color alone: the legend and tooltip name each series.",
+          "The chart is a figure named by its title. Tab reaches the plot, and Left and Right arrow keys move the tooltip from point to point; it lists every series at that point, with the total in a stacked chart.",
+          "Table view switches the plot for a real table with a row per point and a column per series; the button reports its pressed state.",
+          "Identity never rests on color alone: the legend and tooltip name each series beside its key.",
         ]}
       />
     </DocPage>

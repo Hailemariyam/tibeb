@@ -9,7 +9,16 @@ import {
   IconButton,
 } from "@tibeb-ui/ui";
 import { formatCurrency, formatDate } from "@tibeb-ui/utils";
-import { CheckCheck, MoreHorizontal, Plus, Send } from "lucide-react";
+import {
+  CheckCheck,
+  CircleAlert,
+  CircleCheck,
+  CircleDashed,
+  Clock,
+  MoreHorizontal,
+  Plus,
+  Send,
+} from "lucide-react";
 import { useState } from "react";
 
 type Status = "paid" | "pending" | "overdue" | "draft";
@@ -52,10 +61,10 @@ const initialInvoices: Invoice[] = Array.from({ length: 42 }, (_, index) => {
 });
 
 const statusOptions = [
-  { label: "Paid", value: "paid" },
-  { label: "Pending", value: "pending" },
-  { label: "Overdue", value: "overdue" },
-  { label: "Draft", value: "draft" },
+  { label: "Paid", value: "paid", icon: <CircleCheck aria-hidden="true" /> },
+  { label: "Pending", value: "pending", icon: <Clock aria-hidden="true" /> },
+  { label: "Overdue", value: "overdue", icon: <CircleAlert aria-hidden="true" /> },
+  { label: "Draft", value: "draft", icon: <CircleDashed aria-hidden="true" /> },
 ];
 const statusTone = {
   paid: "success",
@@ -92,11 +101,15 @@ function invoiceColumns(onMarkPaid: (ids: string[]) => void) {
     column.accessor("status", {
       header: "Status",
       enableGlobalFilter: false,
-      cell: (info) => (
-        <Badge tone={statusTone[info.getValue()]} appearance="soft">
-          {statusOptions.find((option) => option.value === info.getValue())?.label}
-        </Badge>
-      ),
+      cell: (info) => {
+        const option = statusOptions.find((choice) => choice.value === info.getValue());
+        return (
+          <Badge tone={statusTone[info.getValue()]} appearance="soft">
+            {option?.icon}
+            {option?.label}
+          </Badge>
+        );
+      },
     }),
     column.accessor("amount", {
       header: "Amount",

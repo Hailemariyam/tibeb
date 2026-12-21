@@ -1,20 +1,25 @@
-import { Label, Switch } from "@tibeb-ui/ui";
+import { Field, FieldError, FieldLabel, Switch } from "@tibeb-ui/ui";
 
 export default function SwitchSizes() {
   return (
-    <div className="flex flex-wrap items-center gap-8">
-      <div className="flex items-center gap-2">
-        <Switch id="switch-sm" size="sm" defaultChecked />
-        <Label htmlFor="switch-sm">Small</Label>
-      </div>
-      <div className="flex items-center gap-2">
-        <Switch id="switch-md" defaultChecked />
-        <Label htmlFor="switch-md">Medium</Label>
-      </div>
-      <div className="flex items-center gap-2">
-        <Switch id="switch-disabled" disabled />
-        <Label htmlFor="switch-disabled">Disabled</Label>
-      </div>
+    <div className="grid w-full max-w-sm gap-5">
+      <Field orientation="horizontal">
+        <Switch size="sm" defaultChecked />
+        <FieldLabel className="font-normal">Small, for dense tables and toolbars</FieldLabel>
+      </Field>
+      <Field orientation="horizontal">
+        <Switch defaultChecked />
+        <FieldLabel className="font-normal">Medium, the default</FieldLabel>
+      </Field>
+      <Field orientation="horizontal" disabled>
+        <Switch />
+        <FieldLabel className="font-normal">Disabled, with the label dimmed</FieldLabel>
+      </Field>
+      <Field orientation="horizontal" error="Turn on SMS alerts to receive one-time codes.">
+        <Switch />
+        <FieldLabel className="font-normal">Invalid, outlined in the error color</FieldLabel>
+        <FieldError />
+      </Field>
     </div>
   );
 }

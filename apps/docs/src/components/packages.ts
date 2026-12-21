@@ -18,6 +18,7 @@ export const STYLE_DEPENDENCIES: Record<string, string[]> = {
   blocks: ["ui"],
   layouts: ["ui"],
   pages: ["ui", "navigation", "overlays", "feedback", "forms", "tables", "data-display"],
+  ai: ["ui", "data-display"],
 };
 const STYLE_ORDER = Object.keys(STYLE_DEPENDENCIES);
 

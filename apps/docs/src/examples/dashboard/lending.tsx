@@ -155,7 +155,7 @@ export default function LendingDashboard() {
       currentPath={path}
       onNavigate={setPath}
       access={access}
-      user={{ name: "Hana Tesfaye", email: "hana.tesfaye@kaleb.et", role: "Branch manager" }}
+      user={{ name: "Hana Tesfaye", email: "hana.tesfaye@kaleb.example", role: "Branch manager" }}
       userMenuItems={[{ label: "Profile", icon: <UserRound />, href: "/settings/profile" }]}
       onSignOut={() => setPath("/")}
       notifications={notifications}

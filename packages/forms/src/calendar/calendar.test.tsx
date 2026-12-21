@@ -66,6 +66,31 @@ describe("Calendar", () => {
     expect(middle).toHaveClass("text-primary-emphasis");
   });
 
+  it("rounds the range band where it wraps at the edge of a week", () => {
+    render(
+      <Calendar
+        mode="range"
+        today={today}
+        defaultMonth={today}
+        // Thursday the 12th to Tuesday the 17th wraps from Saturday to Sunday.
+        selected={{ from: new Date(2026, 2, 12), to: new Date(2026, 2, 17) }}
+      />,
+    );
+    const saturday = screen.getByRole("button", { name: /March 14, 2026, selected/ });
+    const sunday = screen.getByRole("button", { name: /March 15, 2026, selected/ });
+    expect(saturday.closest("td")).toHaveClass("bg-primary-soft", "last:rounded-e-md");
+    expect(sunday.closest("td")).toHaveClass("bg-primary-soft", "first:rounded-s-md");
+  });
+
+  it("shows outside days for one month but not beside another month", () => {
+    const { unmount } = render(<Calendar mode="single" today={today} defaultMonth={today} />);
+    // March 2026 starts on a Sunday and ends on a Tuesday, so April days fill the last week.
+    expect(screen.getByRole("button", { name: "Wednesday, April 1, 2026" })).toBeInTheDocument();
+    unmount();
+    render(<Calendar mode="range" today={today} defaultMonth={today} numberOfMonths={2} />);
+    expect(screen.getAllByRole("button", { name: "Wednesday, April 1, 2026" })).toHaveLength(1);
+  });
+
   it("disables days and plays the select sound only for enabled ones", async () => {
     const user = userEvent.setup();
     const engine = { play: vi.fn(), setVolume: vi.fn(), setSounds: vi.fn(), supported: true };

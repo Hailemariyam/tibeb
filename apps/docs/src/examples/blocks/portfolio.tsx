@@ -6,7 +6,6 @@ export default function PortfolioExample() {
   return (
     <LinkProvider linkComponent={PreviewLink}>
       <PortfolioSection
-        className="rounded-lg border"
         eyebrow="Selected work"
         title="Projects we're proud of"
         items={[
@@ -42,8 +41,8 @@ export default function PortfolioExample() {
           {
             id: "bank",
             title: "Onboarding for a digital bank",
-            href: "/work/abay-onboarding",
-            client: "Abay Bank",
+            href: "/work/abol-onboarding",
+            client: "Abol Bank",
             category: "Mobile app",
             summary: "Open an account in eight minutes, without a branch visit.",
             results: ["8 min to open"],

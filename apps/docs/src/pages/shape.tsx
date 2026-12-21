@@ -35,7 +35,9 @@ export function ShapePage() {
         <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
           {radii.map(({ utility, factor }) => (
             <li key={utility} className="space-y-2">
-              <div className={`${utility} h-20 border-2 border-primary bg-primary-soft`} />
+              <div
+                className={`${utility} h-20 border border-primary/40 bg-primary-soft shadow-xs`}
+              />
               <p className="text-sm">
                 <InlineCode>{utility}</InlineCode>{" "}
                 <span className="text-muted-foreground">{factor}</span>

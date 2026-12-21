@@ -8,7 +8,7 @@ export function DialogPage() {
     <DocPage
       eyebrow="Overlays"
       title="Dialog"
-      description="A modal window for focused tasks and confirmations. It traps focus, closes with Escape, and returns focus when it closes."
+      description="A modal window over the page for a short, focused task such as editing a record. It keeps focus inside, closes with Escape, and returns focus to the button that opened it."
     >
       <ImportSection
         code={`import {
@@ -22,14 +22,23 @@ export function DialogPage() {
   DialogTrigger,
 } from "@tibeb-ui/ui";`}
       />
-      <Section title="Confirmation">
+      <Section
+        title="Edit form"
+        description="Wrap the content in a form so Enter submits it, and close the dialog from the submit handler once the data is valid. Fields inside a Field connect their label, description and error on their own."
+      >
+        <Example name="dialog/form" />
+      </Section>
+      <Section
+        title="Confirmation"
+        description="A small dialog that names the action on its button. For a deletion or another change that cannot be undone, use Confirm dialog, which also handles async work."
+      >
         <Example name="dialog/confirm" />
       </Section>
       <Section
-        title="Form"
-        description="Wrap the content in a form so Enter submits it. Long content scrolls the backdrop on small screens."
+        title="Scrollable content"
+        description="Cap the height and let only the body scroll, so the title and actions stay in view. Give the scrolling region a name and tabIndex so keyboard users can scroll it."
       >
-        <Example name="dialog/form" />
+        <Example name="dialog/scrollable" />
       </Section>
       <Section title="Props">
         <PropsTable
@@ -44,7 +53,8 @@ export function DialogPage() {
             {
               name: "onOpenChange",
               type: "(open: boolean) => void",
-              description: "Called when the dialog opens or closes.",
+              description:
+                "Called when the trigger, a DialogClose, Escape or a click on the backdrop opens or closes the dialog.",
             },
           ]}
         />
@@ -55,7 +65,7 @@ export function DialogPage() {
               name: "size",
               type: '"sm" | "md" | "lg" | "xl" | "full"',
               default: '"md"',
-              description: "Maximum width.",
+              description: "Maximum width: 24rem, 32rem, 42rem, 56rem or the full screen.",
             },
             {
               name: "showCloseButton",
@@ -73,7 +83,26 @@ export function DialogPage() {
               name: "container",
               type: "HTMLElement | null",
               default: "document.body",
-              description: "Where the dialog is portalled.",
+              description:
+                "Where the dialog renders. The nearest PortalContainerProvider sets it for a whole region.",
+            },
+            {
+              name: "onOpenAutoFocus / onCloseAutoFocus",
+              type: "(event: Event) => void",
+              description:
+                "Runs as focus moves in or back out. Call event.preventDefault() to focus a different element yourself.",
+            },
+          ]}
+        />
+        <PropsTable
+          caption="DialogTrigger and DialogClose props"
+          rows={[
+            {
+              name: "asChild",
+              type: "boolean",
+              default: "false",
+              description:
+                "Use your own element, usually a Button, instead of the default button. Its click opens or closes the dialog.",
             },
           ]}
         />
@@ -85,8 +114,9 @@ export function DialogPage() {
             <InlineCode>DialogDescription</InlineCode>, or pass{" "}
             <InlineCode>aria-describedby={"{undefined}"}</InlineCode> when there is none.
           </>,
-          "Focus moves into the dialog on open, Tab stays inside, and focus returns to the trigger on close.",
-          "Content behind the dialog is hidden from assistive technology and cannot scroll.",
+          "The dialog is announced with its title and description. Focus moves to the first focusable element inside, Tab and Shift+Tab cycle within it, and focus returns to the trigger on close.",
+          "Escape and a click on the backdrop close it. The close button is a real button named Close; translate it with closeLabel.",
+          "Content behind the dialog is hidden from assistive technology and the page cannot scroll while it is open.",
           "Dialogs are always modal. Non-blocking content belongs in a Popover; side panels in a Drawer.",
         ]}
       />

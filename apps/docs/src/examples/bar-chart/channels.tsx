@@ -1,5 +1,5 @@
 import { BarChart, type ChartConfig } from "@tibeb-ui/charts";
-import { Label, Switch } from "@tibeb-ui/ui";
+import { SegmentedControl } from "@tibeb-ui/ui";
 import { formatCurrency } from "@tibeb-ui/utils";
 import { useState } from "react";
 
@@ -16,26 +16,37 @@ const config = {
   card: { label: "Card" },
 } satisfies ChartConfig;
 
+const layouts = [
+  { value: "grouped", label: "Grouped" },
+  { value: "stacked", label: "Stacked" },
+] as const;
+
 export default function BarChartChannels() {
-  const [stacked, setStacked] = useState(false);
+  const [layout, setLayout] = useState<"grouped" | "stacked">("grouped");
   return (
-    <div className="grid w-full gap-4">
-      <div className="flex items-center gap-2">
-        <Switch id="channels-stacked" checked={stacked} onCheckedChange={setStacked} />
-        <Label htmlFor="channels-stacked">Stack to show the total</Label>
-      </div>
-      <BarChart
-        title="Collections by payment channel, 2026"
-        data={quarters}
-        index="quarter"
-        indexLabel="Quarter"
-        config={config}
-        stacked={stacked}
-        valueFormatter={(value) =>
-          formatCurrency(value, "ETB", { locale: "en-US", maximumFractionDigits: 0 })
-        }
-        locale="en-US"
-      />
-    </div>
+    <BarChart
+      className="w-full"
+      title="Collections by payment channel, 2026"
+      description="Grouped bars compare channels; stacked bars show each quarter's total."
+      actions={
+        <SegmentedControl
+          aria-label="Bar layout"
+          size="sm"
+          options={layouts}
+          value={layout}
+          onValueChange={setLayout}
+        />
+      }
+      data={quarters}
+      index="quarter"
+      indexLabel="Quarter"
+      config={config}
+      stacked={layout === "stacked"}
+      valueFormatter={(value) =>
+        formatCurrency(value, "ETB", { locale: "en-US", maximumFractionDigits: 0 })
+      }
+      footer="Collections grew 37% from Q1 to Q4, and telebirr brought 69% of that growth."
+      locale="en-US"
+    />
   );
 }

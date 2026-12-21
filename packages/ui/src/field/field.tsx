@@ -143,7 +143,10 @@ export function FieldDescription({ className, ...props }: ComponentProps<"p">) {
     <p
       data-slot="field-description"
       id={field?.descriptionId}
-      className={cn("text-sm text-muted-foreground", className)}
+      className={cn(
+        "text-sm text-muted-foreground [[data-slot=field-legend]+&]:-mt-2.5",
+        className,
+      )}
       {...props}
     />
   );
@@ -151,7 +154,7 @@ export function FieldDescription({ className, ...props }: ComponentProps<"p">) {
 
 /**
  * The error message. Shows `children`, or the Field's `error`, and renders nothing when there
- * is none. Say how to fix the problem: "Enter an email like name@company.et".
+ * is none. Say how to fix the problem: "Enter an email like name@company.example".
  */
 export function FieldError({ className, children, ...props }: ComponentProps<"p">) {
   const field = useField();
@@ -166,6 +169,72 @@ export function FieldError({ className, children, ...props }: ComponentProps<"p"
     >
       {content}
     </p>
+  );
+}
+
+export type FieldSetProps = ComponentProps<"fieldset">;
+
+/**
+ * Groups related fields, or the choices of one question, under a `FieldLegend`. Renders a native
+ * `fieldset`, so screen readers announce the legend when focus enters the group, and `disabled`
+ * disables every control inside at once.
+ *
+ * @example
+ * <FieldSet>
+ *   <FieldLegend>Delivery address</FieldLegend>
+ *   <FieldDescription>Where the courier brings the order.</FieldDescription>
+ *   <FieldGroup>
+ *     <Field>…</Field>
+ *     <Field>…</Field>
+ *   </FieldGroup>
+ * </FieldSet>
+ */
+export function FieldSet({ className, ...props }: FieldSetProps) {
+  return (
+    <fieldset
+      data-slot="field-set"
+      // A fieldset is as wide as its content by default; min-w-0 lets it shrink on phones.
+      className={cn("flex min-w-0 flex-col gap-6", className)}
+      {...props}
+    />
+  );
+}
+
+export interface FieldLegendProps extends ComponentProps<"legend"> {
+  /** `legend` is a small heading for a section of a form; `label` matches a field label, for a question with choices. */
+  variant?: "legend" | "label";
+}
+
+/** The title of a `FieldSet`, read out when focus enters the group. */
+export function FieldLegend({ variant = "legend", className, ...props }: FieldLegendProps) {
+  return (
+    <legend
+      data-slot="field-legend"
+      data-variant={variant}
+      className={cn(
+        "font-medium text-foreground",
+        variant === "legend" ? "mb-3 text-base" : "mb-3 text-sm",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+export type FieldGroupProps = ComponentProps<"div">;
+
+/**
+ * Stacks fields with even spacing. It is a container (`@container/field-group`), so fields
+ * inside can switch layout by the group's width, for example two columns with
+ * `@md/field-group:grid-cols-2`.
+ */
+export function FieldGroup({ className, ...props }: FieldGroupProps) {
+  return (
+    <div
+      data-slot="field-group"
+      className={cn("@container/field-group grid gap-5", className)}
+      {...props}
+    />
   );
 }
 

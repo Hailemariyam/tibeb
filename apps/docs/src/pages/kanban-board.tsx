@@ -8,14 +8,14 @@ export function KanbanBoardPage() {
     <DocPage
       eyebrow="Data display"
       title="Kanban board"
-      description="Cards in columns that move between stages: loan applications, support tickets, hiring. Drag with a pointer, move from the keyboard, or use each card's Move menu."
+      description="Cards in stage columns, such as loan applications or support tickets, that people drag with a pointer, move from the keyboard or send with each card's Move menu."
     >
       <ImportSection
         code={`import { KanbanBoard, moveKanbanItem, type KanbanColumn } from "@tibeb-ui/data-display";`}
       />
       <Section
         title="Loan pipeline"
-        description="Drag a card by its handle. From the keyboard, focus a handle, press Space, move with the arrow keys and press Space again. Column limits warn when a stage has too much work."
+        description="Drag a card by its handle, or focus the handle, press Space, move with the arrow keys and press Space again. Column limits warn when a stage holds too much work, and renderColumnFooter adds an Add application button under each column."
       >
         <Example name="kanban-board/loans" />
       </Section>
@@ -87,7 +87,9 @@ export function KanbanBoardPage() {
           </>,
           <>
             Every card has a <InlineCode>Move</InlineCode> menu (move up, move down, move to a
-            column) for people who cannot drag; focus returns to the card after the move.
+            column) for people who cannot drag; focus returns to the card after the move. The menu
+            button stays quiet until the card is hovered or holds focus, and is always shown on
+            touch screens.
           </>,
           "Over-limit columns say “Over limit” in words as well as color.",
         ]}

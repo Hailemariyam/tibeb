@@ -75,4 +75,14 @@ describe("OTPInput", () => {
     );
     expect(screen.getByRole("textbox", { name: "Code" })).toBeDisabled();
   });
+
+  it("draws every box in the error color when invalid", () => {
+    render(<OTPInput aria-label="Code" length={4} invalid />);
+    const slots = document.querySelectorAll("[data-slot=otp-slot]");
+    expect(slots).toHaveLength(4);
+    for (const slot of slots) {
+      expect(slot).toHaveClass("border-destructive");
+      expect(slot).not.toHaveClass("border-input");
+    }
+  });
 });

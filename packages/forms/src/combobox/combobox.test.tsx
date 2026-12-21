@@ -149,6 +149,23 @@ describe("Combobox", () => {
     expect(trigger).toHaveTextContent("Abebe Kebede Trading");
   });
 
+  it("shows the chosen option's icon in the field, hidden from screen readers", () => {
+    render(
+      <Combobox
+        aria-label="Approver"
+        options={[
+          { value: "hana", label: "Hana Tesfaye", icon: <span data-testid="avatar">HT</span> },
+          { value: "dawit", label: "Dawit Alemu" },
+        ]}
+        defaultValue="hana"
+      />,
+    );
+    const trigger = screen.getByRole("combobox", { name: "Approver" });
+    const icon = within(trigger).getByTestId("avatar");
+    expect(icon.parentElement).toHaveAttribute("aria-hidden", "true");
+    expect(within(trigger).getByText("Hana Tesfaye")).toBeInTheDocument();
+  });
+
   it("validates with React Hook Form and Zod", async () => {
     const user = userEvent.setup();
     const onSubmit = vi.fn();

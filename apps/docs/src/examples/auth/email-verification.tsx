@@ -42,13 +42,14 @@ export default function EmailVerificationExample() {
   const [status, setStatus] = useState<EmailVerificationStatus>("pending");
   return (
     <div className="grid w-full max-w-sm gap-8">
-      <div className="grid gap-2">
+      {/* A preview control, kept apart from the page itself. */}
+      <div className="flex items-center justify-between gap-3 border-b pb-4">
         <Label htmlFor="email-verification-status">Status</Label>
         <Select
           value={status}
           onValueChange={(value) => setStatus(value as EmailVerificationStatus)}
         >
-          <SelectTrigger id="email-verification-status">
+          <SelectTrigger id="email-verification-status" size="sm" className="w-48">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

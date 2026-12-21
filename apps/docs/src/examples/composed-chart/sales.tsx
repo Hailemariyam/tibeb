@@ -27,7 +27,8 @@ export default function ComposedChartSales() {
       index="week"
       indexLabel="Week"
       config={config}
-      referenceLines={[{ value: 1_500, label: "Contract minimum" }]}
+      referenceLines={[{ value: 1_500, label: "Contract minimum", labelPosition: "start" }]}
+      footer="Above the contract minimum for four weeks running; the average crossed it in week 7."
       locale="en-US"
     />
   );

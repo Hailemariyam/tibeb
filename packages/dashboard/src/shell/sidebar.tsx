@@ -5,16 +5,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@tibeb-ui/ui";
 import { cn } from "@tibeb-ui/utils";
 import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useState, type ComponentProps, type ReactNode } from "react";
+import { isEditableTarget } from "../internal/editable.js";
 import { DashboardBrandMark } from "./brand.js";
 import { useDashboard } from "./context.js";
 import { NavTree, useInlineEndSide } from "./nav-tree.js";
-
-function isEditable(target: EventTarget | null) {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
-  );
-}
 
 export interface SidebarSlotState {
   /** The sidebar shows icons only. */
@@ -58,7 +52,7 @@ export function DashboardSidebar({
     "mod+b",
     (event) => {
       // In text, Ctrl/⌘+B means bold.
-      if (isEditable(event.target)) return;
+      if (isEditableTarget(event.target)) return;
       event.preventDefault();
       setSidebarCollapsed(!collapsed);
     },
@@ -73,7 +67,7 @@ export function DashboardSidebar({
       aria-keyshortcuts={shortcut ? "Control+B Meta+B" : undefined}
       onClick={() => setSidebarCollapsed(!collapsed)}
       className={cn(
-        "flex h-9 items-center gap-2.5 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground",
+        "flex h-control-md items-center gap-2.5 rounded-md text-sm text-muted-foreground hover:bg-muted hover:text-foreground",
         "outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-ring",
         collapsed ? "size-10 justify-center" : "w-full px-2.5",
       )}
@@ -104,7 +98,7 @@ export function DashboardSidebar({
         <DashboardBrandMark compact={collapsed} />
       </div>
       {top ? (
-        <div className={cn("shrink-0 border-b p-2", collapsed && "flex justify-center")}>
+        <div className={cn("shrink-0 px-2 pt-2", collapsed && "flex justify-center")}>
           {typeof top === "function" ? top(state) : top}
         </div>
       ) : null}

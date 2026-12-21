@@ -13,16 +13,19 @@ const COMPONENT_GROUPS = [
   "Forms",
   "Data display",
   "Charts",
+  "AI",
   "Feedback",
   "Overlays",
   "Navigation",
   "Layout",
 ];
 
-/** Components added in the v0.3 design refresh, marked "New" for now. */
+/** Components added in the v0.3 design refresh, marked "New" for now, with every AI page. */
 const NEW_PATHS = new Set([
   "/components/accordion",
   "/components/button-group",
+  "/components/carousel",
+  "/components/code-block",
   "/components/collapsible",
   "/components/hover-card",
   "/components/input-group",
@@ -30,7 +33,9 @@ const NEW_PATHS = new Set([
   "/components/kbd",
   "/components/menubar",
   "/components/native-select",
+  "/components/resizable",
   "/components/scroll-area",
+  "/components/sidebar",
   "/components/table",
   "/components/toggle",
   "/components/toggle-group",
@@ -96,7 +101,7 @@ export function ComponentsIndexPage() {
                 >
                   <span className="flex items-center gap-2 text-sm font-medium">
                     {item.title}
-                    {NEW_PATHS.has(item.path) ? (
+                    {NEW_PATHS.has(item.path) || item.path.startsWith("/ai/") ? (
                       <Badge size="sm" tone="primary" appearance="soft">
                         New
                       </Badge>

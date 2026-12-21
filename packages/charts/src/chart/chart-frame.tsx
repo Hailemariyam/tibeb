@@ -13,6 +13,11 @@ export interface ChartReferenceLine {
   value: number;
   /** What the line means, e.g. "Target" or "Credit limit". */
   label: string;
+  /**
+   * The end of the line that carries its name and value: "end" (the right end, or the top of a
+   * horizontal bar chart's line) or "start". Pick the end the data leaves clear. Defaults to "end".
+   */
+  labelPosition?: "start" | "end";
 }
 
 export interface ChartLabels {
@@ -20,6 +25,8 @@ export interface ChartLabels {
   tableView?: string;
   /** Accessible name of the legend list. Defaults to "Legend". */
   legend?: string;
+  /** The sum row in the tooltip of a stacked chart. Defaults to "Total". */
+  total?: string;
 }
 
 /** Props every TIBEB chart shares. */
@@ -38,6 +45,11 @@ export interface ChartFrameProps {
   defaultView?: ChartView;
   /** Extra header content, such as a period filter or export button. */
   actions?: ReactNode;
+  /**
+   * A line or two under the chart, in both views: the takeaway ("Up 12% on last quarter") or
+   * the source and period of the data.
+   */
+  footer?: ReactNode;
   /** Locale for numbers and dates. */
   locale?: string;
   labels?: ChartLabels;
@@ -102,6 +114,7 @@ export function ChartFrame({
   legend,
   defaultView = "chart",
   actions,
+  footer,
   labels,
   className,
   series,
@@ -125,14 +138,18 @@ export function ChartFrame({
         className,
       )}
     >
-      <figcaption className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
-        <div className="grid min-w-0 gap-1">
-          <Title id={titleId} className="text-base font-semibold text-foreground">
+      <figcaption data-slot="chart-header" className="flex flex-wrap items-start gap-x-4 gap-y-2">
+        {/* A long title wraps beside the actions; they move below it only on narrow screens. */}
+        <div data-slot="chart-heading" className="grid min-w-0 flex-[1_1_14rem] gap-1">
+          <Title id={titleId} className="text-base leading-snug font-semibold text-foreground">
             {title}
           </Title>
           {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
         </div>
-        <div className="flex items-center gap-2">
+        <div
+          data-slot="chart-actions"
+          className="-my-1 ms-auto flex shrink-0 flex-wrap items-center justify-end gap-2"
+        >
           {actions}
           <Button
             variant="ghost"
@@ -140,6 +157,8 @@ export function ChartFrame({
             aria-pressed={view === "table"}
             startIcon={view === "table" ? <BarChart3 /> : <Table2 />}
             onClick={() => setView(view === "table" ? "chart" : "table")}
+            // The pressed state shows as a fill, and as an outline where colors are forced.
+            className="text-muted-foreground hover:text-foreground aria-pressed:bg-muted aria-pressed:text-foreground forced-colors:aria-pressed:outline-1 forced-colors:aria-pressed:outline-solid"
           >
             {labels?.tableView ?? "Table view"}
           </Button>
@@ -183,6 +202,12 @@ export function ChartFrame({
       ) : (
         <ChartDataTable titleId={titleId} table={table} />
       )}
+
+      {footer ? (
+        <div data-slot="chart-footer" className="grid gap-1 text-sm text-muted-foreground">
+          {footer}
+        </div>
+      ) : null}
     </figure>
   );
 }
@@ -266,9 +291,12 @@ export interface ChartTooltipItem {
 export function ChartTooltipCard({
   heading,
   items,
+  total,
 }: {
   heading?: ReactNode;
   items: ChartTooltipItem[];
+  /** A sum row under the items, for stacked series. */
+  total?: { label: string; value: string };
 }) {
   const direction = useDirection();
   if (items.length === 0) return null;
@@ -276,7 +304,7 @@ export function ChartTooltipCard({
     <div
       data-slot="chart-tooltip"
       dir={direction}
-      className="grid min-w-36 gap-1.5 rounded-md border bg-surface px-3 py-2 text-xs text-surface-foreground shadow-md"
+      className="grid min-w-40 gap-1.5 rounded-lg border bg-surface px-3 py-2 text-xs text-surface-foreground shadow-lg"
     >
       {heading !== undefined ? <p className="font-medium text-foreground">{heading}</p> : null}
       <ul className="grid gap-1">
@@ -290,6 +318,15 @@ export function ChartTooltipCard({
           </li>
         ))}
       </ul>
+      {total ? (
+        <p
+          data-slot="chart-tooltip-total"
+          className="flex items-center gap-2 border-t pt-1.5 font-medium text-foreground"
+        >
+          {total.label}
+          <span className="ms-auto ps-3 font-semibold tabular-nums">{total.value}</span>
+        </p>
+      ) : null}
     </div>
   );
 }

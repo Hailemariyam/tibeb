@@ -1,4 +1,4 @@
-import { DonutChart, PieChart, type ChartConfig } from "@tibeb-ui/charts";
+import { DonutChart, type ChartConfig } from "@tibeb-ui/charts";
 import { formatCurrency } from "@tibeb-ui/utils";
 
 const payments = [
@@ -9,6 +9,7 @@ const payments = [
   { channel: "cash", amount: 486_000 },
 ];
 
+// Largest first: the parts are drawn clockwise from twelve o'clock in this order.
 const config = {
   telebirr: { label: "telebirr" },
   cbe: { label: "CBE Birr" },
@@ -22,29 +23,19 @@ const birr = (value: number) =>
 
 export default function DonutChartChannels() {
   return (
-    <div className="grid w-full gap-4 lg:grid-cols-2">
-      <DonutChart
-        title="Collections by channel, Q4"
-        data={payments}
-        category="channel"
-        value="amount"
-        categoryLabel="Channel"
-        valueLabel="Amount"
-        config={config}
-        valueFormatter={birr}
-        locale="en-US"
-      />
-      <PieChart
-        title="Collections by channel, Q4 (pie)"
-        data={payments}
-        category="channel"
-        value="amount"
-        categoryLabel="Channel"
-        valueLabel="Amount"
-        config={config}
-        valueFormatter={birr}
-        locale="en-US"
-      />
-    </div>
+    <DonutChart
+      className="w-full max-w-md"
+      title="Collections by channel, Q4"
+      description="Everything collected from October to December, by how customers paid."
+      data={payments}
+      category="channel"
+      value="amount"
+      categoryLabel="Channel"
+      valueLabel="Amount"
+      config={config}
+      valueFormatter={birr}
+      footer="Mobile money (telebirr and CBE Birr) brought in three of every four birr; cash fell below 4%."
+      locale="en-US"
+    />
   );
 }
